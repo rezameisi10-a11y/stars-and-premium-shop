@@ -1065,8 +1065,7 @@ async def cb_sms_toggle(cb: CallbackQuery, shop: Shop):
     await cb.answer("روشن شد" if not cur else "خاموش شد")
 
 
-@router.callback_query(F.data == "adm:sms:qr")
-async def cb_sms_qr(cb: CallbackQuery, shop: Shop):
+async def _sms_send_cfg(cb: CallbackQuery, shop: Shop, intro: bool):
     from aiogram.types import BufferedInputFile
     from vpn_qr import plain_qr
     url = shop.sms.hook_url()
@@ -1075,9 +1074,9 @@ async def cb_sms_qr(cb: CallbackQuery, shop: Shop):
         return
     await cb.answer()
     cfg = await shop.sms.app_config()
-    await cb.message.answer("📲 <b>لینک دانلود نرم‌افزار اندروید:</b>\nhttps://github.com/automagen-ab/sms-relay/releases/latest\n"
-                            "(همان اپی که ربات DDBOT معرفی می‌کند؛ هر اپ فورواردر پیامک که POST فرمی بفرستد هم کار می‌کند.)\n\n"
-                            f"🔗 آدرس دریافت پیامک: <code>{esc(url)}</code>")
+    if intro:
+        await cb.message.answer("📲 <b>لینک دانلود نرم‌افزار اندروید:</b>\nhttps://github.com/automagen-ab/sms-relay/releases/latest\n\n"
+                                f"🔗 آدرس دریافت پیامک: <code>{esc(url)}</code>")
     png = plain_qr(cfg)
     if png:
         await cb.message.answer_photo(BufferedInputFile(png, "sms.png"), caption="📱 با اسکن QR یا کپی کد زیر و «Import Remote from Clipboard» در تنظیمات اپ، تنظیمات خودکار وارد می‌شود.")
@@ -1085,10 +1084,16 @@ async def cb_sms_qr(cb: CallbackQuery, shop: Shop):
                             reply_markup=ikb([[btn("♻️ ساخت کلید جدید", "adm:sms:rk", role="reject")]]))
 
 
+@router.callback_query(F.data == "adm:sms:qr")
+async def cb_sms_qr(cb: CallbackQuery, shop: Shop):
+    await _sms_send_cfg(cb, shop, True)
+
+
 @router.callback_query(F.data == "adm:sms:rk")
 async def cb_sms_rekey(cb: CallbackQuery, shop: Shop):
     await shop.sms.new_secret(f"tg:{cb.from_user.id}")
-    await cb.answer("کلید جدید ساخته شد؛ تنظیم اپ گوشی را دوباره وارد کنید.", show_alert=True)
+    await cb.message.answer("♻️ کلید جدید ساخته شد؛ کلید قبلی دیگر کار نمی‌کند. تنظیم جدید را در اپ گوشی دوباره وارد کنید:")
+    await _sms_send_cfg(cb, shop, False)
 
 
 @router.callback_query(F.data == "adm:sms:un")
