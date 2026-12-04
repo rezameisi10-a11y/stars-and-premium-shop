@@ -1043,7 +1043,7 @@ VIEWS.payinfo = async (r) => {
   let h = `<h1>${r.method === "card" ? "💳" : r.method === "zarinpal" ? "🏦" : r.method === "ton" ? "💎" : r.method === "stars" ? "⭐" : "💵"} ${esc(t("اطلاعات پرداخت"))}</h1><div class="card"><div class="hint">${esc(t("مبلغ"))}</div><b style="font-size:20px">${esc(r.amount.text)}</b>
     <div class="hint">${esc(t("کد پیگیری: {code}", {code: r.code}))}</div></div>`;
   if (r.method === "card") {
-    h += `<div class="card">${esc(t("مبلغ را به کارت زیر واریز کنید:"))}${copyRow(t("شماره کارت"), r.card)}${r.owner ? `<div class="hint">${esc(t("به نام: {owner}", {owner: r.owner}))}</div>` : ""}${r.note ? `<div class="hint">${esc(r.note)}</div>` : ""}</div>
+    h += `<div class="card">${esc(t(r.pay_exact ? "مبلغ را دقیقاً با همین رقم به کارت زیر واریز کنید:" : "مبلغ را به کارت زیر واریز کنید:"))}${r.pay_exact ? copyRow(t("مبلغ دقیق (تومان)"), String(r.pay_exact)) : ""}${copyRow(t("شماره کارت"), r.card)}${r.owner ? `<div class="hint">${esc(t("به نام: {owner}", {owner: r.owner}))}</div>` : ""}${r.note ? `<div class="hint">${esc(r.note)}</div>` : ""}</div>
       <h2>${esc(t("ارسال عکس رسید"))}</h2><input type="file" id="rf" accept="image/*" style="display:none"><button class="b sec" id="pick">📷 ${esc(t("انتخاب عکس رسید"))}</button><div id="pv"></div>
       <button class="b" id="send" disabled>${esc(t("ارسال رسید"))}</button>`;
   } else if (r.method === "stars") {

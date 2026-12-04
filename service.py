@@ -1029,6 +1029,23 @@ class Shop:
         return False
 
     # ---------- ساخت پرداخت ----------
+    async def _unique_card_amount(self, amount, s) -> int:
+        """مبلغ واریزی یکتا: مبلغ اصلی + عدد تصادفی (۱..حداکثر) که با هیچ پرداخت کارتیِ منتظر دیگری برابر نباشد."""
+        import random
+        try:
+            mx = min(max(int(float(s.get("sms_unique_max") or 999)), 10), 9999)
+        except ValueError:
+            mx = 999
+        used = await self.db.card_pay_amounts_active()
+        for _ in range(60):
+            cand = amount + random.randint(1, mx)
+            if cand not in used:
+                return cand
+        for k in range(1, mx + 1):
+            if amount + k not in used:
+                return amount + k
+        return amount
+
     async def create_payment(self, method, user_id, amount, order_id=None, tr=None):
         """خروجی: (payment_id, متن راهنما، کیبورد). در صورت مشکل ValueError با پیام (به زبان کاربر)."""
         tr = tr or await self.tr_for(user_id)
@@ -1039,13 +1056,28 @@ class Shop:
             if not s["card_number"]:
                 raise ValueError(tr("شماره کارت هنوز تنظیم نشده است."))
             pid = await self.db.create_payment(user_id, order_id, "card", amount)
+            pay = amount
+            kb = None
+            sms = s.get("sms_on") == "1"
+            if sms and s.get("sms_unique", "1") == "1":
+                pay = await self._unique_card_amount(amount, s)
+                if pay != amount:
+                    await self.db.set_pay_amount(pid, pay)
             note = f"\n{esc(s['card_note'])}\n" if s.get("card_note") else ""
-            text = (tr("💳 مبلغ <b>{amount}</b> تومان را به کارت زیر واریز کنید:", amount=fmt(amount)) + "\n\n"
+            if sms and pay != amount:
+                head = tr("💳 مبلغ <b>{amount}</b> تومان را <b>دقیقاً با همین رقم</b> به کارت زیر واریز کنید:", amount=fmt(pay)) + f"\n<code>{pay}</code>\n\n"
+                from aiogram.types import CopyTextButton, InlineKeyboardButton, InlineKeyboardMarkup
+                kb = InlineKeyboardMarkup(inline_keyboard=[[
+                    InlineKeyboardButton(text=tr("📋 کپی مبلغ"), copy_text=CopyTextButton(text=str(pay))),
+                    InlineKeyboardButton(text=tr("📋 کپی شماره کارت"), copy_text=CopyTextButton(text=str(s["card_number"]).replace(" ", "").replace("-", "")))]])
+            else:
+                head = tr("💳 مبلغ <b>{amount}</b> تومان را به کارت زیر واریز کنید:", amount=fmt(amount)) + "\n\n"
+            text = (head +
                     f"<code>{esc(s['card_number'])}</code>\n" + tr("به نام: {owner}", owner=esc(s['card_owner'] or '-')) + f"\n{note}\n"
-                    + (tr("سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.") if s.get("sms_on") != "1" else
+                    + (tr("سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.") if not sms else
                        tr("مبلغ را <b>دقیقاً</b> همین عدد واریز کنید؛ پرداخت چند لحظه بعد خودکار تأیید می‌شود. اگر تأیید نشد، <b>عکس رسید</b> را همین‌جا ارسال کنید."))
                     + "\n" + tr("کد پیگیری: {code}", code=f"<code>P{pid}</code>"))
-            return pid, text, None
+            return pid, text, kb
 
         if method == "zarinpal":
             pid = await self.db.create_payment(user_id, order_id, "zarinpal", amount)

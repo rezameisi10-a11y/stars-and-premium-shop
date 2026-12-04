@@ -105,6 +105,7 @@ CREATE INDEX IF NOT EXISTS ix_rw_status ON referral_rewards(status, release_at);
 
 # ستون‌های اضافه‌شده در نسخه‌های جدید؛ برای دیتابیس‌های قدیمی
 MIGRATIONS = [
+    ("payments", "pay_amount", "INTEGER NOT NULL DEFAULT 0"),
     ("vpn_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
     ("vpn_agent_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
     ("users", "referrer_id", "INTEGER"),
@@ -919,7 +920,15 @@ class DB(VpnDB, TicketDB):
 
     async def sms_payment_candidates(self, amount, since):
         return await self.all("SELECT * FROM payments WHERE method='card' AND status IN ('pending','waiting_admin') "
-                              "AND amount=? AND created_at>=? ORDER BY id", (amount, since))
+                              "AND COALESCE(NULLIF(pay_amount,0),amount)=? AND created_at>=? ORDER BY id", (amount, since))
+
+    async def card_pay_amounts_active(self):
+        """مبلغ‌های واریزیِ پرداخت‌های کارت منتظر (برای یکتا ماندن مبلغ)."""
+        rows = await self.all("SELECT amount, pay_amount FROM payments WHERE method='card' AND status IN ('pending','waiting_admin')")
+        return {int(r["pay_amount"] or r["amount"]) for r in rows}
+
+    async def set_pay_amount(self, pid, v):
+        await self.run("UPDATE payments SET pay_amount=? WHERE id=?", (int(v), pid))
 
     async def pending_payments(self, method=None, status="pending"):
         if method:

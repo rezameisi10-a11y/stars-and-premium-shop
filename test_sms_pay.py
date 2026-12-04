@@ -72,6 +72,15 @@ async def run(tmp):
     cnt = await db.sms_counts()
     ok(cnt.get("matched") == 2, "شمارنده matched")
 
+    # پیامک‌های واقعی سه بانک (ي/ك عربی، تاریخ/ساعت، بدون واحد)
+    from sms_pay import parse, toman_candidates
+    real = [("بانک سپه\nواريز:103,094,247ريال\nحساب:\nمانده:113,094,247\n9/11-12:08\n بستن سپرده", "deposit", set()),
+            ("بانک کشاورزی \nواريز2,000,000\nمانده3,808,551\n050901-12:05\nکارت\nbki.ir", "deposit", {200000}),
+            ("بانك ملي ايران\nانتقال:1,000,000+\nحساب:\nمانده:1,607,057\n0910-20:48", "deposit", {100000}),
+            ("واریز 502,340 ریال مانده 5,000,000 1405/09/11 12:08", "deposit", {50234})]
+    for body, kind, want in real:
+        i = parse(body)
+        ok(i["kind"] == kind and toman_candidates(i["amounts"], "rial") == want, "پیامک واقعی: " + body.split("\n")[0][:20] + str(want))
     # وب‌هوک
     app = webmod.create_web_app(shop)
     cl = TestClient(TestServer(app)); await cl.start_server()
@@ -115,9 +124,34 @@ async def run(tmp):
     old = sec
     await feed(dp, bot, callback_query=cbq(1, "adm:sms:rk"))
     ok((await sms.secret()) != old, "کلید جدید ساخته شد")
+    newsec = await sms.secret()
+    ok(any(newsec in (getattr(m, "text", "") or "") for n, m in sess.calls[-4:]), "تنظیم جدید با کلید جدید فرستاده می‌شود")
+    ok(await sms.check_secret(await sms.secret()) and not await sms.check_secret(old), "کلید قدیمی رد، جدید قبول")
     # متن پرداخت کارت
     pid, text, _ = await shop.create_payment("card", 31, 100000)
     ok("دقیقاً" in text, "متن کارت‌به‌کارت با پیامک روشن: مبلغ دقیق")
+    # ---- مبلغ یکتا
+    amts = []
+    for u in range(40, 46):
+        await new_user(db, u)
+        pid, text, kb = await shop.create_payment("card", u, 50000)
+        p = await db.get_payment(pid)
+        amts.append(p["pay_amount"])
+        ok(p["amount"] == 50000 and 50001 <= p["pay_amount"] <= 50999, "مبلغ یکتا در بازه: " + str(p["pay_amount"]))
+        ok(f"<code>{p['pay_amount']}</code>" in text and kb and any(b.copy_text and b.copy_text.text == str(p["pay_amount"]) for r in kb.inline_keyboard for b in r), "مبلغ قابل کپی")
+    ok(len(set(amts)) == len(amts), "مبلغ‌ها یکتا")
+    # پیامک با مبلغ یکتا فقط همان پرداخت را تأیید می‌کند
+    tgt = await db.get_payment(pid)
+    r = await sms.process("Saman", f"واریز {tgt['pay_amount'] * 10:,}+", "900")
+    ok(r["status"] == "matched" and (await db.get_payment(pid))["status"] == "confirmed" and r["payment"] == pid, "پیامک مبلغ یکتا: همان پرداخت تأیید شد")
+    others = [(await db.get_payment(i))["status"] for i in range(pid - 5, pid)]
+    ok("confirmed" not in others, "بقیه‌ی پرداخت‌های ۵۰ هزاری دست‌نخورده")
+    r = await sms.process("Saman", "واریز 500,000+", "901")
+    ok(r["status"] == "unmatched", "مبلغ گرد با حالت یکتا مچ نمی‌شود")
+    ok((await db.get_user(tgt["user_id"]))["balance"] == 50000, "اعتبار دقیقاً طبق مبلغ اصلی")
+    await shop.set_setting("sms_unique", "0")
+    pid, text, kb = await shop.create_payment("card", 31, 100000)
+    ok((await db.get_payment(pid))["pay_amount"] == 0 and kb is None, "خاموش: مبلغ گرد")
     await shop.set_setting("sms_on", "0")
     pid, text, _ = await shop.create_payment("card", 31, 100000)
     ok("دقیقاً" not in text, "متن عادی با پیامک خاموش")

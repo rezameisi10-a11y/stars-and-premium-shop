@@ -188,6 +188,8 @@ GROUPS = [
     ]),
     ("sms", N_("تأیید خودکار پیامکی (کارت‌به‌کارت)"), "settings", [
         ("sms_on", N_("روشن کردن تأیید خودکار با پیامک بانک"), "bool", N_("اپ فورواردر پیامک روی گوشی‌ای که پیامک بانک می‌آید نصب می‌شود و هر پیامک را به ربات می‌فرستد؛ پرداخت کارت‌به‌کارتِ هم‌مبلغ خودکار تأیید می‌شود. لینک و QR: پنل وب ← تأیید پیامکی")),
+        ("sms_unique", N_("مبلغ یکتا برای هر پرداخت کارتی (چند تومان اضافه)"), "bool", N_("برای هر پرداخت مبلغ منحصربه‌فرد ساخته می‌شود (مثلاً ۵۰٬۰۰۰ ← ۵۰٬۲۳۴) تا پیامک بانک دقیقاً به همان پرداخت وصل شود. مبلغ اضافه به سود فروشگاه می‌ماند و اعتبار/سفارش طبق مبلغ اصلی ثبت می‌شود."))        ,
+        ("sms_unique_max", N_("حداکثر مبلغ اضافه‌ی یکتا (تومان)"), "number", N_("پیش‌فرض ۹۹۹؛ بین ۱۰ تا ۹۹۹۹")),
         ("sms_senders", N_("شماره/نام فرستنده‌ی مجاز پیامک بانک"), "text", N_("چند مورد را با کاما جدا کنید (مثل 3000xxxx, Saman)؛ خالی = هر فرستنده‌ای (امنیت کمتر)")),
         ("sms_unit", N_("واحد مبلغ در پیامک بانک"), "select:rial|toman", N_("بانک‌های ایرانی معمولاً ریال می‌نویسند؛ اگر کنار عدد «تومان» یا «ریال» باشد خودش تشخیص داده می‌شود")),
         ("sms_window_min", N_("پرداخت تا چند دقیقه‌ی پیش از پیامک ساخته شده باشد"), "number", N_("پیش‌فرض ۱۲۰؛ حداقل ۵")),
@@ -294,7 +296,7 @@ EDITABLE_KEYS = set(FIELDS)
 TEXT_KEYS = {"welcome_text", "rules_text", "support_text", "maintenance_text", "join_text", "success_text"}
 
 DEFAULTS = {
-    "sms_on": "0", "sms_secret": "", "sms_senders": "", "sms_unit": "rial", "sms_window_min": "120", "sms_max": "0", "sms_notify_unmatched": "1",
+    "sms_on": "0", "sms_unique": "1", "sms_unique_max": "999", "sms_secret": "", "sms_senders": "", "sms_unit": "rial", "sms_window_min": "120", "sms_max": "0", "sms_notify_unmatched": "1",
     "btn_ovr": "", "force_channels": "",
     "miniapp_ui": "", "miniapp_layout": "", "miniapp_enabled": "1", "miniapp_ai_on": "1", "miniapp_menu_button": "1", "miniapp_title": "🛍 فروشگاه", "miniapp_skin": "a", "miniapp_skin_pick": "0", "miniapp_mode": "auto",
     "vpn_enabled": "1", "vpn_name_mode": "random", "vpn_prefix": "vpn", "vpn_test_enabled": "0", "vpn_test_days": "1",

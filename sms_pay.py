@@ -29,8 +29,12 @@ STATUS_FA = {"matched": "✅ تأیید شد", "unmatched": "❔ مچ نشد", "
              "capped": "🛑 بالاتر از سقف", "ignored": "⏭ نادیده"}
 
 
+_FA = str.maketrans({"ي": "ی", "ك": "ک", "ى": "ی", "ۀ": "ه", "ة": "ه", "‌": " "})
+
+
 def norm(text: str) -> str:
-    return (text or "").translate(_DIGITS)
+    """ارقام فارسی/عربی ← لاتین؛ «ي/ك» عربی ← «ی/ک» (پیامک بانک‌ها اغلب «واريز/ريال» با ي عربی می‌نویسد)."""
+    return (text or "").translate(_DIGITS).translate(_FA)
 
 
 def parse(body: str) -> dict:
@@ -38,11 +42,16 @@ def parse(body: str) -> dict:
     عددهای بعد از «موجودی/مانده»، شماره کارت و عددهای خیلی بلند حذف می‌شوند."""
     t = norm(body)
     low = t.lower()
-    amounts, plus, minus = [], False, False
+    amounts, plus, minus, prio = [], False, False, []
     for m in _NUM.finditer(t):
         raw = m.group(1)
         if "," not in raw and len(raw) >= 11:                       # شماره کارت/حساب/تایم‌استمپ
             continue
+        if "," not in raw and raw.startswith("0"):                  # 050901 / 0910 = تاریخ و ساعت، نه مبلغ
+            continue
+        nxt = t[m.end():m.end() + 6]
+        if re.match(r"\s*[-/:]\s*\d{1,2}[:/]", nxt) or re.match(r"[/:]\d", nxt) or (m.start() > 0 and t[m.start() - 1] in "/:" and "," not in raw):
+            continue                                                # بخشی از تاریخ/ساعت
         ctx = low[max(0, m.start() - 14):m.start()]
         if any(w in ctx for w in BALANCE_WORDS):
             continue
@@ -56,10 +65,13 @@ def parse(body: str) -> dict:
         tail = low[m.end():m.end() + 10]
         unit = "toman" if re.match(r"\s*(تومان|تومن|toman|irt)", tail) else "rial" if re.match(r"\s*(ریال|rial|irr|rls)", tail) else None
         amounts.append((int(raw.replace(",", "")), unit))
+        pre = low[max(0, m.start() - 8):m.start()]
+        if before == "+" or after == "+" or re.search(r"(" + "|".join(DEPOSIT_WORDS[:5]) + r")\s*[:：]?\s*$", pre):
+            prio.append(amounts[-1])                                # عدد درست بعد از «واریز» یا با علامت +
     has_dep = plus or any(w in low for w in DEPOSIT_WORDS)
     has_wd = minus or any(w in low for w in WITHDRAW_WORDS)
     kind = "withdraw" if has_wd and not has_dep else "deposit" if has_dep and not has_wd else "unknown"
-    return {"kind": kind, "amounts": amounts}
+    return {"kind": kind, "amounts": prio or amounts}
 
 
 def toman_candidates(amounts, default_unit="rial") -> set[int]:

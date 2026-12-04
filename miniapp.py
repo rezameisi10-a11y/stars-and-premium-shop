@@ -340,6 +340,8 @@ async def a_pay(ctx: Ctx, d: dict) -> dict:
     out = {"payment_id": pid, "method": method, "amount": _money(ctx, amount), "code": f"P{pid}", "order_id": order["id"] if order else None}
     if method == "card":
         out.update(card=s["card_number"], owner=s["card_owner"] or "", note=s.get("card_note") or "")
+        if p.get("pay_amount"):                                  # مبلغ یکتا (پیامکی): همین رقم باید واریز شود
+            out.update(amount=_money(ctx, p["pay_amount"]), pay_exact=int(p["pay_amount"]))
     elif method == "zarinpal":
         out["url"] = f"https://payment.zarinpal.com/pg/StartPay/{p['ref']}"
     elif method == "ton":
