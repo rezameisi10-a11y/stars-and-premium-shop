@@ -186,6 +186,14 @@ GROUPS = [
         ("trongrid_key", N_("کلید API ترون‌گرید (اختیاری)"), "secret", ""),
         ("pay_timeout_min", N_("مهلت پرداخت (دقیقه)"), "number", N_("حداقل ۵")),
     ]),
+    ("sms", N_("تأیید خودکار پیامکی (کارت‌به‌کارت)"), "settings", [
+        ("sms_on", N_("روشن کردن تأیید خودکار با پیامک بانک"), "bool", N_("اپ فورواردر پیامک روی گوشی‌ای که پیامک بانک می‌آید نصب می‌شود و هر پیامک را به ربات می‌فرستد؛ پرداخت کارت‌به‌کارتِ هم‌مبلغ خودکار تأیید می‌شود. لینک و QR: پنل وب ← تأیید پیامکی")),
+        ("sms_senders", N_("شماره/نام فرستنده‌ی مجاز پیامک بانک"), "text", N_("چند مورد را با کاما جدا کنید (مثل 3000xxxx, Saman)؛ خالی = هر فرستنده‌ای (امنیت کمتر)")),
+        ("sms_unit", N_("واحد مبلغ در پیامک بانک"), "select:rial|toman", N_("بانک‌های ایرانی معمولاً ریال می‌نویسند؛ اگر کنار عدد «تومان» یا «ریال» باشد خودش تشخیص داده می‌شود")),
+        ("sms_window_min", N_("پرداخت تا چند دقیقه‌ی پیش از پیامک ساخته شده باشد"), "number", N_("پیش‌فرض ۱۲۰؛ حداقل ۵")),
+        ("sms_max", N_("سقف مبلغ تأیید خودکار پیامکی (تومان)"), "number", N_("۰ = بدون سقف؛ مبلغ بالاتر دستی تأیید می‌شود")),
+        ("sms_notify_unmatched", N_("اطلاع به ادمین وقتی پیامک واریز با هیچ پرداختی نخواند"), "bool", ""),
+    ]),
     ("group", N_("گروه گزارش‌ها (تاپیک‌ها، گزارش شبانه، بکاپ)"), "settings", [
         ("grp_enabled", N_("فعال بودن ارسال به گروه"), "bool", N_("ابتدا ربات را به گروه اضافه و ادمین کنید، سپس داخل گروه /connect بفرستید")),
         ("grp_chat_id", N_("آیدی عددی گروه"), "text", N_("با /connect داخل گروه خودکار پر می‌شود؛ معمولاً با -100 شروع می‌شود")),
@@ -286,6 +294,7 @@ EDITABLE_KEYS = set(FIELDS)
 TEXT_KEYS = {"welcome_text", "rules_text", "support_text", "maintenance_text", "join_text", "success_text"}
 
 DEFAULTS = {
+    "sms_on": "0", "sms_secret": "", "sms_senders": "", "sms_unit": "rial", "sms_window_min": "120", "sms_max": "0", "sms_notify_unmatched": "1",
     "btn_ovr": "", "force_channels": "",
     "miniapp_ui": "", "miniapp_layout": "", "miniapp_enabled": "1", "miniapp_ai_on": "1", "miniapp_menu_button": "1", "miniapp_title": "🛍 فروشگاه", "miniapp_skin": "a", "miniapp_skin_pick": "0", "miniapp_mode": "auto",
     "vpn_enabled": "1", "vpn_name_mode": "random", "vpn_prefix": "vpn", "vpn_test_enabled": "0", "vpn_test_days": "1",

@@ -24,6 +24,7 @@ from settings_schema import TEXT_KEYS, validate
 from ui import btn, esc, fmt, ikb  # noqa: F401  (re-export برای هندلرها)
 from vpn_service import VPN
 from receipt_auto import ReceiptAuto
+from sms_pay import SmsPay
 from ai_support import AiSupport
 
 log = logging.getLogger("shop")
@@ -168,6 +169,7 @@ class Shop:
         self.group = GroupFeed(self)
         self.vpn = VPN(self)
         self.rc = ReceiptAuto(self)
+        self.sms = SmsPay(self)
         self.ai = AiSupport(self)
         self._rate_last: dict[str, float] = {}
         self._ref_watch: set[int] = set()
@@ -1040,7 +1042,9 @@ class Shop:
             note = f"\n{esc(s['card_note'])}\n" if s.get("card_note") else ""
             text = (tr("💳 مبلغ <b>{amount}</b> تومان را به کارت زیر واریز کنید:", amount=fmt(amount)) + "\n\n"
                     f"<code>{esc(s['card_number'])}</code>\n" + tr("به نام: {owner}", owner=esc(s['card_owner'] or '-')) + f"\n{note}\n"
-                    + tr("سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.") + "\n" + tr("کد پیگیری: {code}", code=f"<code>P{pid}</code>"))
+                    + (tr("سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.") if s.get("sms_on") != "1" else
+                       tr("مبلغ را <b>دقیقاً</b> همین عدد واریز کنید؛ پرداخت چند لحظه بعد خودکار تأیید می‌شود. اگر تأیید نشد، <b>عکس رسید</b> را همین‌جا ارسال کنید."))
+                    + "\n" + tr("کد پیگیری: {code}", code=f"<code>P{pid}</code>"))
             return pid, text, None
 
         if method == "zarinpal":

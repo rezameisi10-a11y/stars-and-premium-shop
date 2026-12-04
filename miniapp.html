@@ -141,6 +141,7 @@ html[data-theme=dark] .card,html[data-theme=dark] .tile,html[data-theme=dark] .r
 .row.prod{--tg:var(--a2);padding-inline-start:68px;min-height:68px}
 .row.prod::before{content:attr(data-ic);position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
   background:linear-gradient(145deg,color-mix(in srgb,var(--tg) 60%,transparent),color-mix(in srgb,var(--tg) 18%,transparent));border:1px solid var(--edge);box-shadow:0 6px 16px color-mix(in srgb,var(--tg) 40%,transparent)}
+.row.cat.c-primary{background:#3b8fd9!important;color:#fff!important}.row.cat.c-success{background:#37a24a!important;color:#fff!important}.row.cat.c-danger{background:#d64545!important;color:#fff!important}.row.cat.c-primary .sub,.row.cat.c-success .sub,.row.cat.c-danger .sub{color:rgba(255,255,255,.85)!important}
 .row.prod.k-stars{--tg:var(--gold)}.row.prod.k-premium{--tg:var(--a2)}.row.prod.k-gift{--tg:var(--a3)}.row.prod.k-vpn{--tg:#22d3ee}
 .row.prod b{font-size:15px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;padding:4px 2px}
 .b{border-radius:16px;padding:14px 18px;background:linear-gradient(135deg,var(--btn),var(--a2));box-shadow:0 10px 24px color-mix(in srgb,var(--btn) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s,filter .12s}
@@ -1116,13 +1117,27 @@ const LTR = x => "\u2066" + x + "\u2069";            // اعداد/واحد لا
 const planGrid = (head, plans, kind, line, ic) => `<div class="pgh">${esc(head)}</div><div class="pg"><div class="pgt">📊 ${esc(t("مشخصات"))}</div><div class="pgt">💲 ${esc(t("قیمت"))}</div>` +
   plans.map(p => `<button class="row prod pgc k-${kind}" data-id="${p.id}"><i class="ri">${ic}</i><span>${esc(p.title)}<div class="sub" style="direction:inherit">${esc(line(p))}</div>${p.note ? `<div class="sub">${esc(p.note)}</div>` : ""}</span></button><button class="row prod pgc pgp k-${kind}" data-id="${p.id}"><b>${esc(p.price.short)}</b></button>`).join("") + `</div>`;
 const planLine = p => `${p.days ? t("{d} روز", {d: p.days}) : t("بدون انقضا")} · ${p.gb ? LTR(p.gb + " GB") : t("نامحدود")}`;
+const catRows = (r, ic) => r.cats.map(c => `<button class="row cat c-${c.style || "def"}" data-ct="${c.id}"><i class="ri">${ic}</i><span>${esc(c.title)}<div class="sub">${num(c.count)} ${esc(t("پلن"))}</div></span><b>›</b></button>`).join("") +
+  (r.other ? `<button class="row cat" data-ct="0"><i class="ri">📦</i><span>${esc(t("سایر پلن‌ها"))}<div class="sub">${num(r.other)} ${esc(t("پلن"))}</div></span><b>›</b></button>` : "");
+const catOf = (r, ct) => { const c = r.cats.find(x => x.id == ct); return c ? c.title : t("سایر پلن‌ها"); };
 VIEWS.vpn = async (pid) => {
   const r = await api("vpn_plans");
+  const ct = (typeof pid === "string" && pid.startsWith("c:")) ? +pid.slice(2) : null;
+  if (ct === null && r.cats && r.cats.length) {                      // دسته‌بندی‌های ادمین: اول دسته، بعد پلن‌های همان دسته
+    let h = `<h1>${IC("kind_vpn", "🛡")} ${esc(L("kind_vpn", t("خرید VPN")))}</h1>`;
+    if (r.discount) h += `<div class="card">🎁 ${esc(t("تخفیف اختصاصی شما ({p}٪) در قیمت‌ها اعمال شده است.", {p: r.discount}))}</div>`;
+    h += `<p class="hint">${esc(t("دسته‌بندی مورد نظر را انتخاب کنید:"))}</p>` + catRows(r, "🛡") + `<button class="row" id="vm"><span>📡 ${esc(t("سرویس‌های من"))}</span><span>›</span></button>`;
+    $app.innerHTML = h;
+    $app.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => go("vpn", "c:" + b.dataset.ct));
+    $app.querySelector("#vm").onclick = () => go("vpn_my");
+    return;
+  }
+  const plansAll = ct !== null ? r.plans.filter(p => p.cat_id == ct) : r.plans;
   const groups = {};
-  r.plans.forEach(p => { (groups[p.panel_id] = groups[p.panel_id] || []).push(p); });
+  plansAll.forEach(p => { (groups[p.panel_id] = groups[p.panel_id] || []).push(p); });
   const ids = Object.keys(groups);
-  const pick = pid && groups[pid] ? groups[pid] : (ids.length <= 1 ? r.plans : null);
-  let h = `<h1>${IC("kind_vpn", "🛡")} ${esc(L("kind_vpn", t("خرید VPN")))}${pick && ids.length > 1 ? " — " + esc(pick[0].panel) : ""}</h1>`;
+  const pick = ct !== null ? plansAll : (pid && groups[pid] ? groups[pid] : (ids.length <= 1 ? plansAll : null));
+  let h = `<h1>${IC("kind_vpn", "🛡")} ${esc(L("kind_vpn", t("خرید VPN")))}${ct !== null ? " — " + esc(catOf(r, ct)) : (pick && ids.length > 1 ? " — " + esc(pick[0].panel) : "")}</h1>`;
   if (r.discount) h += `<div class="card">🎁 ${esc(t("تخفیف اختصاصی شما ({p}٪) در قیمت‌ها اعمال شده است.", {p: r.discount}))}</div>`;
   if (!pick) {
     h += `<p class="hint">${esc(t("نوع سرویس / لوکیشن را انتخاب کنید:"))}</p>` + ids.map(i => `<button class="row prod k-vpn" data-pn="${i}"><i class="ri">🛡</i><span>${esc(groups[i][0].panel || "#" + i)}<div class="sub">${num(groups[i].length)} ${esc(t("پلن"))}</div></span><b>›</b></button>`).join("");
@@ -1228,19 +1243,30 @@ VIEWS.vpn_addons = async (id) => {
 
 /* ------------ پنل نمایندگی ------------ */
 const agLine = p => `${p.days ? t("{d} روز", {d: p.days}) : t("بدون انقضا")} · ${p.gb ? LTR(p.gb + " GB") : t("حجم نامحدود")} · ${p.max_users ? t("{n} کاربر", {n: p.max_users}) : t("کاربر نامحدود")}`;
-VIEWS.agent = async () => {
+VIEWS.agent = async (cid) => {
   const r = await api("agent_plans");
-  let h = `<h1>${IC("kind_agent", "🧑‍💼")} ${esc(L("kind_agent", t("خرید پنل نمایندگی")))}</h1><p class="hint">${esc(t("پس از پرداخت، آدرس پنل با نام کاربری و رمز به‌صورت خودکار برای شما ساخته و ارسال می‌شود. پلن را انتخاب کنید:"))}</p>`;
+  const ct = (typeof cid === "string" && cid.startsWith("c:")) ? +cid.slice(2) : null;
+  if (ct === null && r.cats && r.cats.length) {
+    let h = `<h1>${IC("kind_agent", "🧑‍💼")} ${esc(L("kind_agent", t("خرید پنل نمایندگی")))}</h1>`;
+    if (r.discount) h += `<div class="card">🎁 ${esc(t("تخفیف اختصاصی شما ({p}٪) در قیمت‌ها اعمال شده است.", {p: r.discount}))}</div>`;
+    h += `<p class="hint">${esc(t("دسته‌بندی مورد نظر را انتخاب کنید:"))}</p>` + catRows(r, "🧑‍💼") + (r.cv ? `<button class="row cat" data-ct="-1"><i class="ri">➕</i><span>${esc(t("حجم دلخواه"))}</span><b>›</b></button>` : "") + `<button class="row" id="am"><span>🧑‍💼 ${esc(t("پنل‌های نمایندگی من"))}</span><span>›</span></button>`;
+    $app.innerHTML = h;
+    $app.querySelectorAll("[data-ct]").forEach(b => b.onclick = () => go("agent", "c:" + b.dataset.ct));
+    $app.querySelector("#am").onclick = () => go("agent_my");
+    return;
+  }
+  if (ct !== null) r.plans = r.plans.filter(p => p.cat_id == ct);
+  let h = `<h1>${IC("kind_agent", "🧑‍💼")} ${esc(L("kind_agent", t("خرید پنل نمایندگی")))}${ct === -1 ? " — " + esc(t("حجم دلخواه")) : ct !== null ? " — " + esc(catOf(r, ct)) : ""}</h1><p class="hint">${esc(t("پس از پرداخت، آدرس پنل با نام کاربری و رمز به‌صورت خودکار برای شما ساخته و ارسال می‌شود. پلن را انتخاب کنید:"))}</p>`;
   if (r.discount) h += `<div class="card">🎁 ${esc(t("تخفیف اختصاصی شما ({p}٪) در قیمت‌ها اعمال شده است.", {p: r.discount}))}</div>`;
-  if (!r.plans.length) h += `<div class="card hint">${esc(t("در حال حاضر پلنی برای فروش موجود نیست."))}</div>`;
+  if (!r.plans.length && ct !== -1) h += `<div class="card hint">${esc(t("در حال حاضر پلنی برای فروش موجود نیست."))}</div>`;
   if (r.plans.length) h += planGrid(t("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), r.plans, "vpn", agLine, "🧑‍💼");
-  if (r.cv) h += `<div class="card"><h2>➕ ${esc(t("حجم دلخواه"))}</h2><p class="hint">${esc(t("حداقل {a} و حداکثر {b} گیگابایت · هر گیگابایت {p} تومان", {a: r.cv.min, b: r.cv.max, p: num(r.cv.unit)}))}</p>
+  if (r.cv && (ct === null || ct === -1)) h += `<div class="card"><h2>➕ ${esc(t("حجم دلخواه"))}</h2><p class="hint">${esc(t("حداقل {a} و حداکثر {b} گیگابایت · هر گیگابایت {p} تومان", {a: r.cv.min, b: r.cv.max, p: num(r.cv.unit)}))}</p>
     <input id="cv-g" type="number" inputmode="decimal" min="${r.cv.min}" max="${r.cv.max}" step="any" placeholder="${esc(t("حجم به گیگابایت"))}" dir="ltr">
     <div class="lbl" id="cv-p">&nbsp;</div><button class="b" id="cv-b">${esc(t("ادامه"))}</button></div>`;
   h += `<button class="row" id="am"><span>🧑‍💼 ${esc(t("پنل‌های نمایندگی من"))}</span><span>›</span></button>`;
   $app.innerHTML = h;
   const cvg = $app.querySelector("#cv-g");
-  if (cvg) {
+  if (cvg && r.cv) {
     cvg.oninput = () => { const g = parseFloat(cvg.value); $app.querySelector("#cv-p").textContent = g > 0 ? t("مبلغ تقریبی: {p} تومان", {p: num(Math.round(g * r.cv.unit))}) : ""; };
     const cb = $app.querySelector("#cv-b");
     cb.onclick = () => {

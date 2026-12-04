@@ -10,6 +10,7 @@ from service import Shop
 from ui import esc as e
 from ui import fmt
 from vpn_service import PANEL_FLAG_TITLES, PANEL_FLAGS, STATUS_FA, bar, days_left, fmt_gb, ltr, pextra, pflag
+from web_vpn_cats import cats_card
 from webkit import (T, actor, badge, fdate, get, hidden, inp, layout, page_no, pager, pform, post, redirect, sel, tbl, to_float,
                     to_int, user_link)
 
@@ -268,7 +269,7 @@ async def plans_page(request):
         arows.append([a["id"], f"<b>{e(a['title'])}</b>", f"{ltr(gb_txt(a['gb']) + ' GB')} · {a['days']} {T('روز')}", fmt(a["price"]),
                       badge(_("فعال"), "ok") if a["active"] else badge(_("غیرفعال"), ""), f"<details><summary>{T('ویرایش')}</summary>{edit}</details>", acts])
     aadd = pform(request, "/vpn/addons/add", addon_inputs() + f"<button class='b pri'>➕ {T('افزودن بسته')}</button>", cls="")
-    body = (tabs("plans")
+    body = (tabs("plans") + await cats_card(request, shop, "vpn")
             + f"<div class='card'><h2>📦 {T('پلن‌ها')}</h2>{tbl([_('#'), _('پلن'), _('مدت و حجم'), _('قیمت (ت)'), _('وضعیت'), _('ویرایش'), _('عملیات')], rows, _('هنوز پلنی ثبت نشده است.'))}"
               f"<h3>{T('افزودن پلن')}</h3>{add}</div>"
             f"<div class='card'><h2>➕ {T('بسته‌های افزودنی (حجم/زمان اضافه)')}</h2>"

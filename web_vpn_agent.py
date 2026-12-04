@@ -6,6 +6,7 @@ from ui import fmt
 from vpn_service import bar, days_left, fmt_gb, ltr
 from web_vpn import ST_KIND, gb_txt, st_badge, tabs
 import vpn_panels
+from web_vpn_cats import cats_card
 from webkit import (T, actor, badge, fdate, get, hidden, inp, layout, page_no, pager, pform, post, redirect, sel, tbl, to_float,
                     to_int, user_link)
 
@@ -115,7 +116,7 @@ async def plans_page(request):
            if panels else f"<p class='hint'>{T('ابتدا یک پنل پاسارگارد، مرزبان یا مرزنشین اضافه کنید.')}</p>")
     probe = (pform(request, "/vpn/agent-plans/options", f"<label class='mini'>{T('پنل')}{sel('panel_id', [(p['id'], p['name']) for p in panels])}</label>"
                    f"<button class='b'>🔎 {T('نمایش نقش‌ها / سرویس‌های پنل')}</button>", cls="") if panels else "")
-    body = (tabs("aplans")
+    body = (tabs("aplans") + await cats_card(request, shop, "agent")
             + f"<div class='card'><h2>🧑‍💼 {T('پلن‌های پنل نمایندگی')}</h2>"
               f"{tbl([_('#'), _('پلن'), _('قابلیت‌ها'), _('قیمت (ت)'), _('وضعیت'), _('ویرایش'), _('عملیات')], rows, _('هنوز پلنی ثبت نشده است.'))}"
               f"<h3>{T('افزودن پلن نمایندگی')}</h3>{add}</div>"

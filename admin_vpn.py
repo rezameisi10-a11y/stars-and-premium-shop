@@ -114,6 +114,7 @@ async def hub(shop: Shop):
             [btn("📡 سرویس‌ها", "adm:vpn:sv:all:0", role="admin"), btn("👤 مدیریت کاربران", "adm:vpn:us:0", role="admin")],
             [btn("🔎 جستجو", "adm:vpn:find", role="admin"), btn("🆕 ساخت سرویس دستی", "adm:vpn:new", role="admin")],
             [btn("🧑‍💼 پلن‌های نمایندگی", "adm:vpn:agp", role="admin"), btn("🗂 نماینده‌ها", "adm:vpn:agl:all:0", role="admin")],
+            [btn("📁 دسته‌بندی پلن‌ها", "adm:vc", role="admin")],
             [btn("📊 وضعیت قابلیت‌ها", "adm:vpn:ft", role="admin"), btn("🩺 سلامت پنل‌ها", "adm:vpn:hl", role="admin")],
             [btn("🧰 عملیات گروهی", "adm:vpn:bk", role="admin"), btn("⚙️ تنظیمات", "adm:vpn:st", role="admin")]]
     if pend:

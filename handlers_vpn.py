@@ -10,6 +10,8 @@ from aiogram.types import CallbackQuery, CopyTextButton, InlineKeyboardButton, I
 from handlers_user import order_text
 from i18n import N_
 from service import Shop
+import plancats
+from ui import cat_btn_kw
 from ui import plan_btn_kw, btn, esc, fmt, ikb
 from vpn_ops import MoveError
 from vpn_panels import PanelError
@@ -61,7 +63,7 @@ def _by_panel(plans) -> dict:
     return out
 
 
-async def _show_plans(cb: CallbackQuery, shop: Shop, tr, plans, panel_name="", multi=False):
+async def _show_plans(cb: CallbackQuery, shop: Shop, tr, plans, panel_name="", multi=False, back_text=""):
     rows = []
     if plans:                                       # دو ستون مثل خرید نمایندگی: مشخصات | قیمت
         rows.append([btn(tr("🛡 پلن مناسب خود را انتخاب کنید"), "vpn:agnoop", role="confirm")])
@@ -72,7 +74,7 @@ async def _show_plans(cb: CallbackQuery, shop: Shop, tr, plans, panel_name="", m
         price = tr("❌ ناموجود") if p.get("out_of_stock") else f"{fmt(p['user_price'])} {tr('تومان')}"
         rows.append([btn(spec, f"vpn:p:{p['id']}", role="action", **plan_btn_kw(p, "s")), btn(price, f"vpn:p:{p['id']}", role="action", **plan_btn_kw(p, "p"))])
     if multi:
-        rows.append([btn(tr("🔙 انتخاب لوکیشن/پنل"), "vpn", role="back")])
+        rows.append([btn(back_text or tr("🔙 انتخاب لوکیشن/پنل"), "vpn", role="back")])
     else:
         rows.append([btn(tr("📡 سرویس‌های من"), "vpn:my", role="action")])
         rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
@@ -88,6 +90,16 @@ async def vpn_home(cb: CallbackQuery, shop: Shop, tr):
         return
     u = await shop.db.get_user(cb.from_user.id)
     plans = await shop.vpn.plans_for(u)
+    cats, other = plancats.split(await shop.db.list_cats("vpn", active_only=True), plans)
+    if cats:                                        # دسته‌بندی‌های ساخته‌شده توسط ادمین؛ اول دسته، بعد پلن‌های همان دسته
+        rows = [[btn(f"{c['title']} ({c['count']})", f"vpn:ct:{c['id']}", role="action", **cat_btn_kw(c))] for c in cats]
+        if other:
+            rows.append([btn(f"{tr('📦 سایر پلن‌ها')} ({other})", "vpn:ct:0", role="action")])
+        rows.append([btn(tr("📡 سرویس‌های من"), "vpn:my", role="action")])
+        rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
+        await cb.message.answer(tr("🛡 <b>خرید VPN</b>") + "\n" + tr("دسته‌بندی مورد نظر را انتخاب کنید:"), reply_markup=ikb(rows))
+        await cb.answer()
+        return
     groups = _by_panel(plans)
     if len(groups) <= 1:
         await _show_plans(cb, shop, tr, plans)
@@ -97,6 +109,20 @@ async def vpn_home(cb: CallbackQuery, shop: Shop, tr):
     rows.append([btn(tr("📡 سرویس‌های من"), "vpn:my", role="action")])
     rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
     await cb.message.answer(tr("🛡 <b>خرید VPN</b>") + "\n" + tr("نوع سرویس / لوکیشن را انتخاب کنید:"), reply_markup=ikb(rows))
+    await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^vpn:ct:\d+$"))
+async def vpn_category(cb: CallbackQuery, shop: Shop, tr):
+    cid = int(cb.data.split(":")[2])
+    u = await shop.db.get_user(cb.from_user.id)
+    cats = await shop.db.list_cats("vpn", active_only=True)
+    plans = plancats.plans_in(cats, await shop.vpn.plans_for(u), cid)
+    if not plans:
+        await cb.answer(tr("در حال حاضر پلنی برای فروش موجود نیست."), show_alert=True)
+        return
+    c = next((x for x in cats if x["id"] == cid), None)
+    await _show_plans(cb, shop, tr, plans, c["title"] if c else tr("سایر پلن‌ها"), multi=True, back_text=tr("🔙 دسته‌بندی‌ها"))
     await cb.answer()
 
 
@@ -709,6 +735,27 @@ def _agent_plan_text(p, tr, price) -> str:
         f"\n💰 {fmt(price)} {tr('تومان')}"
 
 
+async def _agent_screen(cb: CallbackQuery, shop: Shop, tr, plans, u, title="", cats=None, other=0, show_cv=True):
+    cv = await shop.vpn.agents.cv_cfg() if show_cv else None
+    head = tr("🧑‍💼 <b>خرید پنل نمایندگی</b>") + (f" — <b>{esc(title)}</b>" if title else "") + "\n" + (tr("پلن مورد نظر را انتخاب کنید؛ پس از پرداخت، پنل شما خودکار ساخته و اطلاعات ورود ارسال می‌شود.") if plans or cats or cv else tr("در حال حاضر پلنی برای فروش موجود نیست."))
+    noop = "vpn:agnoop"
+    rows = []
+    if cats:
+        rows = [[btn(f"{c['title']} ({c['count']})", f"vpn:agct:{c['id']}", role="action", **cat_btn_kw(c))] for c in cats]
+        if other:
+            rows.append([btn(f"{tr('📦 سایر پلن‌ها')} ({other})", "vpn:agct:0", role="action")])
+    elif plans:
+        rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), noop, role="confirm")])
+        rows.append([btn(tr("📊 حجم"), noop, role="back"), btn(tr("💲 قیمت"), noop, role="back")])
+    for p in ([] if cats else plans[:40]):
+        gb = tr("نامحدود") if not p["traffic_gb"] else ltr(f"{p['traffic_gb']:g}GB")
+        rows.append([btn(gb, f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "s")), btn(f"{fmt(p['user_price'])} {tr('تومان')}", f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "p"))])
+    if cv:
+        rows.append([btn(tr("➕ حجم دلخواه"), "vpn:agc", role="action"), btn(f"{fmt(shop._personal(cv['price'], u))} {tr('تومان')}", "vpn:agc", role="action")])
+    rows.append([btn(tr("🔙 دسته‌بندی‌ها") if title else tr("🔙 منوی اصلی"), "vpn:agh" if title else "menu", role="back")])
+    await cb.message.answer(head, reply_markup=ikb(rows))
+
+
 @router.callback_query(F.data == "vpn:agh")
 async def agent_home(cb: CallbackQuery, shop: Shop, tr):
     if not shop.vpn.agents.enabled():
@@ -716,20 +763,25 @@ async def agent_home(cb: CallbackQuery, shop: Shop, tr):
         return
     u = await shop.db.get_user(cb.from_user.id)
     plans = await shop.vpn.agents.plans_for(u)
-    head = tr("🧑‍💼 <b>خرید پنل نمایندگی</b>") + "\n" + (tr("پلن مورد نظر را انتخاب کنید؛ پس از پرداخت، پنل شما خودکار ساخته و اطلاعات ورود ارسال می‌شود.") if plans or await shop.vpn.agents.cv_cfg() else tr("در حال حاضر پلنی برای فروش موجود نیست."))
-    noop = "vpn:agnoop"
-    rows = []
-    if plans:
-        rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), noop, role="confirm")])
-        rows.append([btn(tr("📊 حجم"), noop, role="back"), btn(tr("💲 قیمت"), noop, role="back")])
-    for p in plans[:40]:
-        gb = tr("نامحدود") if not p["traffic_gb"] else ltr(f"{p['traffic_gb']:g}GB")
-        rows.append([btn(gb, f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "s")), btn(f"{fmt(p['user_price'])} {tr('تومان')}", f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "p"))])
-    cv = await shop.vpn.agents.cv_cfg()
-    if cv:
-        rows.append([btn(tr("➕ حجم دلخواه"), "vpn:agc", role="action"), btn(f"{fmt(shop._personal(cv['price'], u))} {tr('تومان')}", "vpn:agc", role="action")])
-    rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
-    await cb.message.answer(head, reply_markup=ikb(rows))
+    cats, other = plancats.split(await shop.db.list_cats("agent", active_only=True), plans)
+    await _agent_screen(cb, shop, tr, plans, u, cats=cats, other=other)
+    await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^vpn:agct:\d+$"))
+async def agent_category(cb: CallbackQuery, shop: Shop, tr):
+    if not shop.vpn.agents.enabled():
+        await cb.answer(tr("فروش پنل نمایندگی فعال نیست."), show_alert=True)
+        return
+    cid = int(cb.data.split(":")[2])
+    u = await shop.db.get_user(cb.from_user.id)
+    cats = await shop.db.list_cats("agent", active_only=True)
+    plans = plancats.plans_in(cats, await shop.vpn.agents.plans_for(u), cid)
+    if not plans:
+        await cb.answer(tr("در حال حاضر پلنی برای فروش موجود نیست."), show_alert=True)
+        return
+    c = next((x for x in cats if x["id"] == cid), None)
+    await _agent_screen(cb, shop, tr, plans, u, title=c["title"] if c else tr("سایر پلن‌ها"), show_cv=False)
     await cb.answer()
 
 

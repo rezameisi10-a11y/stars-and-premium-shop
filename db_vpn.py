@@ -13,6 +13,9 @@ CREATE TABLE IF NOT EXISTS vpn_plans(
   id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, panel_id INTEGER NOT NULL,
   days INTEGER NOT NULL DEFAULT 30, gb REAL NOT NULL DEFAULT 0, price INTEGER NOT NULL DEFAULT 0, cost INTEGER NOT NULL DEFAULT 0,
   ip_limit INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 100, note TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS vpn_cats(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL DEFAULT 'vpn', title TEXT NOT NULL, style TEXT NOT NULL DEFAULT '',
+  pos INTEGER NOT NULL DEFAULT 100, active INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS vpn_addons(
   id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, gb REAL NOT NULL DEFAULT 0, days INTEGER NOT NULL DEFAULT 0,
   price INTEGER NOT NULL DEFAULT 0, cost INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 100);
@@ -61,13 +64,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_vpns_name ON vpn_services(panel_id, name) W
 """
 
 PANEL_FIELDS = {"name", "type", "url", "username", "password", "token", "sub_url", "inbound_ids", "extra", "capacity", "enabled", "sort", "note"}
-PLAN_FIELDS = {"title", "panel_id", "days", "gb", "price", "cost", "ip_limit", "active", "sort", "note", "utype", "s_style", "s_emoji", "p_style", "p_emoji"}
+PLAN_FIELDS = {"title", "panel_id", "days", "gb", "price", "cost", "ip_limit", "active", "sort", "note", "utype", "s_style", "s_emoji", "p_style", "p_emoji", "cat_id"}
 ADDON_FIELDS = {"title", "gb", "days", "price", "cost", "active", "sort"}
 SERVICE_FIELDS = {"panel_id", "plan_id", "name", "status", "expires_at", "total_bytes", "used_bytes", "sub_url", "links", "meta", "title",
                   "notified", "note", "last_sync", "user_id", "is_test"}
 AGENT_PLAN_FIELDS = {"title", "panel_id", "days", "traffic_gb", "max_users", "role_id", "service_ids", "modify_users", "data_min_gb", "data_max_gb",
                      "expire_min_days", "expire_max_days", "price", "cost", "active", "sort", "note", "addon_on", "s_style", "s_emoji", "p_style", "p_emoji",
-                     "custom_gb_on", "custom_gb_price", "custom_gb_min", "custom_gb_max", "custom_days_on", "custom_days_price", "custom_days_min", "custom_days_max"}
+                     "custom_gb_on", "custom_gb_price", "custom_gb_min", "custom_gb_max", "custom_days_on", "custom_days_price", "custom_days_min", "custom_days_max", "cat_id"}
 AGENT_ADDON_FIELDS = {"plan_id", "kind", "amount", "price", "cost", "active", "sort"}
 AGENT_FIELDS = {"user_id", "panel_id", "plan_id", "username", "password", "status", "expires_at", "total_bytes", "used_bytes", "users_count",
                 "max_users", "title", "notified", "note", "last_sync", "meta"}
@@ -349,6 +352,58 @@ class VpnDB:
             "INSERT INTO orders(user_id,product_id,kind,title,qty,ref,target_id,target_username,amount,orig_amount,cost,created_at,updated_at) "
             "VALUES(?,NULL,'vpn',?,?,?,?,NULL,?,?,?,?,?)", (user_id, title, days, ref, user_id, amount, amount, cost, now, now))
         return cur.lastrowid
+
+    # ---------- دسته‌بندی پلن‌ها (kind: vpn | agent)
+    CAT_STYLES = ("", "primary", "success", "danger")
+
+    async def add_cat(self, kind, title, style="") -> int:
+        pos = ((await self.one("SELECT MAX(pos) m FROM vpn_cats WHERE kind=?", (kind,))) or {}).get("m") or 0
+        cur = await self.run("INSERT INTO vpn_cats(kind,title,style,pos) VALUES(?,?,?,?)",
+                             (kind, title.strip()[:40], style if style in self.CAT_STYLES else "", pos + 10))
+        return cur.lastrowid
+
+    async def get_cat(self, cid):
+        return await self.one("SELECT * FROM vpn_cats WHERE id=?", (cid,))
+
+    async def list_cats(self, kind, active_only=False):
+        return await self.all("SELECT * FROM vpn_cats WHERE kind=?" + (" AND active=1" if active_only else "") + " ORDER BY pos, id", (kind,))
+
+    async def update_cat(self, cid, **f):
+        f = {k: v for k, v in f.items() if k in ("title", "style", "pos", "active")}
+        if "style" in f and f["style"] not in self.CAT_STYLES:
+            f["style"] = ""
+        if "title" in f:
+            f["title"] = str(f["title"]).strip()[:40]
+        if f:
+            await self.run(f"UPDATE vpn_cats SET {','.join(k + '=?' for k in f)} WHERE id=?", (*f.values(), cid))
+
+    @staticmethod
+    def _cat_table(kind):
+        return "vpn_agent_plans" if kind == "agent" else "vpn_plans"
+
+    async def delete_cat(self, cid):
+        c = await self.get_cat(cid)
+        if c:
+            await self.run(f"UPDATE {self._cat_table(c['kind'])} SET cat_id=0 WHERE cat_id=?", (cid,))
+            await self.run("DELETE FROM vpn_cats WHERE id=?", (cid,))
+
+    async def move_cat(self, cid, step):
+        c = await self.get_cat(cid)
+        if not c:
+            return
+        cats = await self.list_cats(c["kind"])
+        i = next(k for k, x in enumerate(cats) if x["id"] == cid)
+        j = i + step
+        if 0 <= j < len(cats):
+            cats[i], cats[j] = cats[j], cats[i]
+            for n, x in enumerate(cats):
+                await self.run("UPDATE vpn_cats SET pos=? WHERE id=?", ((n + 1) * 10, x["id"]))
+
+    async def set_plan_cat(self, kind, plan_id, cat_id):
+        await self.run(f"UPDATE {self._cat_table(kind)} SET cat_id=? WHERE id=?", (int(cat_id or 0), plan_id))
+
+    async def cat_plan_counts(self, kind) -> dict:
+        return {r["cat_id"]: r["c"] for r in await self.all(f"SELECT cat_id, COUNT(*) c FROM {self._cat_table(kind)} GROUP BY cat_id")}
 
     # ---------- پلن‌های نمایندگی
     async def add_agent_plan(self, **f) -> int:

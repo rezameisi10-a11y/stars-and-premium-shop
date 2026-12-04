@@ -4,6 +4,7 @@
 - API: POST /app/api/<action>  با هدر X-Init-Data (initData تلگرام؛ اعتبارسنجی HMAC با توکن ربات)
 - ادمین: POST /app/api/admin_login  ← کوکی نشست پنل وب را می‌گذارد و کاربر وارد پنل کامل مدیریت می‌شود.
 همه‌ی منطق (قیمت، تخفیف، پرداخت، تحویل) همان توابع Shop است که ربات هم استفاده می‌کند."""
+import plancats
 import base64
 import hashlib
 import io
@@ -441,9 +442,13 @@ def _vpn_err(ctx: Ctx, e: VpnError) -> ApiError:
     return ApiError(ctx.tr(str(e)))
 
 
+def _cats_out(cats) -> list:
+    return [{"id": c["id"], "title": c["title"], "style": c["style"] if c["style"] in ("primary", "success", "danger") else "", "count": c["count"]} for c in cats]
+
+
 def _plan_dict(ctx: Ctx, p: dict) -> dict:
     return {"id": p["id"], "title": p["title"], "days": p["days"], "gb": p["gb"], "panel": p.get("panel_name", ""), "panel_id": p["panel_id"],
-            "price": _money(ctx, p["user_price"]), "note": p.get("note") or ""}
+            "price": _money(ctx, p["user_price"]), "note": p.get("note") or "", "cat_id": p.get("cat_id") or 0}
 
 
 def _svc_dict(ctx: Ctx, sv: dict, full=False) -> dict:
@@ -476,7 +481,11 @@ async def a_vpn_plans(ctx: Ctx, d: dict) -> dict:
         raise ApiError(ctx.tr("فروش VPN فعال نیست."), 403)
     u = await shop.db.get_user(ctx.uid)
     plans = await shop.vpn.plans_for(u)
-    return {"plans": [_plan_dict(ctx, p) for p in plans], "test": False, "ask_name": (shop.s.get("vpn_name_mode") or "random") == "ask",
+    cats, other = plancats.split(await shop.db.list_cats("vpn", active_only=True), plans)
+    ids = {c["id"] for c in cats}
+    for p in plans:                                         # پلن در دسته‌ی غیرفعال/خالی = «سایر»
+        p["cat_id"] = p.get("cat_id") if p.get("cat_id") in ids else 0
+    return {"plans": [_plan_dict(ctx, p) for p in plans], "cats": _cats_out(cats), "other": other, "test": False, "ask_name": (shop.s.get("vpn_name_mode") or "random") == "ask",
             "discount": (u or {}).get("personal_discount") or 0}
 
 
@@ -717,7 +726,7 @@ async def a_vpn_send(ctx: Ctx, d: dict) -> dict:
 # ------------------------------------------------------------------ پنل نمایندگی
 def _agent_plan_dict(ctx: Ctx, p: dict) -> dict:
     return {"id": p["id"], "title": p["title"], "days": p["days"], "gb": p["traffic_gb"], "max_users": p["max_users"], "panel_id": p["panel_id"],
-            "price": _money(ctx, p["user_price"]), "note": p.get("note") or ""}
+            "price": _money(ctx, p["user_price"]), "note": p.get("note") or "", "cat_id": p.get("cat_id") or 0}
 
 
 def _agent_dict(ctx: Ctx, ag: dict, full=False) -> dict:
@@ -745,7 +754,12 @@ async def a_agent_plans(ctx: Ctx, d: dict) -> dict:
         raise ApiError(ctx.tr("فروش پنل نمایندگی فعال نیست."), 403)
     u = await ctx.shop.db.get_user(ctx.uid)
     cv = await ag.cv_cfg()
-    return {"plans": [_agent_plan_dict(ctx, p) for p in await ag.plans_for(u)], "ask_name": bool(ctx.shop.vpn.agents.ask_kind()), "ask_kind": ctx.shop.vpn.agents.ask_kind(),
+    aplans = await ag.plans_for(u)
+    cats, other = plancats.split(await ctx.shop.db.list_cats("agent", active_only=True), aplans)
+    ids = {c["id"] for c in cats}
+    for p in aplans:
+        p["cat_id"] = p.get("cat_id") if p.get("cat_id") in ids else 0
+    return {"plans": [_agent_plan_dict(ctx, p) for p in aplans], "cats": _cats_out(cats), "other": other, "ask_name": bool(ctx.shop.vpn.agents.ask_kind()), "ask_kind": ctx.shop.vpn.agents.ask_kind(),
             "discount": (u or {}).get("personal_discount") or 0,
             "cv": ({"unit": ctx.shop._personal(cv["price"], u), "unit_text": _money(ctx, ctx.shop._personal(cv["price"], u)), "min": cv["min"], "max": cv["max"],
                     "days": cv["days"], "max_users": cv["users"]} if cv else None)}

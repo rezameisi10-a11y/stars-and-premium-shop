@@ -1,5 +1,6 @@
 """پنل مدیریت داخل ربات (بخش اصلی): خانه، آمار، سفارش‌ها، پرداخت‌ها، کاربران، محصولات، ستاره، بکاپ و وارد کردن بکاپ.
 بخش‌های دیگر در admin_settings.py و admin_manage.py هستند. دسترسی هر بخش با مجوز ادمین کنترل می‌شود."""
+import asyncio
 import io
 import os
 import tempfile
@@ -55,6 +56,7 @@ def home_kb(shop: Shop, uid: int):
 
     add(("📊 آمار", "adm:stats", c("stats")), ("🧾 صف تحویل", "adm:queue", c("orders")))
     add(("💳 رسیدهای منتظر تأیید", "adm:pays", c("receipts")), ("👥 کاربران", "adm:users", c("users_view")))
+    add(("📱 تأیید خودکار پیامکی", "adm:sms", c("receipts")))
     add(("🎫 تیکت‌ها", "adm:tk", c("users_view") and shop.s.get("tickets_on", "1") == "1"))
     add(("📦 محصولات و قیمت", "adm:prod", c("products")), ("💹 نرخ‌ها و قیمت‌گذاری", "adm:rates", c("pricing")))
     add(("⚙️ تنظیمات", "adm:set", c("settings") or c("pricing")), ("🎨 دکمه‌ها و رنگ‌ها", "adm:btn", c("buttons")))
@@ -1029,14 +1031,107 @@ async def paid_stars(m: Message, shop: Shop):
     await m.answer(f"✅ {sp.total_amount} ستاره به ربات اضافه شد." + (f"\n🔁 {n} سفارش صف دوباره تلاش شد." if n else ""))
 
 
+# ============================================================ تأیید خودکار پیامکی
+async def _sms_menu(shop: Shop):
+    s = await shop.settings()
+    on = s.get("sms_on") == "1"
+    cnt = await shop.db.sms_counts()
+    un = cnt.get("unmatched", 0) + cnt.get("ambiguous", 0) + cnt.get("capped", 0)
+    text = ("📱 <b>تأیید خودکار پیامکی</b> " + ("✅ روشن" if on else "⛔ خاموش") + "\n\n"
+            "اپ فورواردر پیامک روی گوشی‌ای که پیامک بانک می‌آید، هر پیامک را به ربات می‌فرستد؛ اگر دقیقاً یک پرداخت کارت‌به‌کارت منتظر با همان مبلغ باشد، خودکار تأیید می‌شود.\n"
+            f"✅ تأییدشده: {cnt.get('matched', 0)} | ❔ مچ‌نشده/نیازمند بررسی: {un}\n"
+            "تنظیمات بیشتر: ⚙️ تنظیمات ← تأیید خودکار پیامکی")
+    kb = ikb([[btn("⛔ خاموش کردن" if on else "✅ روشن کردن", "adm:sms:t", role="reject" if on else "confirm")],
+              [btn("🔗 لینک و QR تنظیم اپ", "adm:sms:qr", role="action")],
+              [btn(f"⏳ پیامک‌های مچ‌نشده ({un})", "adm:sms:un", role="admin"), btn("🗑 حذف همه پیامک‌ها", "adm:sms:clr", role="reject")],
+              back_row()])
+    return text, kb
+
+
+@router.callback_query(F.data == "adm:sms")
+async def cb_sms(cb: CallbackQuery, shop: Shop):
+    text, kb = await _sms_menu(shop)
+    await view(cb, text, kb)
+    await cb.answer()
+
+
+@router.callback_query(F.data == "adm:sms:t")
+async def cb_sms_toggle(cb: CallbackQuery, shop: Shop):
+    cur = (await shop.settings()).get("sms_on") == "1"
+    await shop.sms.secret()
+    await shop.set_setting("sms_on", "0" if cur else "1", f"tg:{cb.from_user.id}")
+    text, kb = await _sms_menu(shop)
+    await view(cb, text, kb)
+    await cb.answer("روشن شد" if not cur else "خاموش شد")
+
+
+@router.callback_query(F.data == "adm:sms:qr")
+async def cb_sms_qr(cb: CallbackQuery, shop: Shop):
+    from aiogram.types import BufferedInputFile
+    from vpn_qr import plain_qr
+    url = shop.sms.hook_url()
+    if not url:
+        await cb.answer("PUBLIC_URL در .env تنظیم نشده؛ بدون آدرس عمومی HTTPS گوشی نمی‌تواند پیامک بفرستد.", show_alert=True)
+        return
+    await cb.answer()
+    cfg = await shop.sms.app_config()
+    await cb.message.answer("📲 <b>لینک دانلود نرم‌افزار اندروید:</b>\nhttps://github.com/automagen-ab/sms-relay/releases/latest\n"
+                            "(همان اپی که ربات DDBOT معرفی می‌کند؛ هر اپ فورواردر پیامک که POST فرمی بفرستد هم کار می‌کند.)\n\n"
+                            f"🔗 آدرس دریافت پیامک: <code>{esc(url)}</code>")
+    png = plain_qr(cfg)
+    if png:
+        await cb.message.answer_photo(BufferedInputFile(png, "sms.png"), caption="📱 با اسکن QR یا کپی کد زیر و «Import Remote from Clipboard» در تنظیمات اپ، تنظیمات خودکار وارد می‌شود.")
+    await cb.message.answer(f"<code>{esc(cfg)}</code>\n\n⚠️ این متن شامل کلید مخفی است؛ برای کسی نفرستید.",
+                            reply_markup=ikb([[btn("♻️ ساخت کلید جدید", "adm:sms:rk", role="reject")]]))
+
+
+@router.callback_query(F.data == "adm:sms:rk")
+async def cb_sms_rekey(cb: CallbackQuery, shop: Shop):
+    await shop.sms.new_secret(f"tg:{cb.from_user.id}")
+    await cb.answer("کلید جدید ساخته شد؛ تنظیم اپ گوشی را دوباره وارد کنید.", show_alert=True)
+
+
+@router.callback_query(F.data == "adm:sms:un")
+async def cb_sms_unmatched(cb: CallbackQuery, shop: Shop):
+    from sms_pay import STATUS_FA
+    rows = await shop.db.sms_list(["unmatched", "ambiguous", "capped"], 10)
+    if not rows:
+        await view(cb, "⏳ پیامک مچ‌نشده‌ای نیست ✅", ikb([[btn("🔙 بازگشت", "adm:sms", role="back")]]))
+        await cb.answer()
+        return
+    t = "⏳ <b>۱۰ پیامک آخرِ مچ‌نشده</b>\n\n" + "\n\n".join(
+        f"#{r['id']} {STATUS_FA.get(r['status'], r['status'])} · {fmt(r['amount'])} تومان\n<code>{esc(r['sender'])}</code>\n{esc(r['body'][:200])}"
+        + (f"\n📝 {esc(r['note'])}" if r["note"] else "") for r in rows)
+    await view(cb, t[:3900], ikb([[btn("🔙 بازگشت", "adm:sms", role="back")]]))
+    await cb.answer()
+
+
+@router.callback_query(F.data == "adm:sms:clr")
+async def cb_sms_clear_ask(cb: CallbackQuery):
+    await view(cb, "🗑 همه‌ی پیامک‌های ذخیره‌شده حذف شود؟ (پرداخت‌های تأییدشده تغییری نمی‌کنند)",
+               ikb([[btn("✅ بله، حذف کن", "adm:sms:clr2", role="reject"), btn("❌ انصراف", "adm:sms", role="back")]]))
+    await cb.answer()
+
+
+@router.callback_query(F.data == "adm:sms:clr2")
+async def cb_sms_clear(cb: CallbackQuery, shop: Shop):
+    n = await shop.db.sms_clear()
+    await shop.db.log(f"tg:{cb.from_user.id}", "sms_clear", str(n))
+    text, kb = await _sms_menu(shop)
+    await view(cb, text, kb)
+    await cb.answer(f"{n} پیامک حذف شد")
+
+
 # ============================================================ بکاپ و وارد کردن بکاپ
 @router.callback_query(F.data == "adm:backup")
 async def cb_backup_menu(cb: CallbackQuery):
     await view(cb, "💾 <b>بکاپ و وارد کردن بکاپ</b>\n\n• «بکاپ کامل» فایل zip شامل دیتابیس (کاربران، سفارش‌ها، تنظیمات، ترجمه‌ها، دکمه‌ها ...) است.\n"
                    "• «با .env» توکن ربات و رمزها هم داخل فایل می‌رود؛ نگهداری امن!\n"
-                   "• «وارد کردن بکاپ»: فایل .zip / .db / .tar.gz را بفرستید تا ربات از روی آن بالا بیاید (تا ۲۰ مگابایت؛ برای فایل بزرگ‌تر از پنل وب استفاده کنید).",
+                   "• «وارد کردن بکاپ»: فایل .zip / .db / .tar.gz را بفرستید تا ربات از روی آن بالا بیاید (تا ۲۰ مگابایت؛ برای فایل بزرگ‌تر از پنل وب استفاده کنید).\n"
+                   "• «مهاجرت از میرزا»: فایل .sql بکاپ ربات میرزا را بفرستید؛ کاربران، موجودی‌ها، پنل‌ها، پلن‌ها و سرویس‌ها اضافه می‌شوند (چیزی جایگزین نمی‌شود).",
          ikb([[btn("📦 بکاپ کامل (zip)", "adm:backup:zip", role="confirm"), btn("🔐 با .env", "adm:backup:env", role="action")],
-              [btn("📥 وارد کردن بکاپ", "adm:restore", role="reject")], back_row()]))
+              [btn("📥 وارد کردن بکاپ", "adm:restore", role="reject")],
+              [btn("🚚 مهاجرت از میرزا", "adm:mirza", role="action")], back_row()]))
     await cb.answer()
 
 
@@ -1122,3 +1217,93 @@ async def cb_restore_go(cb: CallbackQuery, shop: Shop, state: FSMContext):
     await cb.answer()
     if res["restart"]:
         shop.request_restart()
+
+
+# ============================================================ مهاجرت از بکاپ میرزا
+MIRZA_PENDING: dict[int, dict] = {}
+
+
+@router.callback_query(F.data == "adm:mirza")
+async def cb_mirza(cb: CallbackQuery, state: FSMContext, shop: Shop):
+    if shop.admin_perms.get(cb.from_user.id) != "*":
+        await cb.answer("فقط مدیر کامل می‌تواند از میرزا وارد کند.", show_alert=True)
+        return
+    await state.set_state(Adm.mirza)
+    await cb.message.answer("🚚 <b>مهاجرت از ربات میرزا</b>\n\nفایل بکاپ میرزا (دامپ MySQL با پسوند <code>.sql</code>، یا zip/gz) را همین‌جا به‌صورت «فایل» بفرستید (تا ۲۰ مگابایت؛ بزرگ‌تر از «پنل وب ← بکاپ»).\n"
+                            "ابتدا پیش‌نمایش نشان داده می‌شود و چیزی نوشته نمی‌شود تا تأیید کنید. کاربران/سرویس‌های موجود دست نمی‌خورند. برای لغو /admin")
+    await cb.answer()
+
+
+@router.message(Adm.mirza, F.document)
+async def got_mirza_file(m: Message, shop: Shop, state: FSMContext):
+    import import_mirza as im
+    if shop.admin_perms.get(m.from_user.id) != "*":
+        await state.clear()
+        return
+    if (m.document.file_size or 0) > 20 * 1024 * 1024:
+        await m.answer("❌ حجم فایل بیش از ۲۰ مگابایت است؛ از «پنل وب ← بکاپ ← مهاجرت از میرزا» استفاده کنید.")
+        return
+    buf = io.BytesIO()
+    try:
+        await shop.bot.download(m.document, destination=buf)
+        tabs = await asyncio.get_running_loop().run_in_executor(None, lambda: im.parse_sql(im.read_upload(buf.getvalue())))
+        plan = im.build_plan(tabs)
+    except (im.MirzaError, ValueError, IndexError) as e:
+        await m.answer(f"❌ {esc(str(e)[:200])}")
+        return
+    except Exception as e:  # noqa: BLE001
+        await m.answer(f"❌ دریافت فایل ممکن نشد: {esc(str(e)[:120])}")
+        return
+    MIRZA_PENDING[m.from_user.id] = {"plan": plan, "exp": time.time() + 900}
+    await state.clear()
+    s = im.summary(plan)
+    warns = "".join(f"\n⚠️ {esc(w)}" for w in plan["warnings"][:6])
+    await m.answer("🚚 <b>پیش‌نمایش مهاجرت از میرزا</b>\n\n"
+                   f"👥 کاربران: <b>{fmt(s['users'])}</b> (مسدود: {fmt(s['banned'])}، دارای دعوت‌کننده: {fmt(s['referrals'])})\n"
+                   f"👛 مجموع موجودی: <b>{fmt(s['balance_total'])}</b> تومان\n"
+                   f"🖥 پنل‌ها: <b>{fmt(s['panels'])}</b> | 📦 پلن‌ها: <b>{fmt(s['plans'])}</b>\n"
+                   f"📡 سرویس‌ها: <b>{fmt(s['services'])}</b> (ردشده: {fmt(s['skipped_services'])})\n"
+                   f"🏷 کدهای تخفیف: <b>{fmt(s['discounts'])}</b>{warns}\n\n"
+                   "قبل از نوشتن بکاپ ایمنی گرفته می‌شود. ادامه می‌دهید؟",
+                   reply_markup=ikb([[btn("✅ وارد کن + همگام‌سازی با پنل‌ها", "adm:mirza:go:1", role="confirm")],
+                                     [btn("✅ وارد کن (بدون همگام‌سازی)", "adm:mirza:go:0", role="action")],
+                                     [btn("❌ انصراف", "adm:home", role="back")]]))
+
+
+@router.message(Adm.mirza)
+async def mirza_wrong(m: Message):
+    await m.answer("لطفاً فایل بکاپ میرزا را به‌صورت «سند/فایل» بفرستید یا /admin بزنید.")
+
+
+@router.callback_query(F.data.startswith("adm:mirza:go:"))
+async def cb_mirza_go(cb: CallbackQuery, shop: Shop):
+    import import_mirza as im
+    if shop.admin_perms.get(cb.from_user.id) != "*":
+        await cb.answer("فقط مدیر کامل.", show_alert=True)
+        return
+    item = MIRZA_PENDING.pop(cb.from_user.id, None)
+    if not item or item["exp"] < time.time():
+        await cb.answer("مهلت تمام شده؛ فایل را دوباره بفرستید.", show_alert=True)
+        return
+    await cb.answer()
+    await cb.message.answer("⏳ در حال وارد کردن؛ برای فایل‌های بزرگ چند دقیقه طول می‌کشد…")
+    try:
+        res = await im.apply(shop, item["plan"])
+    except Exception as e:  # noqa: BLE001
+        await cb.message.answer(f"❌ ورود ناموفق: {esc(str(e)[:200])}")
+        return
+    sync = {}
+    if cb.data.endswith(":1") and res["new_service_ids"]:
+        sync = await im.sync_new(shop, res["new_service_ids"])
+    await shop.db.log(f"tg:{cb.from_user.id}", "mirza_apply", f"users={res['users_new']} services={res['services_new']}")
+    t = ("✅ <b>مهاجرت انجام شد</b>\n\n"
+         f"👥 کاربران جدید/موجود: {fmt(res['users_new'])} / {fmt(res['users_existing'])}\n👛 موجودی اضافه‌شده: {fmt(res['balances'])} تومان\n"
+         f"🖥 پنل‌ها: {fmt(res['panels_new'])} / {fmt(res['panels_existing'])}\n📦 پلن‌ها: {fmt(res['plans_new'])} / {fmt(res['plans_existing'])}\n"
+         f"📡 سرویس‌ها: {fmt(res['services_new'])} / {fmt(res['services_existing'])}\n🏷 کدهای تخفیف جدید: {fmt(res['discounts_new'])}")
+    if sync:
+        t += f"\n🔄 همگام‌سازی: {fmt(sync['synced'])} موفق، {fmt(sync['failed'])} ناموفق"
+    t += "".join(f"\n⚠️ {esc(x)}" for x in res["errors"])
+    if res.get("safety"):
+        t += f"\n\n🛟 بکاپ ایمنی: <code>{esc(os.path.basename(res['safety']))}</code>"
+    t += "\n\nپنل‌های واردشده را در «VPN ← پنل‌ها» بررسی و «تست اتصال» بزنید."
+    await cb.message.answer(t)

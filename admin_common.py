@@ -51,6 +51,7 @@ class Adm(StatesGroup):
     admin_web = State()
     topup = State()
     restore = State()
+    mirza = State()
     lang_new = State()
     lang_text = State()
     fj_val = State()
@@ -61,7 +62,7 @@ PERM_MAP = [
     ("adm:home", None), ("adm:noop", None), ("adm:web", None), ("menu", None),
     ("adm:stats", "stats"),
     ("adm:queue", "orders"), ("adm:retryall", "orders"), ("adm:ord:", "orders"), ("oadm:", "orders"),
-    ("adm:pays", "receipts"), ("adm:rv", "receipts"), ("padm:", "receipts"),
+    ("adm:pays", "receipts"), ("adm:rv", "receipts"), ("adm:sms", "receipts"), ("padm:", "receipts"),
     ("adm:users", "users_view"), ("adm:ul:", "users_view"), ("adm:u:", "users_view"), ("adm:uo:", "users_view"),
     ("adm:up:", "users_view"), ("adm:ur:", "users_view"), ("adm:uw:", "users_view"),
     ("adm:ub:", "users_edit"), ("adm:ubr:", "users_edit"), ("adm:ubn:", "users_edit"), ("adm:um:", "users_edit"), ("adm:unb:", "users_edit"),
@@ -81,7 +82,7 @@ PERM_MAP = [
     ("adm:admins", "admins"), ("adm:aadd", "admins"), ("adm:arm:", "admins"), ("adm:ap:", "admins"), ("adm:apre:", "admins"),
     ("adm:an:", "admins"), ("adm:aw:", "admins"), ("adm:ad:", "admins"),
     ("adm:stars", "stars"), ("adm:stopup", "stars"), ("adm:grp:", "settings"),
-    ("adm:rpr", "vpn"), ("adm:backup", "backup"), ("adm:restore", "backup"), ("adm:vpn", "vpn"),
+    ("adm:rpr", "vpn"), ("adm:backup", "backup"), ("adm:restore", "backup"), ("adm:vpn", "vpn"), ("adm:vc", "vpn"),
     ("adm:langs", "languages"), ("adm:lg:", "languages"), ("adm:lnew", "languages"), ("adm:lt:", "languages"),
 ]
 _PERM_SORTED = sorted(PERM_MAP, key=lambda x: -len(x[0]))

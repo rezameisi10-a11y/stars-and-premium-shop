@@ -188,6 +188,12 @@ def plan_btn_kw(p: dict, part: str) -> dict:
     return kw
 
 
+def cat_btn_kw(c: dict) -> dict:
+    """رنگ دکمه‌ی یک دسته‌بندی (primary/success/danger)؛ خالی = رنگ پیش‌فرض نقش."""
+    st = c.get("style") or ""
+    return {"style": st} if st in ("primary", "success", "danger") else {}
+
+
 def ikb(rows):
     return InlineKeyboardMarkup(inline_keyboard=rows)
 

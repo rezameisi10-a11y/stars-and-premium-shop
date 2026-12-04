@@ -16,7 +16,7 @@ from webkit import (CSS, NAV, THEME_JS, theme_ctrl, PER_PAGE, ROUTES, actor, bad
                     make_session, nav_allowed, page_no, pager, post, read_session, redirect, safe_next, set_session, sig, status_badge,
                     tbl, user_link)
 
-PUBLIC_EXACT = {"/login", "/auth", "/zarinpal/callback", "/health", "/app"}
+PUBLIC_EXACT = {"/login", "/auth", "/zarinpal/callback", "/health", "/app", "/sms/hook"}
 PUBLIC_PREFIXES = ("/lang/", "/app/")
 MAX_BODY = 2 * 1024 * 1024
 MAX_UPLOAD = 100 * 1024 * 1024
@@ -279,6 +279,7 @@ def create_web_app(shop: Shop) -> web.Application:
     import web_miniapp  # noqa: F401
     import web_reports  # noqa: F401
     import web_shop  # noqa: F401
+    import web_sms  # noqa: F401
     import web_system  # noqa: F401
     import web_users  # noqa: F401
     import web_vpn  # noqa: F401
@@ -295,6 +296,7 @@ def create_web_app(shop: Shop) -> web.Application:
     r.add_get("/logout", logout)
     r.add_get("/lang/{code}", set_lang)
     r.add_get("/zarinpal/callback", shop.zarinpal_callback)
+    r.add_post("/sms/hook", web_sms.hook)
     for method, path, handler, perm in ROUTES:
         r.add_route(method, path, guarded(handler, perm))
     return app

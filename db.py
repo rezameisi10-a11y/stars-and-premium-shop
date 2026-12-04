@@ -47,6 +47,11 @@ CREATE TABLE IF NOT EXISTS payments(
   status TEXT NOT NULL DEFAULT 'pending', ref TEXT, receipt_file_id TEXT,
   created_at INTEGER NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS ux_pay_ref ON payments(method, ref);
+CREATE TABLE IF NOT EXISTS sms_inbox(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, h TEXT NOT NULL UNIQUE, sender TEXT NOT NULL DEFAULT '', body TEXT NOT NULL DEFAULT '',
+  sms_ts TEXT NOT NULL DEFAULT '', checksum TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new',
+  amount INTEGER NOT NULL DEFAULT 0, payment_id INTEGER, note TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_sms_status ON sms_inbox(status, id);
 CREATE TABLE IF NOT EXISTS wallet_tx(
   id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, amount INTEGER NOT NULL,
   reason TEXT NOT NULL DEFAULT '', ref_key TEXT, created_at INTEGER NOT NULL);
@@ -100,6 +105,8 @@ CREATE INDEX IF NOT EXISTS ix_rw_status ON referral_rewards(status, release_at);
 
 # ستون‌های اضافه‌شده در نسخه‌های جدید؛ برای دیتابیس‌های قدیمی
 MIGRATIONS = [
+    ("vpn_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
+    ("vpn_agent_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
     ("users", "referrer_id", "INTEGER"),
     ("users", "last_seen", "INTEGER"),
     ("users", "lang", "TEXT"),
@@ -300,15 +307,33 @@ class DB(VpnDB, TicketDB):
         r = await cur.fetchone()
         return dict(r) if r else None
 
+    defer = 0                                   # >0: داخل bulk — commit فقط در پایان (ورود دسته‌ای سریع)
+
     async def run(self, sql, args=()):
         async with self.lock:
             try:
                 cur = await self.conn.execute(sql, args)
-                await self.conn.commit()
+                if not self.defer:
+                    await self.conn.commit()
                 return cur
             except Exception:
-                await self.conn.rollback()
+                if not self.defer:
+                    await self.conn.rollback()
                 raise
+
+    def bulk(self):
+        """async with db.bulk(): ... — همه‌ی run()ها با یک commit در پایان (برای ورود هزاران ردیف)."""
+        db = self
+
+        class _B:
+            async def __aenter__(self):
+                db.defer += 1
+
+            async def __aexit__(self, et, ev, tb):
+                db.defer -= 1
+                async with db.lock:
+                    await (db.conn.rollback() if et else db.conn.commit())
+        return _B()
 
     # ---------- تنظیمات ----------
     async def settings(self) -> dict:
@@ -404,13 +429,16 @@ class DB(VpnDB, TicketDB):
                     "INSERT OR IGNORE INTO wallet_tx(user_id,amount,reason,ref_key,created_at) VALUES(?,?,?,?,?)",
                     (uid, amount, reason, ref_key, int(time.time())))
                 if cur.rowcount == 0:
-                    await self.conn.rollback()
+                    if not self.defer:
+                        await self.conn.rollback()
                     return False
                 await self.conn.execute("UPDATE users SET balance=balance+? WHERE id=?", (amount, uid))
-                await self.conn.commit()
+                if not self.defer:
+                    await self.conn.commit()
                 return True
             except Exception:
-                await self.conn.rollback()
+                if not self.defer:
+                    await self.conn.rollback()
                 raise
 
     async def deduct_balance(self, uid, amount, reason="") -> bool:
@@ -858,6 +886,40 @@ class DB(VpnDB, TicketDB):
 
     async def rc_review_count(self) -> int:
         return (await self.one("SELECT COUNT(*) c FROM payments WHERE rc_state='review'"))["c"]
+
+    # ---------- پیامک بانک (تأیید خودکار) ----------
+    async def sms_add(self, h, sender, body, ts, checksum):
+        try:
+            cur = await self.run("INSERT INTO sms_inbox(h,sender,body,sms_ts,checksum,created_at) VALUES(?,?,?,?,?,?)",
+                                 (h, sender, body, ts, checksum, int(time.time())))
+            return cur.lastrowid
+        except sqlite3.IntegrityError:
+            return None
+
+    async def sms_set(self, sid, status, amount=None, payment_id=None, note=""):
+        await self.run("UPDATE sms_inbox SET status=?, amount=COALESCE(?,amount), payment_id=COALESCE(?,payment_id), note=? WHERE id=?",
+                       (status, amount, payment_id, note[:200], sid))
+
+    async def sms_list(self, statuses=None, limit=30):
+        if statuses:
+            q = ",".join("?" * len(statuses))
+            return await self.all(f"SELECT * FROM sms_inbox WHERE status IN ({q}) ORDER BY id DESC LIMIT ?", (*statuses, limit))
+        return await self.all("SELECT * FROM sms_inbox ORDER BY id DESC LIMIT ?", (limit,))
+
+    async def sms_counts(self) -> dict:
+        return {r["status"]: r["c"] for r in await self.all("SELECT status, COUNT(*) c FROM sms_inbox GROUP BY status")}
+
+    async def sms_clear(self, statuses=None) -> int:
+        if statuses:
+            q = ",".join("?" * len(statuses))
+            cur = await self.run(f"DELETE FROM sms_inbox WHERE status IN ({q})", tuple(statuses))
+        else:
+            cur = await self.run("DELETE FROM sms_inbox")
+        return cur.rowcount
+
+    async def sms_payment_candidates(self, amount, since):
+        return await self.all("SELECT * FROM payments WHERE method='card' AND status IN ('pending','waiting_admin') "
+                              "AND amount=? AND created_at>=? ORDER BY id", (amount, since))
 
     async def pending_payments(self, method=None, status="pending"):
         if method:

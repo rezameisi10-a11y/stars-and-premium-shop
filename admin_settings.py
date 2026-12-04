@@ -307,7 +307,7 @@ async def cb_fj_style(cb: CallbackQuery, shop: Shop):
 
 @router.callback_query(F.data.startswith("adm:fje:"))
 async def cb_fj_edit(cb: CallbackQuery, shop: Shop, state: FSMContext):
-    _, _, _, i, field = cb.data.split(":")
+    _, _, i, field = cb.data.split(":")
     await state.set_state(Adm.fj_val)
     await state.update_data(i=int(i), field=field)
     await cb.message.answer(f"✏️ <b>{FJ_FIELDS[field]}</b> را بفرستید.\nبرای خالی کردن «-» بفرستید. (لغو: /admin)",
@@ -387,6 +387,9 @@ async def got_fj(m: Message, shop: Shop, state: FSMContext):
     if not 0 <= i < len(items):
         await state.clear()
         await m.answer("کانال پیدا نشد.")
+        return
+    if field == "e" and text != "-" and not text.isdigit():
+        await m.answer("❌ آیدی ایموجی پریمیوم باید فقط عدد باشد. دوباره بفرستید یا /admin.")
         return
     items[i][field] = "" if text == "-" else text
     ok, err = await shop.set_force_list(items, uid)
