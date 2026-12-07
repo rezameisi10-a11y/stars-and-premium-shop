@@ -225,9 +225,9 @@ async def buy(cb: CallbackQuery, shop: Shop, state: FSMContext, lang: str, tr):
             reply_markup=ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True))
     else:
         rows = [[KeyboardButton(text=tr("👤 انتخاب گیرنده"), request_users=KeyboardButtonRequestUsers(
-                    request_id=1, user_is_bot=False, max_quantity=1))],
+                    request_id=1, user_is_bot=False, max_quantity=1, request_username=True))],
                 [KeyboardButton(text=tr("🙋 برای خودم"))], [KeyboardButton(text=tr("❌ انصراف"))]]
-        await cb.message.answer(f"{title}\n" + tr("گیرنده را انتخاب کنید:"),
+        await cb.message.answer(f"{title}\n" + tr("گیرنده را انتخاب کنید:") + "\n" + tr("یا یوزرنیم گیرنده را تایپ کنید (مثال: @username)"),
                                 reply_markup=ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True))
     await cb.answer()
 
@@ -267,6 +267,12 @@ async def cancel_target(m: Message, shop: Shop, state: FSMContext, lang: str, tr
     await show_menu(m, shop, lang)
 
 
+async def _need_username(shop, p) -> bool:
+    """با تحویل Marketapp گیرنده حتماً باید @username داشته باشد (آیدی عددی کافی نیست)."""
+    st = await shop.settings()
+    return bool(p) and st.get(f"deliver_{p['kind']}_mode") == "marketapp"
+
+
 @router.message(Buy.target, F.users_shared)
 async def got_shared(m: Message, shop: Shop, state: FSMContext, lang: str, tr):
     data = await state.get_data()
@@ -274,7 +280,12 @@ async def got_shared(m: Message, shop: Shop, state: FSMContext, lang: str, tr):
     if p and p["kind"] == "stars":
         await m.answer(tr("برای استارز، یوزرنیم گیرنده را تایپ کنید."))
         return
-    await _create_and_offer(m, shop, state, lang, tr, m.users_shared.users[0].user_id, None)
+    u0 = m.users_shared.users[0]
+    uname = (getattr(u0, "username", None) or "").lstrip("@") or None
+    if not uname and await _need_username(shop, p):
+        await m.answer(tr("این کاربر یوزرنیم تلگرام ندارد؛ تحویل پریمیوم فقط با @username ممکن است. یوزرنیم گیرنده را تایپ کنید (مثال: @username)، یا از گیرنده بخواهید یوزرنیم تنظیم کند."))
+        return
+    await _create_and_offer(m, shop, state, lang, tr, u0.user_id, uname)
 
 
 @router.message(Buy.target, txt_is("🙋 برای خودم"))
@@ -287,16 +298,16 @@ async def for_me(m: Message, shop: Shop, state: FSMContext, lang: str, tr):
             return
         await _create_and_offer(m, shop, state, lang, tr, m.from_user.id, m.from_user.username)
     else:
-        await _create_and_offer(m, shop, state, lang, tr, m.from_user.id, None)
+        if not m.from_user.username and await _need_username(shop, p):
+            await m.answer(tr("شما یوزرنیم تلگرام ندارید؛ تحویل پریمیوم فقط با @username ممکن است. یوزرنیم گیرنده را تایپ کنید یا در تلگرام برای خودتان یوزرنیم تنظیم کنید."))
+            return
+        await _create_and_offer(m, shop, state, lang, tr, m.from_user.id, m.from_user.username)
 
 
 @router.message(Buy.target, F.text)
 async def got_username(m: Message, shop: Shop, state: FSMContext, lang: str, tr):
     data = await state.get_data()
     p = await shop.db.get_product(data["product_id"])
-    if p and p["kind"] != "stars":
-        await m.answer(tr("از دکمه‌های پایین صفحه برای انتخاب گیرنده استفاده کنید."))
-        return
     mt = USERNAME_RE.match(m.text.strip())
     if not mt:
         await m.answer(tr("یوزرنیم نامعتبر است. مثال: @username"))
