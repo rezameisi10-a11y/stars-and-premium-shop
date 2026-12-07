@@ -643,6 +643,8 @@ async def button_card(shop: Shop, bid):
           [btn("🚫 غیرفعال" if b["enabled"] else "✅ فعال", f"adm:bena:{bid}", role="admin"), btn("✏️ متن دکمه", f"adm:bren:{bid}", role="action")]]
     if b["action"] in ("url", "text"):
         kb.append([btn("🔗 ویرایش لینک" if b["action"] == "url" else "📝 ویرایش متن پیام", f"adm:bext:{bid}", role="action")])
+    if b["action"] not in ("url", "text"):
+        kb.append([btn("📝 متن‌های این صفحه (ایموجی پریمیوم)", f"adm:xt:mb:{bid}", role="action")])
     kb.append([btn("◀️", f"adm:bmv:{bid}:left", role="nav"), btn("▶️", f"adm:bmv:{bid}:right", role="nav"),
                btn("🔼 ردیف", f"adm:bmv:{bid}:rowup", role="nav"), btn("🔽 ردیف", f"adm:bmv:{bid}:rowdown", role="nav")])
     kb.append([btn("↗️ ادغام با ردیف بالا", f"adm:bmv:{bid}:join_up", role="nav"), btn("↙️ جدا کردن", f"adm:bmv:{bid}:split", role="nav")])
@@ -986,6 +988,7 @@ async def bk_card(shop: Shop, idx: int):
           [btn("🌟 ایموجی پریمیوم", f"adm:bke:{idx}", role="action"), btn("✖️ حذف ایموجی", f"adm:bke:{idx}:clr", role="reject")]]
     if not c["dyn"]:
         kb.append([btn("✏️ متن دکمه", f"adm:bkt:{idx}", role="action"), btn("✖️ حذف متن", f"adm:bkt:{idx}:clr", role="reject")])
+    kb.append([btn("📝 متن‌های این صفحه (ایموجی پریمیوم)", f"adm:xt:kb:{idx}", role="action")])
     kb.append(back_row(f"adm:ba:{c['scope']}:0"))
     return text, ikb(kb)
 

@@ -1,0 +1,2498 @@
+{
+"کمی آهسته‌تر؛ چند ثانیه بعد دوباره بپرسید.": [
+"ai_support.py:_limits",
+"msg"
+],
+"سقف پرسش امروز شما تمام شد؛ فردا دوباره بپرسید یا با پشتیبان انسانی صحبت کنید.": [
+"ai_support.py:_limits",
+"msg"
+],
+"پشتیبان هوشمند امروز مشغول است؛ لطفاً با پشتیبان انسانی صحبت کنید.": [
+"ai_support.py:_limits",
+"msg"
+],
+"پشتیبان هوشمند موقتاً در دسترس نیست؛ کمی بعد دوباره تلاش کنید.": [
+"ai_support.py:_call",
+"msg"
+],
+"لطفاً سؤال خود را به‌صورت متن بنویسید.": [
+"ai_support.py:ask",
+"msg"
+],
+"پشتیبان هوشمند فعال نیست.": [
+"ai_support.py:ask",
+"msg"
+],
+"عکس پذیرفته نشد؛ مشکل را به‌صورت متن بنویسید.": [
+"ai_support.py:ask",
+"msg"
+],
+"حجم عکس زیاد است؛ عکس کوچک‌تر بفرستید.": [
+"ai_support.py:ask",
+"msg"
+],
+"به فروشگاه خدمات مجازی تلگرام خوش آمدید 🌟\nیکی از گزینه‌های زیر را انتخاب کنید.": [
+"db.py:<module>",
+"msg"
+],
+"📜 <b>قوانین</b>\n۱) سفارش پس از تحویل قابل بازگشت نیست.\n۲) یوزرنیم/گیرنده را با دقت وارد کنید.\n۳) در صورت مشکل با پشتیبانی در ارتباط باشید.": [
+"db.py:<module>",
+"msg"
+],
+"🛠 ربات در حال بروزرسانی است. کمی بعد دوباره تلاش کنید.": [
+"db.py:<module>",
+"msg"
+],
+"برای استفاده از ربات ابتدا در کانال ما عضو شوید و سپس «بررسی عضویت» را بزنید.": [
+"db.py:<module>",
+"msg"
+],
+"ممنون از خرید شما 🌟": [
+"db.py:<module>",
+"btn"
+],
+"⭐ خرید استارز": [
+"db.py:<module>",
+"btn"
+],
+"👑 پریمیوم": [
+"db.py:<module>",
+"btn"
+],
+"🎁 گیفت تلگرام": [
+"db.py:<module>",
+"btn"
+],
+"🛡 خرید VPN": [
+"db.py:<module>",
+"btn"
+],
+"👛 کیف پول + شارژ": [
+"db.py:<module>",
+"btn"
+],
+"🧾 سفارش‌های من": [
+"db.py:<module>",
+"btn"
+],
+"🎁 اکانت تست رایگان": [
+"db.py:<module>",
+"btn"
+],
+"📡 سرویس‌های VPN من": [
+"db.py:<module>",
+"btn"
+],
+"🧑‍💼 خرید پنل نمایندگی": [
+"db.py:<module>",
+"btn"
+],
+"🗂 پنل‌های نمایندگی من": [
+"db.py:<module>",
+"btn"
+],
+"🤝 زیرمجموعه‌گیری": [
+"db.py:<module>",
+"btn"
+],
+"📜 قوانین": [
+"db.py:<module>",
+"btn"
+],
+"🤖 پشتیبان هوشمند": [
+"db.py:<module>",
+"btn"
+],
+"☎️ پشتیبانی": [
+"db.py:<module>",
+"btn"
+],
+"🌐 زبان / Language": [
+"db.py:<module>",
+"btn"
+],
+"⚙️ پنل مدیریت": [
+"db.py:<module>",
+"btn"
+],
+"🧾 رسیدها": [
+"groupfeed.py:<module>",
+"btn"
+],
+"🛒 فروش": [
+"groupfeed.py:<module>",
+"btn"
+],
+"👤 کاربران جدید": [
+"groupfeed.py:<module>",
+"btn"
+],
+"⚠️ هشدارها و خطاها": [
+"groupfeed.py:<module>",
+"btn"
+],
+"📊 گزارش شبانه": [
+"groupfeed.py:<module>",
+"btn"
+],
+"💾 بکاپ": [
+"groupfeed.py:<module>",
+"btn"
+],
+"✅ سرویس «{n}» هنوز {v} حجم و {d} زمان باقی‌مانده دارد؛ پس مشکل از تمام شدن حجم یا زمان نیست. لطفاً مشکل خود را بیان کنید یا عکس خطا را بفرستید.": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"✅ درخواست شما برای پشتیبان انسانی ثبت شد.": [
+"handlers_ai.py:ai_human",
+"msg"
+],
+"⚠️ {w} سرویس «{n}» تمام شده است؛ مشکل از همین‌جاست. از دکمه‌ی زیر می‌توانید اشتراک خود را تمدید کنید.": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"{d} روز": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"بدون محدودیت زمانی": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"{g} گیگابایت": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"حجم نامحدود": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"🔧 کدام سرویس مشکل دارد؟ از لیست زیر انتخاب کنید:": [
+"handlers_ai.py:_pick_prompt",
+"msg"
+],
+"🤖 <b>پشتیبان هوشمند</b>\nسؤال خود را بنویسید؛ درباره‌ی محصولات، قیمت‌ها، آموزش اتصال، وضعیت سرویس‌های شما و هر چیز دیگر راهنمایی می‌کنم.\n📷 اگر مشکلی دارید، عکس (اسکرین‌شات) خطا را بفرستید تا تحلیل کنم و دلایل احتمالی و راه‌حل را بگویم.\nبرای پایان، «✅ پایان گفتگو» را بزنید.": [
+"handlers_ai.py:ai_start",
+"msg"
+],
+"⏳ سرویس «{n}» هنوز تحویل داده نشده و در انتظار تحویل دستی است. اگر طولانی شده، دکمه‌ی «حل نشد» را بزنید.": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"حجم و زمان": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"⏸ سرویس «{n}» غیرفعال است؛ از کارت سرویس می‌توانید آن را روشن کنید. اگر روشن بود و باز مشکل دارید، توضیح بدهید.": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"(اطلاعات از پنل به‌صورت لحظه‌ای خوانده نشد و ممکن است چند دقیقه قدیمی باشد.)": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"🎉 خوشحالیم که حل شد! هر وقت سؤالی داشتید دوباره بپرسید.": [
+"handlers_ai.py:ai_ok",
+"msg"
+],
+"🎫 تیکت شما #{n} ساخته شد؛ پاسخ پشتیبانی همین‌جا در ربات می‌آید.": [
+"handlers_ai.py:ai_human",
+"msg"
+],
+"☎️ پشتیبانی: {u}": [
+"handlers_ai.py:ai_human",
+"msg"
+],
+"گفتگو پایان یافت. هر وقت سؤالی داشتید دوباره از منو «🤖 پشتیبان هوشمند» را بزنید.": [
+"handlers_ai.py:ai_end",
+"msg"
+],
+"✅ پایان گفتگو": [
+"handlers_ai.py:_kb",
+"btn"
+],
+"🔹 مشکل دیگری دارم (مربوط به سرویس نیست)": [
+"handlers_ai.py:_pick_kb",
+"btn"
+],
+"چه مشکلی دارید؟ توضیح بدهید یا عکس (اسکرین‌شات) خطا را بفرستید.": [
+"handlers_ai.py:ai_choose",
+"msg"
+],
+"پیدا نشد.": [
+"handlers_ai.py:ai_choose",
+"alert"
+],
+"حجم": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"زمان": [
+"handlers_ai.py:_state_msg",
+"msg"
+],
+"عکس دریافت نشد؛ دوباره بفرستید یا مشکل را بنویسید.": [
+"handlers_ai.py:ai_photo",
+"msg"
+],
+"✅ مشکلم حل شد": [
+"handlers_ai.py:_kb",
+"btn"
+],
+"❌ حل نشد؛ وصلم کن به پشتیبانی": [
+"handlers_ai.py:_kb",
+"btn"
+],
+"🔁 انتخاب سرویس دیگر": [
+"handlers_ai.py:_kb",
+"btn"
+],
+"📡 کارت سرویس": [
+"handlers_ai.py:_state_msg",
+"btn"
+],
+"👤 صحبت با پشتیبان انسانی": [
+"handlers_ai.py:_kb",
+"btn"
+],
+"🔄 تمدید": [
+"handlers_ai.py:_state_msg",
+"btn"
+],
+"➕ خرید حجم اضافه": [
+"handlers_ai.py:_state_msg",
+"btn"
+],
+"👑 اشتراک پریمیوم": [
+"handlers_user.py:<module>",
+"btn"
+],
+"❌ انصراف": [
+"handlers_user.py:<module>",
+"btn"
+],
+"🙋 برای خودم": [
+"handlers_user.py:<module>",
+"btn"
+],
+"با لینک اختصاصی خود دوستانتان را دعوت کنید؛ از هر سفارش تحویل‌شده‌ی آن‌ها <b>{pct}٪</b> پورسانت به کیف پولتان اضافه می‌شود.": [
+"handlers_user.py:referral",
+"msg"
+],
+"💰 مجموع پورسانت: <b>{n}</b> تومان": [
+"handlers_user.py:referral",
+"msg"
+],
+"محصول مورد نظر را انتخاب کنید:": [
+"handlers_user.py:catalog",
+"msg"
+],
+"گیرنده: {who}": [
+"handlers_user.py:order_text",
+"msg"
+],
+"روش پرداخت را انتخاب کنید:": [
+"handlers_user.py:order_text",
+"msg"
+],
+"✅ پرداخت شما تأیید شده است.": [
+"handlers_user.py:check_payment",
+"msg"
+],
+"⏳ هنوز پرداختی دریافت نشده است.": [
+"handlers_user.py:check_payment",
+"msg"
+],
+"⌛ مهلت این پرداخت تمام شده است.": [
+"handlers_user.py:check_payment",
+"msg"
+],
+"❌ پرداخت رد شده است.": [
+"handlers_user.py:check_payment",
+"msg"
+],
+"👛 <b>کیف پول و مشخصات شما</b>": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🆔 شناسه عددی: <code>{v}</code>": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"📅 تاریخ عضویت: {v}": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🌐 زبان: {v}": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🧾 سفارش‌ها: <b>{n}</b> (تحویل‌شده: {d})": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"📈 مجموع خرید: <b>{v}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"➕ مجموع شارژ: <b>{v}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🤝 دعوت‌شده‌ها: <b>{n}</b>": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"👛 موجودی کیف پول شما: <b>{b}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"✅ زبان تغییر کرد.": [
+"handlers_user.py:set_lang",
+"alert"
+],
+"🤝 <b>زیرمجموعه‌گیری</b>": [
+"handlers_user.py:referral",
+"msg"
+],
+"🎁 به‌ازای هر دوست تأییدشده <b>{b}</b> تومان جایزه می‌گیرید.": [
+"handlers_user.py:referral",
+"msg"
+],
+"⚠️ جایزه وقتی فعال می‌شود که دوست شما در کانال ما عضو شود و عضو بماند.": [
+"handlers_user.py:referral",
+"msg"
+],
+"🕓 در انتظار واریز: <b>{n}</b> تومان": [
+"handlers_user.py:referral",
+"msg"
+],
+"🎁 تخفیف اختصاصی شما ({p}٪) در قیمت‌ها اعمال شده است.": [
+"handlers_user.py:catalog",
+"msg"
+],
+"قیمت اصلی: {orig} | کد {code}": [
+"handlers_user.py:order_text",
+"msg"
+],
+"✅ گیرنده ثبت شد.": [
+"handlers_user.py:_create_and_offer",
+"msg"
+],
+"لغو شد.": [
+"handlers_user.py:cancel_target",
+"msg"
+],
+"🏷 کد تخفیف را بفرستید (برای انصراف /start):": [
+"handlers_user.py:ask_discount",
+"msg"
+],
+"🚫 پرداخت لغو شد. اگر مبلغی واریز کرده‌اید با پشتیبانی تماس بگیرید.": [
+"handlers_user.py:cancel_pay",
+"msg"
+],
+"🧾 رسید دریافت شد. پس از بررسی ادمین، نتیجه همین‌جا اعلام می‌شود.": [
+"handlers_user.py:receipt",
+"msg"
+],
+"لطفاً فقط عکس رسید را ارسال کنید. برای خروج /start را بزنید.": [
+"handlers_user.py:receipt_wrong",
+"msg"
+],
+"🙍 نام: {v}": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"👤 نام کاربری: @{v}": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🕒 آخرین بازدید: {v}": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🎁 تخفیف اختصاصی: {v}٪": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"⏳ در انتظار پرداخت: <b>{n}</b>": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"🕓 در صف/دارای مشکل: <b>{n}</b>": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"💰 مجموع پورسانت: <b>{v}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg"
+],
+"مبلغ شارژ را به تومان بفرستید (حداقل {lo}):": [
+"handlers_user.py:topup",
+"msg"
+],
+"✅ عضویت تأیید شد": [
+"handlers_user.py:join_check",
+"alert"
+],
+"هنوز عضو کانال نشده‌اید.": [
+"handlers_user.py:join_check",
+"alert"
+],
+"☎️ پشتیبانی هنوز تنظیم نشده است.": [
+"handlers_user.py:support",
+"msg"
+],
+"قوانینی ثبت نشده است.": [
+"handlers_user.py:rules",
+"msg"
+],
+"فعلاً موردی برای فروش موجود نیست.": [
+"handlers_user.py:catalog",
+"alert"
+],
+"◀️ قبلی": [
+"handlers_user.py:catalog",
+"btn"
+],
+"بعدی ▶️": [
+"handlers_user.py:catalog",
+"btn"
+],
+"🔙 منوی اصلی": [
+"handlers_user.py:catalog",
+"btn"
+],
+"این محصول در دسترس نیست.": [
+"handlers_user.py:buy",
+"alert"
+],
+"این محصول دیگر در دسترس نیست.": [
+"handlers_user.py:_create_and_offer",
+"msg"
+],
+"برای استارز، یوزرنیم گیرنده را تایپ کنید.": [
+"handlers_user.py:got_shared",
+"msg"
+],
+"این کاربر یوزرنیم تلگرام ندارد؛ تحویل پریمیوم فقط با @username ممکن است. یوزرنیم گیرنده را تایپ کنید (مثال: @username)، یا از گیرنده بخواهید یوزرنیم تنظیم کند.": [
+"handlers_user.py:got_shared",
+"msg"
+],
+"یوزرنیم نامعتبر است. مثال: @username": [
+"handlers_user.py:got_username",
+"msg"
+],
+"این سفارش دیگر قابل ویرایش نیست.": [
+"handlers_user.py:ask_discount",
+"alert"
+],
+"این سفارش دیگر قابل پرداخت نیست.": [
+"handlers_user.py:_own_pending",
+"alert"
+],
+"این پرداخت دیگر قابل انصراف نیست (رسید ارسال شده یا پرداخت بسته شده است).": [
+"handlers_user.py:cancel_pay",
+"alert"
+],
+"برای ادامه از منوی اصلی استفاده کنید.": [
+"handlers_user.py:cancel_order",
+"msg"
+],
+"این پرداخت دیگر فعال نیست. دوباره از منو اقدام کنید.": [
+"handlers_user.py:receipt",
+"msg"
+],
+"پرداخت پیدا نشد.": [
+"handlers_user.py:check_payment",
+"alert"
+],
+"مبلغ نامعتبر است. بین {lo} تا {hi} تومان، فقط عدد.": [
+"handlers_user.py:topup_amount",
+"msg"
+],
+"هنوز سفارشی ندارید.": [
+"handlers_user.py:my_orders",
+"alert"
+],
+"ت": [
+"handlers_user.py:my_orders",
+"msg"
+],
+"✅ تأییدشده: <b>{n}</b>": [
+"handlers_user.py:referral",
+"msg"
+],
+"یوزرنیم تلگرام گیرنده را بفرستید (مثال: @username):": [
+"handlers_user.py:buy",
+"msg"
+],
+"یا یوزرنیم گیرنده را تایپ کنید (مثال: @username)": [
+"handlers_user.py:buy",
+"msg"
+],
+"مبلغ: {amount}": [
+"handlers_user.py:order_text",
+"msg"
+],
+"شما یوزرنیم ندارید؛ یوزرنیم گیرنده را تایپ کنید.": [
+"handlers_user.py:for_me",
+"msg"
+],
+"شما یوزرنیم تلگرام ندارید؛ تحویل پریمیوم فقط با @username ممکن است. یوزرنیم گیرنده را تایپ کنید یا در تلگرام برای خودتان یوزرنیم تنظیم کنید.": [
+"handlers_user.py:for_me",
+"msg"
+],
+"برای شارژ نمی‌توان از کیف پول استفاده کرد.": [
+"handlers_user.py:pay",
+"alert"
+],
+"✅ پرداخت از کیف پول انجام شد؛ سفارش #{oid} در حال تحویل است.": [
+"handlers_user.py:pay",
+"msg"
+],
+"موجودی کیف پول کافی نیست.": [
+"handlers_user.py:pay",
+"alert"
+],
+"🚫 لغو شد.": [
+"handlers_user.py:cancel_order",
+"msg"
+],
+"شارژ کیف پول به مبلغ <b>{amount}</b> تومان": [
+"handlers_user.py:topup_amount",
+"msg"
+],
+"🧾 آخرین سفارش‌های شما:": [
+"handlers_user.py:my_orders",
+"msg"
+],
+"⏳ در انتظار عضویت: <b>{n}</b>": [
+"handlers_user.py:referral",
+"msg"
+],
+"👤 انتخاب گیرنده": [
+"handlers_user.py:buy",
+"btn"
+],
+"👥 تعداد دعوت‌شده‌ها: <b>{n}</b>": [
+"handlers_user.py:referral",
+"msg"
+],
+"گیرنده را انتخاب کنید:": [
+"handlers_user.py:buy",
+"msg"
+],
+"آخرین تراکنش‌ها:": [
+"handlers_user.py:wallet",
+"msg"
+],
+"🧾 سفارش #{oid}": [
+"handlers_user.py:order_text",
+"msg"
+],
+"➕ شارژ کیف پول": [
+"handlers_user.py:wallet",
+"btn"
+],
+"🔗 لینک شما:": [
+"handlers_user.py:referral",
+"msg"
+],
+"نام کاربری ادمین پنل را به‌صورت انگلیسی بفرستید (حداقل ۴ حرف؛ حروف کوچک انگلیسی، عدد یا _ ، حداکثر ۴۰). برای انصراف /start:": [
+"handlers_vpn.py:_ask_text",
+"msg"
+],
+"نامحدود": [
+"handlers_vpn.py:_plan_label",
+"msg"
+],
+"📦 <b>خرید حجم اضافه</b>\nحداقل حجم خرید: {a} گیگابایت\nحداکثر حجم خرید: {b} گیگابایت\nقیمت هر گیگابایت: {p} تومان\n\nمقدار دلخواه را (فقط عدد، به گیگابایت) بفرستید. برای انصراف /start:": [
+"handlers_vpn.py:vpn_custom_ask",
+"msg"
+],
+"⏳ <b>خرید زمان اضافه</b>\nحداقل زمان خرید: {a} روز\nحداکثر زمان خرید: {b} روز\nقیمت هر روز: {p} تومان\n\nمقدار دلخواه را (فقط عدد، به روز) بفرستید. برای انصراف /start:": [
+"handlers_vpn.py:vpn_custom_ask",
+"msg"
+],
+"یک پیشوند برای نام کاربری ادمین پنل به‌صورت انگلیسی بفرستید (حداقل ۴ حرف، حداکثر ۳۰؛ حروف کوچک انگلیسی، عدد یا _ ). چند نویسه‌ی تصادفی بعدش اضافه می‌شود. برای انصراف /start:": [
+"handlers_vpn.py:_ask_text",
+"msg"
+],
+"بدون انقضا": [
+"handlers_vpn.py:agent_renew",
+"msg"
+],
+"❌ ناموجود": [
+"handlers_vpn.py:_show_plans",
+"msg"
+],
+"یکی از پلن‌ها را انتخاب کنید:": [
+"handlers_vpn.py:_show_plans",
+"msg"
+],
+"در حال حاضر پلنی برای فروش موجود نیست.": [
+"handlers_vpn.py:_show_plans",
+"msg"
+],
+"📡 <b>سرویس‌های VPN شما</b>": [
+"handlers_vpn.py:_list",
+"msg"
+],
+"بروزرسانی شد.": [
+"handlers_vpn.py:vpn_refresh",
+"alert"
+],
+"⚠️ با ساخت لینک جدید، لینک فعلی دیگر کار نمی‌کند. ادامه می‌دهید؟": [
+"handlers_vpn.py:vpn_revoke_ask",
+"msg"
+],
+"یکی از بسته‌ها را انتخاب کنید.": [
+"handlers_vpn.py:vpn_addons",
+"alert"
+],
+"انجام شد.": [
+"handlers_vpn.py:vpn_toggle",
+"alert"
+],
+"📝 یادداشت جدید را بفرستید (حداکثر ۶۰ حرف). برای پاک کردن «-» بفرستید. برای انصراف /start": [
+"handlers_vpn.py:vpn_note_ask",
+"msg"
+],
+"✅ یادداشت ذخیره شد.": [
+"handlers_vpn.py:vpn_note_set",
+"msg"
+],
+"🚚 آیدی عددی تلگرام کاربر مقصد را بفرستید (او باید قبلاً ربات را استارت کرده باشد). برای انصراف /start": [
+"handlers_vpn.py:vpn_transfer_ask",
+"msg"
+],
+"⚠️ سرویس {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.": [
+"handlers_vpn.py:vpn_transfer_target",
+"msg"
+],
+"🚚 یک سرویس VPN به حساب شما منتقل شد: <code>{n}</code>. از «سرویس‌های من» ببینید.": [
+"handlers_vpn.py:vpn_transfer_do",
+"msg"
+],
+"💸 با بازگشت وجه، سرویس حذف و مبلغ سفارش به کیف پول شما برمی‌گردد. ادامه می‌دهید؟": [
+"handlers_vpn.py:vpn_refund_ask",
+"msg"
+],
+"🗑 این سرویس منقضی برای همیشه حذف شود؟": [
+"handlers_vpn.py:vpn_delete_ask",
+"msg"
+],
+"در حال انتقال ...": [
+"handlers_vpn.py:vpn_move_go",
+"alert"
+],
+"✅ سرویس شما به لوکیشن «{p}» منتقل شد؛ حجم و زمان باقی‌مانده حفظ شد.": [
+"handlers_vpn.py:vpn_move_go",
+"msg"
+],
+"⚠️ مشکل سرویس را کوتاه بنویسید (یا «-» برای ارسال بدون توضیح). برای انصراف /start": [
+"handlers_vpn.py:vpn_report_ask",
+"msg"
+],
+"پلن مورد نظر را انتخاب کنید؛ پس از پرداخت، پنل شما خودکار ساخته و اطلاعات ورود ارسال می‌شود.": [
+"handlers_vpn.py:_agent_screen",
+"msg"
+],
+"➕ <b>خرید پنل نمایندگی با حجم دلخواه</b>\nحداقل حجم: {a} گیگابایت\nحداکثر حجم: {b} گیگابایت\nقیمت هر گیگابایت: {p} تومان\n\nحجم دلخواه را (فقط عدد، به گیگابایت) بفرستید.": [
+"handlers_vpn.py:agent_cv_start",
+"msg"
+],
+"🗂 <b>پنل‌های نمایندگی شما</b>": [
+"handlers_vpn.py:_agent_list",
+"msg"
+],
+"⚠️ پنل نمایندگی {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.": [
+"handlers_vpn.py:agent_transfer_target",
+"msg"
+],
+"🚚 یک پنل نمایندگی به حساب شما منتقل شد: <code>{n}</code>. از بخش پنل‌های نمایندگی من ببینید.": [
+"handlers_vpn.py:agent_transfer_do",
+"msg"
+],
+"ورود به وب‌پنل": [
+"handlers_vpn.py:agent_web_login",
+"msg"
+],
+"لینک": [
+"handlers_vpn.py:agent_web_login",
+"msg"
+],
+"نام کاربری": [
+"handlers_vpn.py:agent_web_login",
+"msg"
+],
+"رمز عبور": [
+"handlers_vpn.py:agent_web_login",
+"msg"
+],
+"⚠️ رمز فعلی پنل تغییر می‌کند و رمز جدید برای شما ارسال می‌شود. ادامه می‌دهید؟": [
+"handlers_vpn.py:agent_pw_ask",
+"msg"
+],
+"سرویس پیدا نشد.": [
+"handlers_vpn.py:_own",
+"alert"
+],
+"🛡 <b>خرید VPN</b>": [
+"handlers_vpn.py:_show_plans",
+"msg"
+],
+"فروش VPN فعال نیست.": [
+"handlers_vpn.py:vpn_home",
+"alert"
+],
+"📡 سرویس‌های من": [
+"handlers_vpn.py:vpn_home",
+"btn"
+],
+"نوع سرویس / لوکیشن را انتخاب کنید:": [
+"handlers_vpn.py:vpn_home",
+"msg"
+],
+"سایر پلن‌ها": [
+"handlers_vpn.py:vpn_category",
+"msg"
+],
+"🔙 دسته‌بندی‌ها": [
+"handlers_vpn.py:vpn_category",
+"msg"
+],
+"اکانت تست در حال حاضر در دسترس نیست.": [
+"handlers_vpn.py:vpn_tests",
+"alert"
+],
+"🎁 <b>اکانت تست رایگان</b>\nپنل (لوکیشن) مورد نظر را انتخاب کنید:": [
+"handlers_vpn.py:vpn_tests",
+"msg"
+],
+"هنوز سرویسی ندارید.": [
+"handlers_vpn.py:_list",
+"alert"
+],
+"🛒 خرید سرویس جدید": [
+"handlers_vpn.py:_list",
+"btn"
+],
+"QR برای این سرویس در دسترس نیست.": [
+"handlers_vpn.py:vpn_qr",
+"alert"
+],
+"این قابلیت غیرفعال است.": [
+"handlers_vpn.py:vpn_revoke_ask",
+"alert"
+],
+"لطفاً {s} ثانیه‌ی دیگر دوباره تلاش کنید.": [
+"handlers_vpn.py:vpn_revoke",
+"alert"
+],
+"انجام نشد؛ بعداً دوباره تلاش کنید.": [
+"handlers_vpn.py:vpn_revoke",
+"alert"
+],
+"پلنی برای تمدید این سرویس موجود نیست.": [
+"handlers_vpn.py:vpn_renew",
+"alert"
+],
+"🔙 بازگشت": [
+"handlers_vpn.py:vpn_renew",
+"btn"
+],
+"پلن مورد نظر را انتخاب کنید:": [
+"handlers_vpn.py:vpn_renew",
+"msg"
+],
+"تمدید خودکار برای این سرویس در دسترس نیست.": [
+"handlers_vpn.py:vpn_auto_toggle",
+"alert"
+],
+"🔁 تمدید خودکار روشن شد. {d} روز مانده به پایان، {p} تومان از کیف پول کم می‌شود؛ موجودی را نگه دارید.": [
+"handlers_vpn.py:vpn_auto_toggle",
+"alert"
+],
+"تمدید خودکار خاموش شد.": [
+"handlers_vpn.py:vpn_auto_toggle",
+"alert"
+],
+"بسته‌ی اضافه‌ای موجود نیست.": [
+"handlers_vpn.py:vpn_addons",
+"alert"
+],
+"این امکان دیگر در دسترس نیست.": [
+"handlers_vpn.py:vpn_custom_ask",
+"alert"
+],
+"لینک اشتراک موجود نیست.": [
+"handlers_vpn.py:vpn_sub_link",
+"alert"
+],
+"ارسال کانفیگ برای این سرویس غیرفعال است.": [
+"handlers_vpn.py:vpn_get_configs",
+"alert"
+],
+"کانفیگ مستقیمی موجود نیست؛ از لینک اشتراک استفاده کنید.": [
+"handlers_vpn.py:vpn_get_configs",
+"alert"
+],
+"تغییر یادداشت برای این سرویس فعال نیست.": [
+"handlers_vpn.py:vpn_note_set",
+"msg"
+],
+"فقط آیدی عددی بفرستید.": [
+"handlers_vpn.py:vpn_transfer_target",
+"msg"
+],
+"کاربر مقصد پیدا نشد (او باید قبلاً ربات را استارت کرده باشد).": [
+"handlers_vpn.py:vpn_transfer_target",
+"msg"
+],
+"✅ سرویس منتقل شد.": [
+"handlers_vpn.py:vpn_transfer_do",
+"msg"
+],
+"تغییر لوکیشن برای این سرویس فعال نیست.": [
+"handlers_vpn.py:vpn_move_list",
+"alert"
+],
+"لوکیشن جدید را انتخاب کنید. حجم و زمان باقی‌مانده‌ی شما همان‌طور که هست منتقل می‌شود.": [
+"handlers_vpn.py:vpn_move_list",
+"msg"
+],
+"این لوکیشن در دسترس نیست.": [
+"handlers_vpn.py:vpn_move_confirm",
+"alert"
+],
+"لینک اشتراک قبلی بعد از انتقال کار نمی‌کند و لینک جدید برای شما ارسال می‌شود. ادامه می‌دهید؟": [
+"handlers_vpn.py:vpn_move_confirm",
+"msg"
+],
+"نماینده پیدا نشد.": [
+"handlers_vpn.py:_own_agent",
+"alert"
+],
+"تومان": [
+"handlers_vpn.py:_agent_plan_text",
+"msg"
+],
+"🧑‍💼 <b>خرید پنل نمایندگی</b>": [
+"handlers_vpn.py:_agent_screen",
+"msg"
+],
+"فروش پنل نمایندگی فعال نیست.": [
+"handlers_vpn.py:agent_home",
+"alert"
+],
+"مقدار خارج از بازه است؛ حداقل {a} و حداکثر {b} مجاز است.": [
+"handlers_vpn.py:agent_cv_amount",
+"msg"
+],
+"این پلن دیگر در دسترس نیست.": [
+"handlers_vpn.py:agent_pick",
+"msg"
+],
+"🛒 خرید پنل نمایندگی": [
+"handlers_vpn.py:_agent_list",
+"btn"
+],
+"انتقال این پنل نمایندگی ممکن نیست.": [
+"handlers_vpn.py:agent_transfer_ask",
+"alert"
+],
+"✅ پنل نمایندگی منتقل شد.": [
+"handlers_vpn.py:agent_transfer_do",
+"msg"
+],
+"تغییر لوکیشن برای این پنل نمایندگی فعال نیست.": [
+"handlers_vpn.py:agent_move_list",
+"alert"
+],
+"لوکیشن جدید پنل نمایندگی را انتخاب کنید. حجم و زمان باقی‌مانده‌ی شما همان‌طور که هست منتقل می‌شود.": [
+"handlers_vpn.py:agent_move_list",
+"msg"
+],
+"آدرس و رمز پنل نمایندگی شما عوض می‌شود. کاربرانی که قبلاً داخل پنل قبلی ساخته‌اید خودکار منتقل نمی‌شوند و باید برای آن‌ها با پشتیبانی هماهنگ کنید. ادامه می‌دهید؟": [
+"handlers_vpn.py:agent_move_confirm",
+"msg"
+],
+"تمدید خودکار برای این پنل در دسترس نیست.": [
+"handlers_vpn.py:agent_auto_toggle",
+"alert"
+],
+"پلنی برای تمدید موجود نیست.": [
+"handlers_vpn.py:agent_quick_renew",
+"alert"
+],
+"🔄 <b>تمدید پنل نمایندگی</b> {n}\n\nآیا مایل به تمدید پنل خود هستید؟\n📦 حجم: {g}\n⏳ مدت: {d}\n💰 مبلغ: {p} تومان": [
+"handlers_vpn.py:agent_renew",
+"msg"
+],
+"🛡 پلن مناسب خود را انتخاب کنید": [
+"handlers_vpn.py:_show_plans",
+"btn"
+],
+"📊 مشخصات": [
+"handlers_vpn.py:_show_plans",
+"btn"
+],
+"💲 قیمت": [
+"handlers_vpn.py:_show_plans",
+"btn"
+],
+"دسته‌بندی مورد نظر را انتخاب کنید:": [
+"handlers_vpn.py:vpn_home",
+"msg"
+],
+"نام کاربری دلخواه برای سرویس را بفرستید (۳ تا ۲۴ حرف کوچک انگلیسی، عدد یا _). برای انصراف /start:": [
+"handlers_vpn.py:vpn_pick",
+"msg"
+],
+"ارتباط با سرور برقرار نشد؛ کمی بعد دوباره تلاش کنید.": [
+"handlers_vpn.py:vpn_refresh",
+"alert"
+],
+"🔄 تمدید سرویس {n}": [
+"handlers_vpn.py:vpn_renew",
+"msg"
+],
+"✏️ حجم اضافه دلخواه": [
+"handlers_vpn.py:vpn_addons",
+"btn"
+],
+"✏️ زمان اضافه دلخواه": [
+"handlers_vpn.py:vpn_addons",
+"btn"
+],
+"یکی را انتخاب کنید:": [
+"handlers_vpn.py:vpn_addons",
+"msg"
+],
+"🔗 لینک اشتراک (روی آن بزنید تا کپی شود):": [
+"handlers_vpn.py:vpn_sub_link",
+"msg"
+],
+"📍 <b>تغییر لوکیشن</b>": [
+"handlers_vpn.py:vpn_move_list",
+"msg"
+],
+"➕ حجم دلخواه": [
+"handlers_vpn.py:_agent_screen",
+"btn"
+],
+"فقط یک عدد معتبر بفرستید.": [
+"handlers_vpn.py:agent_cv_amount",
+"msg"
+],
+"هنوز پنل نمایندگی ندارید.": [
+"handlers_vpn.py:_agent_list",
+"msg"
+],
+"📍 انتقال به «{p}»": [
+"handlers_vpn.py:agent_move_confirm",
+"msg"
+],
+"📋 کپی نام کاربری": [
+"handlers_vpn.py:agent_web_login",
+"btn"
+],
+"📋 کپی رمز": [
+"handlers_vpn.py:agent_web_login",
+"btn"
+],
+"🔙 انتخاب لوکیشن/پنل": [
+"handlers_vpn.py:_show_plans",
+"btn"
+],
+"➕ بسته‌ی اضافه برای {n}": [
+"handlers_vpn.py:vpn_addons",
+"msg"
+],
+"زمان باقی‌مانده: {t}": [
+"handlers_vpn.py:vpn_move_confirm",
+"msg"
+],
+"🧑‍💼 پلن پنل نمایندگی را انتخاب کنید": [
+"handlers_vpn.py:_agent_screen",
+"btn"
+],
+"📊 حجم": [
+"handlers_vpn.py:_agent_screen",
+"btn"
+],
+"🌐 باز کردن پنل": [
+"handlers_vpn.py:agent_web_login",
+"btn"
+],
+"ℹ️ این حجم روی حجم فعلی پنل شما اضافه می‌شود و مصرف قبلی صفر نمی‌شود.": [
+"handlers_vpn.py:agent_renew",
+"msg"
+],
+"📦 سایر پلن‌ها": [
+"handlers_vpn.py:vpn_home",
+"btn"
+],
+"استفاده شده": [
+"handlers_vpn.py:vpn_tests",
+"btn"
+],
+"✅ بله، لینک جدید": [
+"handlers_vpn.py:vpn_revoke_ask",
+"btn"
+],
+"✅ بله، منتقل کن": [
+"handlers_vpn.py:vpn_transfer_target",
+"btn"
+],
+"✅ بله، بازگشت وجه": [
+"handlers_vpn.py:vpn_refund_ask",
+"btn"
+],
+"✅ بله، حذف": [
+"handlers_vpn.py:vpn_delete_ask",
+"btn"
+],
+"حجم باقی‌مانده: {v}": [
+"handlers_vpn.py:vpn_move_confirm",
+"msg"
+],
+"✅ بله، رمز جدید": [
+"handlers_vpn.py:agent_pw_ask",
+"btn"
+],
+"✅ تایید": [
+"handlers_vpn.py:agent_renew",
+"btn"
+],
+"⛔ حساب شما مسدود شده است.": [
+"middlewares.py:__call__",
+"msg"
+],
+"ربات موقتاً در دسترس نیست.": [
+"middlewares.py:__call__",
+"msg"
+],
+"ابتدا در کانال عضو شوید.": [
+"middlewares.py:__call__",
+"msg"
+],
+"سلام": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"صفحه‌ی خانه": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"موجودی کیف پول": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"افزایش موجودی": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"خریدها": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"کادرهای رنگی": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"سفارش‌های من": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"مجموع خرید": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دعوت‌شده‌ها": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"مشخصات شما": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"مشخصات": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"شناسه": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"خرید استارز": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"محصولات": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"اشتراک پریمیوم": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"گیفت تلگرام": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"خرید VPN": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"اکانت تست رایگان": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"سرویس‌های VPN من": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"خرید پنل نمایندگی": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"پنل‌های نمایندگی من": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"خانه": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"منوی پایین": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"کیف پول": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دعوت": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"خرید": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"بیشتر": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دکمه‌ی اصلی (ادامه، پرداخت، ارسال، خرید…)": [
+"miniapp_ui.py:<module>",
+"msg"
+],
+"رنگ دکمه‌ها در همه‌ی صفحات": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دکمه‌ی دوم (بررسی، انتخاب عکس، بازگشت…)": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دکمه‌ی تأیید (سبز)": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دکمه‌ی هشدار/حذف (قرمز)": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"دکمه‌های کوچک (کپی، مبلغ‌های سریع)": [
+"miniapp_ui.py:<module>",
+"btn"
+],
+"⚠️ <b>هشدار جدی</b>\nارسال رسید جعلی تخلف است. در صورت تکرار، حساب شما برای همیشه مسدود می‌شود.": [
+"receipt_auto.py:<module>",
+"msg"
+],
+"❌ رسید پرداخت شما (کد P{pid}) پس از بررسی تأیید نشد و خدمات مربوط به آن قطع شد. در صورت اشتباه با پشتیبانی تماس بگیرید.": [
+"receipt_auto.py:review",
+"msg"
+],
+"⏳ در انتظار پرداخت": [
+"service.py:<module>",
+"btn"
+],
+"💳 پرداخت شده": [
+"service.py:<module>",
+"btn"
+],
+"🚚 در حال تحویل": [
+"service.py:<module>",
+"btn"
+],
+"🕓 در صف تحویل": [
+"service.py:<module>",
+"btn"
+],
+"⚠️ خطا در تحویل": [
+"service.py:<module>",
+"btn"
+],
+"✅ تحویل شد": [
+"service.py:<module>",
+"btn"
+],
+"↩️ بازگشت وجه": [
+"service.py:<module>",
+"btn"
+],
+"❌ لغو شد": [
+"service.py:<module>",
+"btn"
+],
+"⏳ منتظر پرداخت": [
+"service.py:<module>",
+"btn"
+],
+"🧾 منتظر تأیید ادمین": [
+"service.py:<module>",
+"btn"
+],
+"✅ تأیید شد": [
+"service.py:<module>",
+"btn"
+],
+"❌ رد شد": [
+"service.py:<module>",
+"btn"
+],
+"🚫 لغو شد": [
+"service.py:<module>",
+"btn"
+],
+"⌛ منقضی": [
+"service.py:<module>",
+"btn"
+],
+"⚠️ ناموفق": [
+"service.py:<module>",
+"btn"
+],
+"کارت به کارت": [
+"service.py:<module>",
+"btn"
+],
+"درگاه بانکی": [
+"service.py:<module>",
+"btn"
+],
+"تون (TON)": [
+"service.py:<module>",
+"btn"
+],
+"تتر (USDT TRC20)": [
+"service.py:<module>",
+"btn"
+],
+"ستاره تلگرام": [
+"service.py:<module>",
+"btn"
+],
+"رسید جعلی/ساختگی بود": [
+"service.py:<module>",
+"btn"
+],
+"مبلغ واریزی کافی نبود": [
+"service.py:<module>",
+"btn"
+],
+"رسید ناخوانا یا ناقص بود": [
+"service.py:<module>",
+"btn"
+],
+"واریزی در حساب پیدا نشد": [
+"service.py:<module>",
+"btn"
+],
+"این رسید قبلاً استفاده شده بود": [
+"service.py:<module>",
+"btn"
+],
+"استارز": [
+"service.py:<module>",
+"btn"
+],
+"پریمیوم": [
+"service.py:<module>",
+"btn"
+],
+"گیفت": [
+"service.py:<module>",
+"btn"
+],
+"VPN": [
+"service.py:<module>",
+"btn"
+],
+"کد تخفیف نامعتبر است.": [
+"service.py:<module>",
+"btn"
+],
+"این کد تخفیف هنوز فعال نشده است.": [
+"service.py:<module>",
+"btn"
+],
+"مهلت این کد تخفیف تمام شده است.": [
+"service.py:<module>",
+"btn"
+],
+"ظرفیت استفاده از این کد تخفیف تمام شده است.": [
+"service.py:<module>",
+"msg"
+],
+"این کد تخفیف برای حساب شما فعال نیست.": [
+"service.py:<module>",
+"btn"
+],
+"شما قبلاً از این کد استفاده کرده‌اید.": [
+"service.py:<module>",
+"btn"
+],
+"این کد برای این نوع محصول قابل استفاده نیست.": [
+"service.py:<module>",
+"msg"
+],
+"مبلغ سفارش برای استفاده از این کد کمتر از حداقل مجاز است.": [
+"service.py:<module>",
+"msg"
+],
+"این کد فقط برای اولین خرید است.": [
+"service.py:<module>",
+"btn"
+],
+"این کد برای این محصول قابل استفاده نیست.": [
+"service.py:<module>",
+"btn"
+],
+"این کد برای این سفارش قابل استفاده نیست.": [
+"service.py:<module>",
+"btn"
+],
+"⭐ {n} استارز": [
+"service.py:<module>",
+"btn"
+],
+"👑 پریمیوم {n} ماهه": [
+"service.py:<module>",
+"btn"
+],
+"🎁 گیفت {n} ستاره‌ای": [
+"service.py:<module>",
+"btn"
+],
+"🛍 فروشگاه": [
+"service.py:<module>",
+"btn"
+],
+"{e} گیفت {n} ستاره‌ای": [
+"service.py:product_title",
+"msg"
+],
+"🎉 یک کاربر جدید با لینک دعوت شما وارد ربات شد و عضویتش تأیید شد.": [
+"service.py:_activate_referral",
+"msg"
+],
+"✅ کد تخفیف اعمال شد: {d} تومان کسر شد.": [
+"service.py:apply_discount",
+"msg"
+],
+"روش پرداخت نامعتبر است.": [
+"service.py:create_payment",
+"msg"
+],
+"🕓 سفارش #{oid} پرداخت شد و در صف تحویل است. به‌محض ارسال، خبر می‌دهیم.": [
+"service.py:_to_manual",
+"msg"
+],
+"پرداخت با موفقیت انجام شد ✅": [
+"service.py:zarinpal_callback",
+"msg"
+],
+"پرداخت ناموفق بود یا لغو شد ❌": [
+"service.py:zarinpal_callback",
+"msg"
+],
+"🎁 به ازای {n} دعوت موفق، یک سرویس هدیه برایتان ساخته شد!": [
+"service.py:_config_reward",
+"msg"
+],
+"🎉 پورسانت زیرمجموعه‌گیری: <b>{amount}</b> تومان به کیف پول شما اضافه شد.": [
+"service.py:_pay_reward",
+"msg"
+],
+"کد تخفیف دیگر معتبر نیست؛ قیمت اصلی اعمال شد. دوباره روش پرداخت را انتخاب کنید.": [
+"service.py:create_payment",
+"msg"
+],
+"کد پیگیری: {code}": [
+"service.py:create_payment",
+"msg"
+],
+"🏦 برای پرداخت <b>{amount}</b> تومان روی دکمه زیر بزنید. بعد از پرداخت، نتیجه خودکار اعلام می‌شود.": [
+"service.py:create_payment",
+"msg"
+],
+"⭐ فاکتور {n} ستاره بالا ارسال شد؛ دکمه‌ی پرداخت زیر آن را بزنید.": [
+"service.py:create_payment",
+"msg"
+],
+"پس از تأیید شبکه، خودکار ثبت می‌شود.": [
+"service.py:create_payment",
+"msg"
+],
+"⚠️ مقدار باید با همین اعشار ارسال شود تا پرداخت شما شناسایی شود.": [
+"service.py:create_payment",
+"msg"
+],
+"✅ پرداخت تأیید شد و <b>{amount}</b> تومان به کیف پول شما اضافه شد.": [
+"service.py:confirm_payment",
+"msg"
+],
+"✅ پرداخت سفارش #{oid} تأیید شد؛ در حال تحویل...": [
+"service.py:confirm_payment",
+"msg"
+],
+"ℹ️ سفارش #{oid} قبلاً پردازش شده بود؛ مبلغ پرداختی ({amount} تومان) به کیف پول شما اضافه شد.": [
+"service.py:confirm_payment",
+"msg"
+],
+"➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.": [
+"service.py:admin_adjust_balance",
+"msg"
+],
+"✅ مسدودی حساب شما برداشته شد.": [
+"service.py:admin_set_ban",
+"msg"
+],
+"🎁 یک تخفیف اختصاصی <b>{p}٪</b> برای همه‌ی خریدهای شما فعال شد.": [
+"service.py:admin_set_personal_discount",
+"msg"
+],
+"🏷 یک کد تخفیف اختصاصی برای شما فعال شد:\n<code>{code}</code>\nمقدار: {v}٪\nهنگام پرداخت «کد تخفیف دارم» را بزنید.": [
+"service.py:_say_code",
+"msg"
+],
+"🏷 یک کد تخفیف اختصاصی برای شما فعال شد:\n<code>{code}</code>\nمقدار: {v} تومان\nهنگام پرداخت «کد تخفیف دارم» را بزنید.": [
+"service.py:_say_code",
+"msg"
+],
+"📢 عضویت در کانال": [
+"service.py:join_buttons",
+"msg"
+],
+"✅ بررسی عضویت": [
+"service.py:join_kb",
+"btn"
+],
+"شماره کارت هنوز تنظیم نشده است.": [
+"service.py:create_payment",
+"msg"
+],
+"💳 مبلغ <b>{amount}</b> تومان را <b>دقیقاً با همین رقم</b> به کارت زیر واریز کنید:": [
+"service.py:create_payment",
+"msg"
+],
+"💳 مبلغ <b>{amount}</b> تومان را به کارت زیر واریز کنید:": [
+"service.py:create_payment",
+"msg"
+],
+"اتصال به درگاه برقرار نشد، لطفا دوباره تلاش کنید یا روش دیگری انتخاب کنید.": [
+"service.py:create_payment",
+"msg"
+],
+"پرداخت با استارز برای این سفارش فعال نیست.": [
+"service.py:create_payment",
+"msg"
+],
+"پرداخت با تون فعال نیست.": [
+"service.py:create_payment",
+"msg"
+],
+"ترافیک زیاد است، چند دقیقه بعد دوباره تلاش کنید.": [
+"service.py:create_payment",
+"msg"
+],
+"پرداخت با تتر فعال نیست.": [
+"service.py:create_payment",
+"msg"
+],
+"💵 دقیقاً مقدار <b>{usdt}</b> USDT را روی شبکه <b>TRC20</b> به آدرس زیر بفرستید:": [
+"service.py:create_payment",
+"msg"
+],
+"⚠️ در تحویل سفارش #{oid} مشکلی پیش آمد. پشتیبانی بررسی می‌کند و نتیجه اعلام می‌شود.": [
+"service.py:_settle",
+"msg"
+],
+"↩️ مبلغ سفارش #{oid} ({amount} تومان) به کیف پول شما برگشت.": [
+"service.py:admin_order_action",
+"msg"
+],
+"❌ پرداخت شما (کد P{pid}) تأیید نشد.\n📝 دلیل: {why}\nدر صورت اشتباه با پشتیبانی تماس بگیرید.": [
+"service.py:admin_payment_action",
+"msg"
+],
+"❌ پرداخت شما (کد P{pid}) تأیید نشد. در صورت اشتباه با پشتیبانی تماس بگیرید.": [
+"service.py:admin_payment_action",
+"msg"
+],
+"➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.": [
+"service.py:admin_adjust_balance",
+"msg"
+],
+"⛔ حساب شما مسدود شد.": [
+"service.py:admin_set_ban",
+"msg"
+],
+"⛔ حساب شما مسدود شد.\nدلیل: {r}": [
+"service.py:admin_set_ban",
+"msg"
+],
+"بازگشت به ربات": [
+"service.py:zarinpal_callback",
+"msg"
+],
+"ریال": [
+"service.py:money",
+"msg"
+],
+"🏷 کد تخفیف دارم": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"💳 پرداخت": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"👛 کیف پول (موجودی {b} ت)": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"💳 کارت به کارت": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"🏦 درگاه بانکی": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"💎 تون (TON)": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"💵 تتر (USDT TRC20)": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"⭐ استارز تلگرام": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"🔙 بازگشت به سفارش": [
+"service.py:pay_methods_kb",
+"btn"
+],
+"اگر کیف‌پولتان فیلد Comment/Memo دارد، می‌توانید این متن را هم بنویسید (اختیاری):": [
+"service.py:create_payment",
+"msg"
+],
+"✅ سفارش #{oid} ({title}) با موفقیت تحویل داده شد.": [
+"service.py:finish_order",
+"msg"
+],
+"سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.": [
+"service.py:create_payment",
+"msg"
+],
+"مبلغ را <b>دقیقاً</b> همین عدد واریز کنید؛ پرداخت چند لحظه بعد خودکار تأیید می‌شود. اگر تأیید نشد، <b>عکس رسید</b> را همین‌جا ارسال کنید.": [
+"service.py:create_payment",
+"msg"
+],
+"پرداخت {n} ستاره تلگرام": [
+"service.py:create_payment",
+"msg"
+],
+"🔄 بررسی پرداخت": [
+"service.py:_copy_kb",
+"btn"
+],
+"👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.": [
+"service.py:admin_adjust_balance",
+"msg"
+],
+"به نام: {owner}": [
+"service.py:create_payment",
+"msg"
+],
+"پرداخت آنلاین": [
+"service.py:create_payment",
+"btn"
+],
+"پرداخت سفارش #{oid}": [
+"service.py:create_payment",
+"msg"
+],
+"شارژ کیف پول": [
+"service.py:create_payment",
+"msg"
+],
+"⚠️ مقدار باید با همین اعشار ارسال شود تا پرداخت شما خودکار شناسایی شود (تغییر ندهید).": [
+"service.py:create_payment",
+"msg"
+],
+"📋 کپی آدرس کیف پول": [
+"service.py:_copy_kb",
+"btn"
+],
+"📋 کپی مبلغ یکتا": [
+"service.py:_copy_kb",
+"btn"
+],
+"💎 دقیقاً مقدار <b>{ton}</b> TON را به آدرس زیر ارسال کنید:": [
+"service.py:create_payment",
+"msg"
+],
+"📋 کپی مبلغ": [
+"service.py:create_payment",
+"btn"
+],
+"📋 کپی شماره کارت": [
+"service.py:create_payment",
+"btn"
+],
+"🔴 منقضی": [
+"vpn_agent.py:<module>",
+"btn"
+],
+"⚫️ غیرفعال": [
+"vpn_agent.py:<module>",
+"btn"
+],
+"مدت: {d}": [
+"vpn_agent.py:plan_features",
+"msg"
+],
+"حجم کل: {g}": [
+"vpn_agent.py:plan_features",
+"msg"
+],
+"سقف تعداد کاربر: {n}": [
+"vpn_agent.py:plan_features",
+"msg"
+],
+"حذف شد.": [
+"vpn_agent.py:admin_delete",
+"msg"
+],
+"⏰ پنل نمایندگی <code>{n}</code> منقضی و غیرفعال شد. برای فعال‌سازی دوباره تمدید کنید.": [
+"vpn_agent.py:_expire",
+"msg"
+],
+"↩️ پنل نمایندگی شما به لوکیشن قبلی برگشت. آدرس و مشخصات ورود:": [
+"vpn_agent.py:notify_moved",
+"msg"
+],
+"📍 پنل نمایندگی شما به لوکیشن جدید منتقل شد؛ حجم و زمان باقی‌مانده حفظ شد. آدرس و مشخصات ورود جدید:": [
+"vpn_agent.py:notify_moved",
+"msg"
+],
+"نماینده ساخته و برای کاربر ارسال شد.": [
+"vpn_agent.py:admin_create",
+"msg"
+],
+"مقدار خارج از بازه‌ی مجاز است.": [
+"vpn_agent.py:cv_quote",
+"msg"
+],
+"این پلن برای تمدید مجاز نیست.": [
+"vpn_agent.py:renew_order",
+"msg"
+],
+"این پنل تاریخ انقضا ندارد؛ نیازی به خرید زمان نیست.": [
+"vpn_agent.py:custom_order",
+"msg"
+],
+"این بسته دیگر در دسترس نیست.": [
+"vpn_agent.py:addon_order",
+"msg"
+],
+"حجم این پنل نامحدود است؛ نیازی به خرید حجم نیست.": [
+"vpn_agent.py:addon_order",
+"msg"
+],
+"ثبت شد.": [
+"vpn_agent.py:admin_action",
+"msg"
+],
+"حجم این پنل نمایندگی تمام شده است؛ ابتدا حجم اضافه بخرید یا تمدید کنید.": [
+"vpn_agent.py:move",
+"msg"
+],
+"زمان این پنل نمایندگی تمام شده است؛ ابتدا تمدید کنید.": [
+"vpn_agent.py:move",
+"msg"
+],
+"این انتقال قبلاً برگردانده شده یا پیدا نشد.": [
+"vpn_agent.py:revert_move",
+"msg"
+],
+"این نماینده بعد از آن انتقال تغییر کرده است؛ از صفحه‌ی خودش اقدام کنید.": [
+"vpn_agent.py:revert_move",
+"msg"
+],
+"حذف شد و مبلغ به کیف پول برگشت.": [
+"vpn_agent.py:admin_delete",
+"msg"
+],
+"پلن پیدا نشد.": [
+"vpn_agent.py:admin_create",
+"msg"
+],
+"کاربر پیدا نشد.": [
+"vpn_agent.py:admin_create",
+"msg"
+],
+"این پنل از ساخت نماینده پشتیبانی نمی‌کند.": [
+"vpn_agent.py:admin_create",
+"msg"
+],
+"نام کاربری نامعتبر است (انگلیسی، حداقل ۴ و حداکثر ۴۰ حرف کوچک، عدد یا _).": [
+"vpn_agent.py:make_name",
+"msg"
+],
+"ساخت نام کاربری ممکن نشد.": [
+"vpn_agent.py:make_name",
+"msg"
+],
+"📉 حجم پنل نمایندگی <code>{n}</code> تمام شد و غیرفعال شد. برای ادامه تمدید کنید.": [
+"vpn_agent.py:sync",
+"msg"
+],
+"🔄 تمدید / مشاهده": [
+"vpn_agent.py:quick_kb",
+"btn"
+],
+"⚠️ تمدید خودکار پنل نمایندگی <code>{n}</code> انجام نشد: پلن قبلی دیگر موجود نیست. لطفاً دستی تمدید کنید.": [
+"vpn_agent.py:_auto_renew",
+"msg"
+],
+"⚠️ تمدید خودکار پنل نمایندگی <code>{n}</code> انجام نشد: موجودی کیف پول کافی نیست (نیاز: {p} تومان). کیف پول را شارژ کنید تا خودکار تمدید شود.": [
+"vpn_agent.py:_auto_renew",
+"msg"
+],
+"⏳ فقط <b>{d}</b> روز تا پایان پنل نمایندگی <code>{n}</code> مانده است.": [
+"vpn_agent.py:_remind",
+"msg"
+],
+"📉 مصرف پنل نمایندگی <code>{n}</code> به {p}٪ رسید ({u}). برای جلوگیری از قطع شدن، تمدید کنید.": [
+"vpn_agent.py:_remind",
+"msg"
+],
+"همگام شد.": [
+"vpn_agent.py:admin_action",
+"msg"
+],
+"ارتباط با پنل فعلی ممکن نشد؛ کمی بعد دوباره تلاش کنید.": [
+"vpn_agent.py:move",
+"msg"
+],
+"ثبت انتقال ناموفق بود؛ سرویس قبلی دست‌نخورده ماند.": [
+"vpn_agent.py:move",
+"msg"
+],
+"مدیریت سرویس": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"عنوان": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"سقف ترافیک": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"مصرف": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"وضعیت": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"♻️ بروزرسانی": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"🔑 رمز جدید": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"🔙 پنل‌های نمایندگی من": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"✅ پنل نمایندگی شما آماده است!": [
+"vpn_agent.py:send_agent",
+"msg"
+],
+"پنل نمایندگی": [
+"vpn_agent.py:cv_plan",
+"msg"
+],
+"پیشوند حداکثر ۳۰ نویسه می‌تواند باشد.": [
+"vpn_agent.py:make_name",
+"msg"
+],
+"این نام کاربری قبلاً استفاده شده است.": [
+"vpn_agent.py:make_name",
+"msg"
+],
+"تمدید پنل نمایندگی": [
+"vpn_agent.py:renew_order",
+"msg"
+],
+"➕ بسته‌ی اضافه روی پنل نمایندگی <code>{n}</code> اعمال شد.": [
+"vpn_agent.py:_fulfil_addon",
+"msg"
+],
+"🔄 پنل نمایندگی <code>{n}</code> تمدید شد.": [
+"vpn_agent.py:_fulfil_renew",
+"msg"
+],
+"این نماینده تاریخ انقضا ندارد.": [
+"vpn_agent.py:admin_action",
+"msg"
+],
+"ترافیک باقی‌مانده": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"کل کاربران": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"کاربران فعال": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"کاربران آنلاین": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"کاربران محدود": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"کاربران منقضی": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"زمان باقی‌مانده": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"🔁 تمدید خودکار: {s}": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"🌐 ورود به پنل": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"➕ بسته‌ی حجم/زمان اضافه": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"📍 تغییر لوکیشن": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"🚚 انتقال به کاربر دیگر": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"خطای پنل": [
+"vpn_agent.py:admin_action",
+"msg"
+],
+"ساخت روی پنل جدید ناموفق بود": [
+"vpn_agent.py:move",
+"msg"
+],
+"آمار کاربران از پنل دریافت نشد": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"🔁 تمدید خودکار: روشن ✅": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"🔁 تمدید خودکار: خاموش": [
+"vpn_agent.py:agent_kb",
+"btn"
+],
+"حجم نامحدود است.": [
+"vpn_agent.py:admin_action",
+"msg"
+],
+"⚡ تمدید همین حجم": [
+"vpn_agent.py:quick_kb",
+"btn"
+],
+"⚡ تمدید همین پلن": [
+"vpn_agent.py:quick_kb",
+"btn"
+],
+"روشن": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"خاموش": [
+"vpn_agent.py:agent_text",
+"msg"
+],
+"عملیات نامعتبر.": [
+"vpn_agent.py:admin_action",
+"msg"
+],
+"ارسال نشد": [
+"vpn_agent.py:bulk_run",
+"msg"
+],
+"↩️ سرویس <code>{n}</code> به لوکیشن قبلی برگشت؛ حجم و زمان باقی‌مانده‌ی شما حفظ شده است. لینک اشتراک جدید:": [
+"vpn_ops.py:notify_moved",
+"msg"
+],
+"📍 سرویس <code>{n}</code> به لوکیشن جدید منتقل شد؛ حجم و زمان باقی‌مانده‌ی شما حفظ شده است. لینک اشتراک جدید:": [
+"vpn_ops.py:notify_moved",
+"msg"
+],
+"انتقال همین سرویس در حال انجام است.": [
+"vpn_ops.py:move",
+"msg"
+],
+"این سرویس بعد از آن انتقال دوباره جابه‌جا شده است؛ برگرداندنش از صفحه‌ی خود سرویس انجام شود.": [
+"vpn_ops.py:revert",
+"msg"
+],
+"حجم این سرویس تمام شده است؛ ابتدا حجم اضافه بخرید یا تمدید کنید.": [
+"vpn_ops.py:preview",
+"msg"
+],
+"زمان این سرویس تمام شده است؛ ابتدا تمدید کنید.": [
+"vpn_ops.py:preview",
+"msg"
+],
+"این سرویس روی پنل دستی است و قابل انتقال خودکار نیست.": [
+"vpn_ops.py:move",
+"msg"
+],
+"فقط سرویس فعال قابل انتقال است.": [
+"vpn_ops.py:move",
+"msg"
+],
+"🟢 فعال": [
+"vpn_service.py:<module>",
+"btn"
+],
+"🟠 حجم تمام شده": [
+"vpn_service.py:<module>",
+"btn"
+],
+"⏸ در انتظار شروع": [
+"vpn_service.py:<module>",
+"btn"
+],
+"🕓 در انتظار تحویل": [
+"vpn_service.py:<module>",
+"btn"
+],
+"🗑 حذف شده": [
+"vpn_service.py:<module>",
+"btn"
+],
+"نمایش پنل به کاربران": [
+"vpn_service.py:<module>",
+"btn"
+],
+"اکانت تست": [
+"vpn_service.py:<module>",
+"btn"
+],
+"تمدید": [
+"vpn_service.py:<module>",
+"btn"
+],
+"حجم/زمان اضافه": [
+"vpn_service.py:<module>",
+"btn"
+],
+"ارسال لینک اشتراک": [
+"vpn_service.py:<module>",
+"btn"
+],
+"ارسال کانفیگ مستقیم": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی QR کد": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی تغییر لینک": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی خاموش/روشن کردن اکانت": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی انتقال سرویس به کاربر دیگر": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی تغییر یادداشت": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی بازگشت وجه (با محدودیت‌های تنظیمات)": [
+"vpn_service.py:<module>",
+"msg"
+],
+"دکمه‌ی حذف سرویس منقضی توسط کاربر": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی گزارش اختلال سرویس": [
+"vpn_service.py:<module>",
+"btn"
+],
+"دکمه‌ی تغییر لوکیشن (انتقال از این پنل)": [
+"vpn_service.py:<module>",
+"btn"
+],
+"این پنل مقصد تغییر لوکیشن باشد": [
+"vpn_service.py:<module>",
+"btn"
+],
+"این پنل مقصد تغییر لوکیشن نماینده‌ها باشد": [
+"vpn_service.py:<module>",
+"msg"
+],
+"کپی لینک اشتراک با یک کلیک (خاموش = نگه‌داشتن انگشت)": [
+"vpn_service.py:<module>",
+"msg"
+],
+"کپی کانفیگ‌ها با یک کلیک (خاموش = نگه‌داشتن انگشت)": [
+"vpn_service.py:<module>",
+"msg"
+],
+"{n} روز پیش": [
+"vpn_service.py:_ago",
+"msg"
+],
+"پایان‌یافته": [
+"vpn_service.py:left_text",
+"msg"
+],
+"کمتر از ۱ دقیقه": [
+"vpn_service.py:left_text",
+"msg"
+],
+"متصل نشده": [
+"vpn_service.py:_ago",
+"msg"
+],
+"همین الان": [
+"vpn_service.py:_ago",
+"msg"
+],
+"{n} دقیقه پیش": [
+"vpn_service.py:_ago",
+"msg"
+],
+"{n} ساعت پیش": [
+"vpn_service.py:_ago",
+"msg"
+],
+"گزارش شما برای پشتیبانی ارسال شد.": [
+"vpn_service.py:user_report",
+"msg"
+],
+"سقف مجاز این قابلیت برای سرویس شما پر شده است؛ با پشتیبانی تماس بگیرید.": [
+"vpn_service.py:limit_error",
+"msg"
+],
+"🔄 سرویس <code>{name}</code> تمدید شد.\n{info}": [
+"vpn_service.py:_fulfil_renew",
+"msg"
+],
+"➕ بسته‌ی اضافه روی سرویس <code>{name}</code> اعمال شد.\n{info}": [
+"vpn_service.py:_fulfil_addon",
+"msg"
+],
+"🎁 دلتنگتان شدیم! برای تمدید سرویس <code>{name}</code> یک کد تخفیف <b>{p}٪</b> مخصوص شما ساخته شد:\n<code>{code}</code>\n(یک‌بار مصرف، تا {d} روز معتبر؛ هنگام پرداخت وارد کنید)": [
+"vpn_service.py:_winback",
+"msg"
+],
+"در ربات ثبت شد؛ در پنل واقعی هم اعمال کنید.": [
+"vpn_service.py:_manual_action",
+"msg"
+],
+"برای کاربر ارسال شد.": [
+"vpn_service.py:deliver_manual",
+"msg"
+],
+"سرویس ساخته و برای کاربر ارسال شد.": [
+"vpn_service.py:admin_create",
+"msg"
+],
+"نام کاربری: {n}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"وضعیت: {s}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"{n} دقیقه": [
+"vpn_service.py:left_text",
+"msg"
+],
+"سفارش‌های پرداخت‌نشده‌ی زیادی دارید؛ ابتدا آن‌ها را پرداخت کنید یا کمی صبر کنید تا منقضی شوند.": [
+"vpn_service.py:guard_pending",
+"msg"
+],
+"حذف سرویس برای شما فعال نیست.": [
+"vpn_service.py:user_delete_expired",
+"msg"
+],
+"فقط سرویس منقضی‌شده را می‌توان حذف کرد.": [
+"vpn_service.py:user_delete_expired",
+"msg"
+],
+"گزارش اختلال برای این سرویس فعال نیست.": [
+"vpn_service.py:user_report",
+"msg"
+],
+"گزارش شما به‌تازگی ثبت شده است؛ کمی صبر کنید.": [
+"vpn_service.py:user_report",
+"msg"
+],
+"ظرفیت این سرور تکمیل است؛ پلن دیگری انتخاب کنید.": [
+"vpn_service.py:create_order",
+"msg"
+],
+"موجودی این محصول تمام شده است.": [
+"vpn_service.py:create_order",
+"msg"
+],
+"این پنل موقتاً در دسترس نیست؛ کمی بعد دوباره تلاش کنید یا پلن دیگری را انتخاب کنید.": [
+"vpn_service.py:create_order",
+"msg"
+],
+"اکانت تست قابل تمدید نیست؛ سرویس جدید بخرید.": [
+"vpn_service.py:renew_order",
+"msg"
+],
+"تمدید برای این سرویس فعال نیست.": [
+"vpn_service.py:renew_order",
+"msg"
+],
+"این پلن برای تمدید این سرویس مجاز نیست.": [
+"vpn_service.py:renew_order",
+"msg"
+],
+"خرید بسته‌ی اضافه فعال نیست.": [
+"vpn_service.py:addon_order",
+"msg"
+],
+"برای اکانت تست نمی‌شود حجم/زمان اضافه خرید.": [
+"vpn_service.py:addon_order",
+"msg"
+],
+"خرید بسته‌ی اضافه برای این سرویس فعال نیست.": [
+"vpn_service.py:addon_order",
+"msg"
+],
+"حجم این سرویس نامحدود است؛ نیازی به خرید حجم نیست.": [
+"vpn_service.py:addon_order",
+"msg"
+],
+"این سرویس تاریخ انقضا ندارد؛ نیازی به خرید زمان نیست.": [
+"vpn_service.py:addon_order",
+"msg"
+],
+"اکانت تست فعال نیست.": [
+"vpn_service.py:create_test",
+"msg"
+],
+"این سرویس هنوز تحویل داده نشده است.": [
+"vpn_service.py:admin_action",
+"msg"
+],
+"سرویس منتظر تحویل نیست.": [
+"vpn_service.py:deliver_manual",
+"msg"
+],
+"لینک اشتراک یا کانفیگ را وارد کنید.": [
+"vpn_service.py:deliver_manual",
+"msg"
+],
+"سرویس ساخته شد؛ کانفیگ را ثبت کنید.": [
+"vpn_service.py:admin_create",
+"msg"
+],
+"سرویس شما پس از آماده‌سازی توسط پشتیبانی ارسال می‌شود.": [
+"vpn_service.py:service_text",
+"msg"
+],
+"📝 یادداشت: {n}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🟢 آخرین اتصال: {t}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🔗 لینک اشتراک (انگشتتان را روی آن نگه دارید تا کپی شود):": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🔗 کانفیگ‌ها (روی هر کدام بزنید تا کپی شود):": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🔗 کانفیگ‌ها (انگشتتان را روی هر کدام نگه دارید تا کپی شود):": [
+"vpn_service.py:service_text",
+"msg"
+],
+"✅ سرویس شما آماده است!": [
+"vpn_service.py:send_service",
+"msg"
+],
+"{n} روز": [
+"vpn_service.py:left_text",
+"msg"
+],
+"{n} ساعت": [
+"vpn_service.py:left_text",
+"msg"
+],
+"نام کاربری نامعتبر است (۳ تا ۲۴ حرف کوچک انگلیسی، عدد یا _).": [
+"vpn_service.py:make_name",
+"msg"
+],
+"گیگابایت حجم": [
+"vpn_service.py:custom_order",
+"msg"
+],
+"روز زمان": [
+"vpn_service.py:custom_order",
+"msg"
+],
+"⚠️ تمدید خودکار سرویس <code>{name}</code> انجام نشد: پلن قبلی دیگر موجود نیست. لطفاً دستی تمدید کنید.": [
+"vpn_service.py:_auto_renew",
+"msg"
+],
+"⚠️ تمدید خودکار سرویس <code>{name}</code> انجام نشد: موجودی کیف پول کافی نیست (نیاز: {p} تومان). کیف پول را شارژ کنید تا خودکار تمدید شود.": [
+"vpn_service.py:_auto_renew",
+"msg"
+],
+"⏰ سرویس <code>{name}</code> منقضی شد. برای ادامه تمدید کنید.": [
+"vpn_service.py:_remind",
+"msg"
+],
+"⏳ فقط <b>{d}</b> روز تا پایان سرویس <code>{name}</code> مانده است.": [
+"vpn_service.py:_remind",
+"msg"
+],
+"📉 حجم سرویس <code>{name}</code> تمام شد. می‌توانید تمدید کنید یا حجم اضافه بخرید.": [
+"vpn_service.py:_remind",
+"msg"
+],
+"📊 بیش از <b>{p}٪</b> حجم سرویس <code>{name}</code> مصرف شده است.": [
+"vpn_service.py:_remind",
+"msg"
+],
+"حجم: {u}": [
+"vpn_service.py:info_line",
+"msg"
+],
+"مصرف: {u}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"حجم باقی‌مانده: {r}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"📅 تاریخ پایان: {d} ({t})": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🌍 موقعیت: {p}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🔄 آخرین آپدیت لینک اشتراک: {t}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"📱 کلاینت: {c}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"تعداد کانفیگ مستقیم: {n}": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🔙 سرویس‌های من": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"و": [
+"vpn_service.py:left_text",
+"msg"
+],
+"شما قبلاً از اکانت تست این پنل استفاده کرده‌اید.": [
+"vpn_service.py:create_test",
+"msg"
+],
+"شما قبلاً از اکانت تست استفاده کرده‌اید.": [
+"vpn_service.py:create_test",
+"msg"
+],
+"🔗 لینک اشتراک": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"📥 دریافت کانفیگ": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"📲 QR کد": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"📝 تغییر یادداشت": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"💸 بازگشت وجه": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"⚠️ گزارش اختلال": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"🗑 حذف سرویس منقضی": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"📄 فایل {wg} سرویس {n}": [
+"vpn_service.py:send_wireguard",
+"msg"
+],
+"ساخت اکانت تست با خطا روبه‌رو شد؛ بعداً دوباره تلاش کنید.": [
+"vpn_service.py:create_test",
+"msg"
+],
+"این سرویس تاریخ انقضا ندارد": [
+"vpn_service.py:_manual_action",
+"msg"
+],
+"سرویس VPN": [
+"vpn_service.py:service_text",
+"msg"
+],
+"🛒 خرید سرویس": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"🔑 لینک جدید": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"⏻ روشن کردن اکانت": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"⏻ خاموش کردن اکانت": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"QR کد برای اسکن داخل برنامه‌ی {wg}": [
+"vpn_service.py:send_wireguard",
+"msg"
+],
+"حجم این سرویس نامحدود است": [
+"vpn_service.py:_manual_action",
+"msg"
+],
+"⏳ خرید زمان اضافه": [
+"vpn_service.py:service_kb",
+"btn"
+],
+"پنل دستی همگام نمی‌شود.": [
+"vpn_service.py:_manual_action",
+"msg"
+],
+"این عملیات برای پنل دستی ممکن نیست.": [
+"vpn_service.py:_manual_action",
+"msg"
+],
+"نمایندگی": [
+"web_reports.py:<module>",
+"btn"
+],
+"سفارش‌ها": [
+"web_reports.py:<module>",
+"btn"
+],
+"پرداخت‌ها": [
+"web_reports.py:<module>",
+"btn"
+],
+"کاربران": [
+"web_reports.py:<module>",
+"btn"
+],
+"سرویس‌های VPN": [
+"web_reports.py:<module>",
+"btn"
+],
+"👮 شما به‌عنوان ادمین ربات تعیین شدید. برای ورود به پنل /admin را بزنید.": [
+"web_system.py:admin_add",
+"msg"
+],
+"پیش‌فرض": [
+"web_vpn_cats.py:<module>",
+"btn"
+],
+"آبی": [
+"web_vpn_cats.py:<module>",
+"btn"
+],
+"سبز": [
+"web_vpn_cats.py:<module>",
+"btn"
+],
+"قرمز": [
+"web_vpn_cats.py:<module>",
+"btn"
+]
+}

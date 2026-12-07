@@ -2,7 +2,7 @@
 import os, sys
 from types import SimpleNamespace as NS
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from premium_text import (check_html, has_premium, looks_like_label, norm, placeholders_missing, strip_tg_emoji, to_html)
+from premium_text import (bare, check_html, has_premium, kind_of, looks_like_label, norm, placeholders_missing, section_of, strip_tg_emoji, to_html)
 
 
 def ok(c, n):
@@ -61,4 +61,19 @@ ok(norm("زبان ها") == norm("زبان\u200cها"), "زبان ها ← زب�
 ok(norm("پنل های نمایندگی من") in norm("🗂 پنل\u200cهای نمایندگی من"), "پنل‌های نمایندگی من")
 ok(norm("كيف پول") == norm("کیف پول"), "ی و ک عربی")
 ok(norm("🤝 <b>زیرمجموعه</b>") == norm("🤝 زیرمجموعه"), "تگ HTML نادیده")
+# بخش و نوع متن‌ها
+import json
+srcs = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "locales", "_source.bot.json"), encoding="utf-8"))
+title = "🤝 <b>زیرمجموعه\u200cگیری</b>"
+ok(kind_of(title) == "msg" and section_of(title) == "handlers_user.py:referral", "عنوان صفحه‌ی زیرمجموعه‌گیری")
+mem = [s for s in srcs if section_of(s) == "handlers_user.py:referral"]
+ok(len(mem) >= 8 and any("لینک شما" in s for s in mem) and any("{b}" in s for s in mem), "همه‌ی متن‌های همان صفحه")
+ok(kind_of("➕ حجم دلخواه") == "btn" and kind_of("🧑\u200d💼 پلن پنل نمایندگی را انتخاب کنید") == "btn", "متن دکمه")
+ok(any(kind_of(s) == "alert" for s in srcs), "هشدار callback")
+ok(bare("🧑\u200d💼 خرید پنل نمایندگی") == bare("🧑\u200d💼 <b>خرید پنل نمایندگی</b>"), "تطبیق نام دکمه با عنوان صفحه")
+# نقشه‌ی بخش‌ها با کد هم‌خوان است
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import extract_sections
+cur = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "locales", "_sections.json"), encoding="utf-8"))
+ok(cur == extract_sections.build(), "locales/_sections.json با کد هم‌خوان است (python3 tools/extract_sections.py)")
 print("PREMIUM TEXT DONE")

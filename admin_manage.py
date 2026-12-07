@@ -13,7 +13,7 @@ from aiogram.types import (BufferedInputFile, CallbackQuery, KeyboardButton, Key
 
 from admin_common import ans, TXT, Adm, back_row, make_router, num, short, view
 from i18n import CATALOG, SRC_LANG, valid_lang_code
-from premium_text import check_html, has_premium, looks_like_label, norm, placeholders_missing, strip_tg_emoji, to_html
+from premium_text import bare, check_html, has_premium, kind_of, norm, placeholders_missing, section_of, strip_tg_emoji, to_html
 from service import PERM_PRESETS, PERMS, Shop, hash_pw
 from ui import btn, esc, fmt, ikb
 
@@ -803,7 +803,7 @@ async def xt_matches(shop: Shop, q: str, loose: bool = False):
                 seen.add(norm(c["text"]))
     for i, s in enumerate(src_list("bot")):
         cur = xt_eff(s)
-        if (hit(s) or hit(cur)) and not (looks_like_label(s) and norm(s) in seen):
+        if (hit(s) or hit(cur)) and not (kind_of(s) != "msg" and norm(s) in seen):
             out.append(("t", i, cur))
     if not out and not loose and len(q.split()) > 1:
         return await xt_matches(shop, q, True)
@@ -815,6 +815,7 @@ async def xt_list_card(shop: Shop, q: str, page: int):
     pages = max(1, (len(items) + XT_PAGE - 1) // XT_PAGE)
     page = max(0, min(page, pages - 1))
     kb = []
+    srcs_by_idx = src_list("bot")
     for kind, ref, label in items[page * XT_PAGE:(page + 1) * XT_PAGE]:
         lab = short(strip_tg_emoji(label), 40)
         if kind == "m":
@@ -822,7 +823,7 @@ async def xt_list_card(shop: Shop, q: str, page: int):
         elif kind == "k":
             kb.append([btn("🔘 " + lab, f"adm:bk:{ref}", role="admin")])
         else:
-            kb.append([btn(("💎 " if has_premium(label) else "📝 ") + lab, f"adm:xt:e:{ref}", role="admin")])
+            kb.append([btn(xt_mark(srcs_by_idx[ref]) + " " + lab, f"adm:xt:e:{ref}", role="admin")])
     nav = []
     if page > 0:
         nav.append(btn("◀️", f"adm:xt:p:{page - 1}", role="nav"))
@@ -834,7 +835,7 @@ async def xt_list_card(shop: Shop, q: str, page: int):
     kb.append(back_row("adm:home"))
     text = (f"🔎 <b>ویرایش متن و دکمه</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد\n"
             "🏠 = دکمه‌ی منوی اصلی (متن، رنگ، ایموجی پریمیوم)\n🔘 = دکمه‌ی دیگر ربات (رنگ، ایموجی پریمیوم، متن)\n"
-            "📝 = متن پیام (می‌توانید ایموجی پریمیوم بگذارید؛ 💎 = دارد)"
+            "📝 = متن پیام (ایموجی پریمیوم می‌گیرد؛ 💎 = دارد) | 🏷 = متن دکمه | 🔔 = هشدار\n(روی هر متن بزنید؛ «📂 متن‌های همین صفحه» بقیه‌ی متن‌های همان صفحه را می‌آورد)"
             if items else f"موردی برای «{esc(q)}» پیدا نشد. کلمه‌ی دیگری را امتحان کنید.")
     return text, ikb(kb)
 
@@ -859,6 +860,98 @@ async def got_xt_search(m: Message, shop: Shop, state: FSMContext):
     await ans(m, await xt_list_card(shop, q, 0))
 
 
+XS_PAGE = 10
+XT_MARK = {"msg": "📝", "btn": "🏷", "alert": "🔔"}
+
+
+def xt_mark(src: str) -> str:
+    return "💎" if has_premium(xt_eff(src)) else XT_MARK.get(kind_of(src), "📝")
+
+
+def xt_members(idx: int):
+    """متن‌های هم‌صفحه با متن idx (همان تابع کد)؛ اگر بخشش معلوم نبود، چند متن همسایه."""
+    srcs = src_list("bot")
+    sec = section_of(srcs[idx])
+    if sec:
+        return [(i, s) for i, s in enumerate(srcs) if section_of(s) == sec]
+    return [(i, srcs[i]) for i in range(max(0, idx - 5), min(len(srcs), idx + 6))]
+
+
+async def xt_section_card(shop: Shop, idx: int, page: int):
+    mem = xt_members(idx)
+    pages = max(1, (len(mem) + XS_PAGE - 1) // XS_PAGE)
+    page = max(0, min(page, pages - 1))
+    kb = []
+    for i, s in mem[page * XS_PAGE:(page + 1) * XS_PAGE]:
+        kb.append([btn(("👉 " if i == idx else "") + xt_mark(s) + " " + short(strip_tg_emoji(xt_eff(s)), 38), f"adm:xt:e:{i}", role="admin")])
+    nav = []
+    if page > 0:
+        nav.append(btn("◀️", f"adm:xt:sc:{idx}:{page - 1}", role="nav"))
+    if page < pages - 1:
+        nav.append(btn("▶️", f"adm:xt:sc:{idx}:{page + 1}", role="nav"))
+    if nav:
+        kb.append(nav)
+    kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
+    kb.append(back_row("adm:home"))
+    return (f"📂 <b>متن‌ها و دکمه‌های همین صفحه</b> — {len(mem)} مورد\n"
+            "📝 متن پیام (ایموجی پریمیوم می‌گیرد؛ 💎 = دارد)\n🏷 متن دکمه | 🔔 هشدار کوچک (فقط متن ساده)\n"
+            "روی هرکدام بزنید تا ویرایش شود."), ikb(kb)
+
+
+@router.callback_query(F.data.regexp(r"^adm:xt:sc:\d+:\d+$"))
+async def cb_xt_section(cb: CallbackQuery, shop: Shop, state: FSMContext):
+    _, _, _, idx, page = cb.data.split(":")
+    if int(idx) >= len(src_list("bot")):
+        await cb.answer("پیدا نشد", show_alert=True)
+        return
+    await state.set_state(None)
+    await ans(cb.message, await xt_section_card(shop, int(idx), int(page)))
+    await cb.answer()
+
+
+def xt_title_idx(label: str):
+    """متن پیامی که عنوانش همان نام دکمه است (مثلاً دکمه‌ی «🤝 زیرمجموعه‌گیری» ← «🤝 <b>زیرمجموعه‌گیری</b>»)."""
+    nl = bare(label)
+    if not nl:
+        return None
+    for i, s in enumerate(src_list("bot")):
+        if kind_of(s) == "msg" and (bare(s) == nl or bare(xt_eff(s)) == nl):
+            return i
+    return None
+
+
+async def xt_open_for_label(cb: CallbackQuery, shop: Shop, state: FSMContext, label: str):
+    idx = xt_title_idx(label)
+    if idx is not None:
+        await state.set_state(None)
+        await ans(cb.message, await xt_section_card(shop, idx, 0))
+    else:                                       # عنوان هم‌نام پیدا نشد: جستجوی عادی با نام دکمه
+        q = re.sub(r"^[\W_]+", "", strip_tg_emoji(label)).strip() or label
+        await state.set_state(None)
+        await state.update_data(xt_q=q)
+        await ans(cb.message, await xt_list_card(shop, q, 0))
+    await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^adm:xt:mb:\d+$"))
+async def cb_xt_menu_texts(cb: CallbackQuery, shop: Shop, state: FSMContext):
+    it = await shop.db.get_menu_button(int(cb.data.split(":")[3]))
+    if not it:
+        await cb.answer("پیدا نشد", show_alert=True)
+        return
+    await xt_open_for_label(cb, shop, state, it["label"])
+
+
+@router.callback_query(F.data.regexp(r"^adm:xt:kb:\d+$"))
+async def cb_xt_cat_texts(cb: CallbackQuery, shop: Shop, state: FSMContext):
+    cat = shop.button_catalog()
+    i = int(cb.data.split(":")[3])
+    if i >= len(cat):
+        await cb.answer("پیدا نشد", show_alert=True)
+        return
+    await xt_open_for_label(cb, shop, state, cat[i]["text"] or cat[i]["key"])
+
+
 @router.callback_query(F.data.regexp(r"^adm:xt:p:\d+$"))
 async def cb_xt_page(cb: CallbackQuery, shop: Shop, state: FSMContext):
     q = (await state.get_data()).get("xt_q")
@@ -880,12 +973,13 @@ async def cb_xt_edit(cb: CallbackQuery, state: FSMContext):
     await state.set_state(Adm.xt_text)
     await state.update_data(xt_idx=idx, xt_q=q)
     src = srcs[idx]
-    note = ("\n⚠️ این متن به‌نظر یک دکمه/برچسب کوتاه است؛ ایموجی پریمیوم دکمه‌ها را از «🎨 دکمه‌ها» تنظیم کنید."
-            if looks_like_label(src) else "")
+    note = ("\n⚠️ این متن دکمه/هشدار است؛ ایموجی پریمیوم فقط روی متن پیام‌ها کار می‌کند (دکمه‌ها از «🎨 دکمه‌ها»). متن ساده را می‌توانید عوض کنید."
+            if kind_of(src) != "msg" else "")
     await cb.message.answer(f"متن فعلی:\n<code>{esc(xt_eff(src))}</code>\n\n"
                             "متن جدید را بفرستید؛ ایموجی پریمیوم را مستقیم از کیبورد ایموجی در متن بگذارید "
                             "(اکانت ادمین باید پریمیوم باشد). جاهای خالی مثل <code>{نام}</code> و تگ‌هایی مثل &lt;b&gt; را حفظ کنید.\n"
-                            "«-» = برگشت به متن اصلی. (لغو: /admin)" + note)
+                            "«-» = برگشت به متن اصلی. (لغو: /admin)" + note,
+                            reply_markup=ikb([[btn("📂 متن‌های همین صفحه", f"adm:xt:sc:{idx}:0", role="action")]]))
     await cb.answer()
 
 
@@ -909,7 +1003,7 @@ async def got_xt_text(m: Message, shop: Shop, state: FSMContext):
         if bad:
             await m.answer(f"❌ HTML متن معتبر نیست: {esc(bad)}\nدوباره بفرستید.")
             return
-        if has_premium(text) and looks_like_label(src):
+        if has_premium(text) and kind_of(src) != "msg":
             await m.answer("❌ این متن یک دکمه/برچسب کوتاه است و ایموجی پریمیوم در آن درست نشان داده نمی‌شود. "
                            "برای دکمه‌ها از «🎨 دکمه‌ها» استفاده کنید.")
             return
@@ -924,7 +1018,8 @@ async def got_xt_text(m: Message, shop: Shop, state: FSMContext):
     await shop.db.log(f"tg:{m.from_user.id}", "text_edit", short(src, 60))
     await state.set_state(None)
     q = d.get("xt_q")
-    kb = [[btn("📝 ادامه‌ی همین جستجو", "adm:xt:p:0", role="action")]] if q else []
+    kb = [[btn("📂 متن‌های همین صفحه", f"adm:xt:sc:{d['xt_idx']}:0", role="action")]]
+    kb += [[btn("📝 ادامه‌ی همین جستجو", "adm:xt:p:0", role="action")]] if q else []
     kb += [[btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")], back_row(f"adm:lg:{SRC_LANG}")]
     await m.answer("✅ برگشت به متن اصلی." if not text else "✅ ذخیره شد.", reply_markup=ikb(kb))
 

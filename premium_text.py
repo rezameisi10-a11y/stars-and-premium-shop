@@ -125,3 +125,41 @@ def norm(s: str) -> str:
     s = re.sub(r"<[^>]*>", "", str(s or ""))
     s = s.replace("ي", "ی").replace("ك", "ک").replace("ۀ", "ه").replace("ة", "ه")
     return _NORM_DROP.sub("", s).lower()
+
+
+# ---------- بخش و نوع هر متن ربات (locales/_sections.json؛ ساخته‌ی tools/extract_sections.py)
+import json as _json
+import os as _os
+
+_SEC = None
+
+
+def _sections(path=None):
+    global _SEC
+    if _SEC is None or path:
+        p = path or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "locales", "_sections.json")
+        try:
+            with open(p, encoding="utf-8") as f:
+                _SEC = _json.load(f)
+        except (OSError, ValueError):
+            _SEC = {}
+    return _SEC
+
+
+def kind_of(src: str) -> str:
+    """msg: متن پیام (ایموجی پریمیوم کار می‌کند) | btn: متن دکمه | alert: هشدار کوچک callback.
+    اگر متن در نقشه نبود، حدس ساده (looks_like_label) به‌کار می‌رود."""
+    d = _sections().get(src)
+    if d:
+        return d[1]
+    return "btn" if looks_like_label(src) else "msg"
+
+
+def section_of(src: str) -> str:
+    d = _sections().get(src)
+    return d[0] if d and not d[0].endswith(":<module>") else ""      # ثابت‌های ماژول بخش واقعی ندارند
+
+
+def bare(s: str) -> str:
+    """فقط حرف و عدد (بدون ایموجی/فاصله/تگ) برای تطبیق متن دکمه با عنوان صفحه‌اش."""
+    return re.sub(r"[\W_]+", "", norm(s))

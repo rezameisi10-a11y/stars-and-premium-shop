@@ -2160,6 +2160,18 @@
   "scope": "admin"
  },
  {
+  "key": "adm:xt:kb",
+  "text": "📝 متن‌های این صفحه (ایموجی پریمیوم)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:xt:mb",
+  "text": "📝 متن‌های این صفحه (ایموجی پریمیوم)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:xt:p",
   "text": "◀️",
   "dyn": false,
@@ -2168,6 +2180,12 @@
  {
   "key": "adm:xt:s",
   "text": "🔎 جستجوی دیگر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:xt:sc",
+  "text": "◀️",
   "dyn": false,
   "scope": "admin"
  },
