@@ -137,12 +137,15 @@ _SEC = None
 def _sections(path=None):
     global _SEC
     if _SEC is None or path:
-        p = path or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "locales", "_sections.json")
-        try:
-            with open(p, encoding="utf-8") as f:
-                _SEC = _json.load(f)
-        except (OSError, ValueError):
-            _SEC = {}
+        here = _os.path.dirname(_os.path.abspath(__file__))
+        _SEC = {}
+        for p in ([path] if path else [_os.path.join(here, "locales", "_sections.json"), _os.path.join(here, "_sections.json")]):
+            try:                                 # مسیر دوم: آپلود تخت‌شده (بدون پوشه‌ی locales)
+                with open(p, encoding="utf-8") as f:
+                    _SEC = _json.load(f)
+                break
+            except (OSError, ValueError):
+                continue
     return _SEC
 
 
@@ -158,6 +161,11 @@ def kind_of(src: str) -> str:
 def section_of(src: str) -> str:
     d = _sections().get(src)
     return d[0] if d and not d[0].endswith(":<module>") else ""      # ثابت‌های ماژول بخش واقعی ندارند
+
+
+def line_of(src: str) -> int:
+    d = _sections().get(src)
+    return d[2] if d and len(d) > 2 else 0
 
 
 def bare(s: str) -> str:

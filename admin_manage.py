@@ -13,7 +13,7 @@ from aiogram.types import (BufferedInputFile, CallbackQuery, KeyboardButton, Key
 
 from admin_common import ans, TXT, Adm, back_row, make_router, num, short, view
 from i18n import CATALOG, SRC_LANG, valid_lang_code
-from premium_text import bare, check_html, has_premium, kind_of, norm, placeholders_missing, section_of, strip_tg_emoji, to_html
+from premium_text import bare, check_html, has_premium, kind_of, line_of, norm, placeholders_missing, section_of, strip_tg_emoji, to_html
 from service import PERM_PRESETS, PERMS, Shop, hash_pw
 from ui import btn, esc, fmt, ikb
 
@@ -710,7 +710,12 @@ TPAGE = 8
 
 def src_list(scope):
     CATALOG.load()
-    return CATALOG.sources.get(scope, [])
+    lst = CATALOG.sources.get(scope, [])
+    if not lst:                                 # فایل locales/_source.<scope>.json پیدا نشد: کلیدهای بسته‌ی آماده همان متن‌های فارسی‌اند
+        for (sc, _lang), pack in CATALOG.packs.items():
+            if sc == scope and pack:
+                return list(pack)
+    return lst
 
 
 @router.callback_query(F.data.regexp(r"^adm:lt:[^:]+:(bot|web):\d+$"))
@@ -833,7 +838,10 @@ async def xt_list_card(shop: Shop, q: str, page: int):
         kb.append(nav)
     kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
     kb.append(back_row("adm:home"))
-    text = (f"🔎 <b>ویرایش متن و دکمه</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد\n"
+    cnt = {k: sum(1 for x in items if x[0] == k) for k in "mkt"}
+    warn = "" if src_list("bot") else "\n⚠️ فهرست متن‌های ربات خالی است (فایل locales/_source.bot.json روی سرور پیدا نشد)؛ فقط دکمه‌ها جستجو می‌شوند."
+    text = (f"🔎 <b>ویرایش متن و دکمه</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد "
+            f"(🏠 {cnt['m']} | 🔘 {cnt['k']} | 📝 {cnt['t']}){warn}\n"
             "🏠 = دکمه‌ی منوی اصلی (متن، رنگ، ایموجی پریمیوم)\n🔘 = دکمه‌ی دیگر ربات (رنگ، ایموجی پریمیوم، متن)\n"
             "📝 = متن پیام (ایموجی پریمیوم می‌گیرد؛ 💎 = دارد) | 🏷 = متن دکمه | 🔔 = هشدار\n(روی هر متن بزنید؛ «📂 متن‌های همین صفحه» بقیه‌ی متن‌های همان صفحه را می‌آورد)"
             if items else f"موردی برای «{esc(q)}» پیدا نشد. کلمه‌ی دیگری را امتحان کنید.")
@@ -869,21 +877,31 @@ def xt_mark(src: str) -> str:
 
 
 def xt_members(idx: int):
-    """متن‌های هم‌صفحه با متن idx (همان تابع کد)؛ اگر بخشش معلوم نبود، چند متن همسایه."""
+    """متن‌های هم‌صفحه با متن idx (همان تابع کد) به ترتیب نمایش در ربات؛ اگر بخشش معلوم نبود، چند متن همسایه."""
     srcs = src_list("bot")
     sec = section_of(srcs[idx])
     if sec:
-        return [(i, s) for i, s in enumerate(srcs) if section_of(s) == sec]
+        mem = [(i, s) for i, s in enumerate(srcs) if section_of(s) == sec]
+        return sorted(mem, key=lambda x: (line_of(x[1]), x[0]))
     return [(i, srcs[i]) for i in range(max(0, idx - 5), min(len(srcs), idx + 6))]
+
+
+def xt_plain(s: str, n: int = 150) -> str:
+    return short(re.sub(r"<[^>]*>", "", strip_tg_emoji(s)).replace("\n", " ").strip(), n)
 
 
 async def xt_section_card(shop: Shop, idx: int, page: int):
     mem = xt_members(idx)
     pages = max(1, (len(mem) + XS_PAGE - 1) // XS_PAGE)
     page = max(0, min(page, pages - 1))
-    kb = []
-    for i, s in mem[page * XS_PAGE:(page + 1) * XS_PAGE]:
-        kb.append([btn(("👉 " if i == idx else "") + xt_mark(s) + " " + short(strip_tg_emoji(xt_eff(s)), 38), f"adm:xt:e:{i}", role="admin")])
+    part = mem[page * XS_PAGE:(page + 1) * XS_PAGE]
+    lines, nums = [], []
+    for k, (i, s) in enumerate(part):
+        n = page * XS_PAGE + k + 1
+        mk = xt_mark(s)
+        lines.append(f"<b>{n}.</b> {'' if mk == '📝' else mk + ' '}{esc(xt_plain(xt_eff(s)))}")
+        nums.append(btn(f"{n}{'💎' if mk == '💎' else ''}", f"adm:xt:e:{i}", role="admin"))
+    kb = [nums[j:j + 5] for j in range(0, len(nums), 5)]
     nav = []
     if page > 0:
         nav.append(btn("◀️", f"adm:xt:sc:{idx}:{page - 1}", role="nav"))
@@ -893,9 +911,10 @@ async def xt_section_card(shop: Shop, idx: int, page: int):
         kb.append(nav)
     kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
     kb.append(back_row("adm:home"))
-    return (f"📂 <b>متن‌ها و دکمه‌های همین صفحه</b> — {len(mem)} مورد\n"
-            "📝 متن پیام (ایموجی پریمیوم می‌گیرد؛ 💎 = دارد)\n🏷 متن دکمه | 🔔 هشدار کوچک (فقط متن ساده)\n"
-            "روی هرکدام بزنید تا ویرایش شود."), ikb(kb)
+    return (f"📂 <b>متن‌های این صفحه</b> — {len(mem)} بخش، به ترتیب نمایش در ربات\n"
+            "شماره‌ی هر بخش را بزنید تا متنش را ببینید و ویرایش کنید (ایموجی پریمیوم هم همان‌جا).\n"
+            "💎 = ایموجی پریمیوم دارد | 🏷 متن دکمه | 🔔 هشدار کوچک (فقط متن ساده) | {n} و مانند آن در ربات عدد/اسم می‌شود.\n\n"
+            + "\n".join(lines)), ikb(kb)
 
 
 @router.callback_query(F.data.regexp(r"^adm:xt:sc:\d+:\d+$"))

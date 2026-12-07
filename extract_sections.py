@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """نقشه‌ی «بخش» و «نوع» هر متن ربات برای ویرایش متن‌ها: locales/_sections.json
   بخش = فایل + تابعی که متن در آن به‌کار رفته (متن‌های یک صفحه معمولاً در یک تابع‌اند)
+  خط = شماره‌ی خط کد (برای چینش متن‌های یک صفحه به ترتیب نمایش)
   نوع = btn (متن دکمه) | alert (هشدار کوچک callback) | msg (متن پیام؛ ایموجی پریمیوم فقط روی این نوع کار می‌کند)
 استفاده:  python3 tools/extract_sections.py   (بعد از افزودن متن‌های جدید به ربات دوباره اجرا شود)
 """
@@ -53,7 +54,7 @@ def build():
                 break
         if sec.endswith(":<module>") and "\n" not in s and "<" not in s and len(s.strip()) <= 40:
             kind = "btn"                         # ثابت‌های کوتاه سطح ماژول (N_): برچسب/نام، نه متن پیام
-        bot[s] = [sec, kind]
+        bot[s] = [sec, kind, ln]
     return bot
 
 
