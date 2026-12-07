@@ -13,7 +13,7 @@ from aiogram.types import (BufferedInputFile, CallbackQuery, KeyboardButton, Key
 
 from admin_common import ans, TXT, Adm, back_row, make_router, num, short, view
 from i18n import CATALOG, SRC_LANG, valid_lang_code
-from premium_text import check_html, has_premium, looks_like_label, placeholders_missing, strip_tg_emoji, to_html
+from premium_text import check_html, has_premium, looks_like_label, norm, placeholders_missing, strip_tg_emoji, to_html
 from service import PERM_PRESETS, PERMS, Shop, hash_pw
 from ui import btn, esc, fmt, ikb
 
@@ -781,21 +781,48 @@ def xt_eff(src: str) -> str:
     return CATALOG.over.get(("bot", SRC_LANG), {}).get(src, src)
 
 
-def xt_matches(q: str):
-    srcs = src_list("bot")
-    q = q.lower()
-    return [(i, s) for i, s in enumerate(srcs) if q in s.lower() or q in xt_eff(s).lower()]
+async def xt_matches(shop: Shop, q: str, loose: bool = False):
+    """نتیجه‌ی جستجو: دکمه‌های منوی اصلی، دکمه‌های دیگر ربات و متن‌ها؛ فاصله/نیم‌فاصله/ی و ک عربی مهم نیست.
+    اگر عبارت کامل چیزی پیدا نکند، با هر کلمه‌ی ۳ حرفی به بالا جداگانه جستجو می‌شود (loose)."""
+    nqs = [norm(w) for w in q.split() if len(norm(w)) >= 3] if loose else [norm(q)]
+
+    def hit(t):
+        nt = norm(t)
+        return any(nq and nq in nt for nq in nqs)
+
+    out, seen = [], set()
+    for it in await shop.db.list_menu():
+        if hit(it["label"]):
+            out.append(("m", it["id"], it["label"]))
+            seen.add(norm(it["label"]))
+    cat = shop.button_catalog()
+    for scope in ("user", "admin"):
+        for i, c in enumerate(cat):
+            if c["scope"] == scope and c["text"] and hit(c["text"]) and norm(c["text"]) not in seen:
+                out.append(("k", i, c["text"]))
+                seen.add(norm(c["text"]))
+    for i, s in enumerate(src_list("bot")):
+        cur = xt_eff(s)
+        if (hit(s) or hit(cur)) and not (looks_like_label(s) and norm(s) in seen):
+            out.append(("t", i, cur))
+    if not out and not loose and len(q.split()) > 1:
+        return await xt_matches(shop, q, True)
+    return out
 
 
-def xt_list_card(q: str, page: int):
-    items = xt_matches(q)
+async def xt_list_card(shop: Shop, q: str, page: int):
+    items = await xt_matches(shop, q)
     pages = max(1, (len(items) + XT_PAGE - 1) // XT_PAGE)
     page = max(0, min(page, pages - 1))
     kb = []
-    for i, s in items[page * XT_PAGE:(page + 1) * XT_PAGE]:
-        cur = xt_eff(s)
-        mark = "💎 " if has_premium(cur) else ("✏️ " if cur != s else "")
-        kb.append([btn(mark + short(strip_tg_emoji(cur), 44), f"adm:xt:e:{i}", role="admin")])
+    for kind, ref, label in items[page * XT_PAGE:(page + 1) * XT_PAGE]:
+        lab = short(strip_tg_emoji(label), 40)
+        if kind == "m":
+            kb.append([btn("🏠 " + lab, f"adm:bt:{ref}", role="admin")])
+        elif kind == "k":
+            kb.append([btn("🔘 " + lab, f"adm:bk:{ref}", role="admin")])
+        else:
+            kb.append([btn(("💎 " if has_premium(label) else "📝 ") + lab, f"adm:xt:e:{ref}", role="admin")])
     nav = []
     if page > 0:
         nav.append(btn("◀️", f"adm:xt:p:{page - 1}", role="nav"))
@@ -804,9 +831,10 @@ def xt_list_card(q: str, page: int):
     if nav:
         kb.append(nav)
     kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
-    kb.append(back_row(f"adm:lg:{SRC_LANG}"))
-    text = (f"💎 <b>ویرایش متن‌های ربات</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد\n"
-            "روی متنی که می‌خواهید ایموجی پریمیوم بگیرد بزنید. (💎 = دارای ایموجی پریمیوم، ✏️ = ویرایش‌شده)"
+    kb.append(back_row("adm:home"))
+    text = (f"🔎 <b>ویرایش متن و دکمه</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد\n"
+            "🏠 = دکمه‌ی منوی اصلی (متن، رنگ، ایموجی پریمیوم)\n🔘 = دکمه‌ی دیگر ربات (رنگ، ایموجی پریمیوم، متن)\n"
+            "📝 = متن پیام (می‌توانید ایموجی پریمیوم بگذارید؛ 💎 = دارد)"
             if items else f"موردی برای «{esc(q)}» پیدا نشد. کلمه‌ی دیگری را امتحان کنید.")
     return text, ikb(kb)
 
@@ -814,29 +842,30 @@ def xt_list_card(q: str, page: int):
 @router.callback_query(F.data == "adm:xt:s")
 async def cb_xt_start(cb: CallbackQuery, state: FSMContext):
     await state.set_state(Adm.xt_search)
-    await cb.message.answer("🔎 یک کلمه از متنی که می‌خواهید ویرایش کنید بفرستید (مثلاً <code>زیرمجموعه</code> یا <code>پرداخت</code>).\n"
+    await cb.message.answer("🔎 یک کلمه یا عبارت بفرستید؛ هم دکمه‌ها و هم متن‌های مربوط را می‌آورم.\n"
+                            "مثلاً: <code>زیرمجموعه</code> یا <code>خرید پنل نمایندگی</code> یا <code>پنل‌های نمایندگی من</code> یا <code>زبان</code>\n"
                             "(برای لغو /admin)")
     await cb.answer()
 
 
 @router.message(Adm.xt_search, TXT)
-async def got_xt_search(m: Message, state: FSMContext):
+async def got_xt_search(m: Message, shop: Shop, state: FSMContext):
     q = m.text.strip()
     if len(q) < 2:
         await m.answer("حداقل دو حرف بفرستید.")
         return
     await state.set_state(None)
     await state.update_data(xt_q=q)
-    await ans(m, xt_list_card(q, 0))
+    await ans(m, await xt_list_card(shop, q, 0))
 
 
 @router.callback_query(F.data.regexp(r"^adm:xt:p:\d+$"))
-async def cb_xt_page(cb: CallbackQuery, state: FSMContext):
+async def cb_xt_page(cb: CallbackQuery, shop: Shop, state: FSMContext):
     q = (await state.get_data()).get("xt_q")
     if not q:
         await cb_xt_start(cb, state)
         return
-    await view(cb, *xt_list_card(q, int(cb.data.split(":")[3])))
+    await view(cb, *(await xt_list_card(shop, q, int(cb.data.split(":")[3]))))
     await cb.answer()
 
 

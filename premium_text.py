@@ -114,3 +114,14 @@ def looks_like_label(src: str) -> bool:
     """متن کوتاهِ تک‌خطی و بدون تگ HTML معمولاً متن دکمه/برچسب/هشدار است، نه پیام HTML؛ ایموجی پریمیوم آنجا خراب نشان داده می‌شود."""
     s = (src or "").strip()
     return "\n" not in s and "<" not in s and len(s) <= 40
+
+
+_NORM_DROP = re.compile(r"[\s\u200c\u200d\u200e\u200f\u0640\u064b-\u065f]+")
+
+
+def norm(s: str) -> str:
+    """نرمال‌سازی برای جستجو: بدون فاصله/نیم‌فاصله/اعراب/تگ HTML، ی و ک عربی ← فارسی، حروف کوچک.
+    «زیر مجموعه» با «زیرمجموعه‌گیری» و «زبان ها» با «زبان‌ها» یکی می‌شود."""
+    s = re.sub(r"<[^>]*>", "", str(s or ""))
+    s = s.replace("ي", "ی").replace("ك", "ک").replace("ۀ", "ه").replace("ة", "ه")
+    return _NORM_DROP.sub("", s).lower()

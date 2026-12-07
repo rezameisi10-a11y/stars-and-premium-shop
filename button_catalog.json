@@ -1,5 +1,41 @@
 [
  {
+  "key": "ai",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "ai:end",
+  "text": "✅ پایان گفتگو",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "ai:human",
+  "text": "❌ حل نشد؛ وصلم کن به پشتیبانی",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "ai:ok",
+  "text": "✅ مشکلم حل شد",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "ai:pick",
+  "text": "🔁 انتخاب سرویس دیگر",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "ai:s",
+  "text": "🔹 مشکل دیگری دارم (مربوط به سرویس نیست)",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "app",
   "text": "",
   "dyn": true,
@@ -54,6 +90,12 @@
   "scope": "user"
  },
  {
+  "key": "pay:stars",
+  "text": "⭐ استارز تلگرام",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "pay:ton",
   "text": "💎 تون (TON)",
   "dyn": false,
@@ -90,6 +132,42 @@
   "scope": "user"
  },
  {
+  "key": "support",
+  "text": "🔙 پشتیبانی",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "tk:c",
+  "text": "🔒 بستن تیکت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "tk:l",
+  "text": "🔙 تیکت‌های من",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "tk:n",
+  "text": "➕ تیکت جدید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "tk:r",
+  "text": "✍️ پاسخ",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "tk:v",
+  "text": "🎫 مشاهده",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
   "key": "topup",
   "text": "➕ شارژ کیف پول",
   "dyn": false,
@@ -99,6 +177,222 @@
   "key": "txt",
   "text": "",
   "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn",
+  "text": "🛒 خرید سرویس جدید",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:ad",
+  "text": "➕ خرید حجم اضافه",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:adb",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:adc",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:adp",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:ag",
+  "text": "🔙 بازگشت",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agab",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agap",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agc",
+  "text": "➕ حجم دلخواه",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agct",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agh",
+  "text": "🛒 خرید پنل نمایندگی",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agm",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agmg",
+  "text": "✅ بله، منتقل کن",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agmp",
+  "text": "📍",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop:vh",
+  "text": "🛡 پلن مناسب خود را انتخاب کنید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop:vp",
+  "text": "💲 قیمت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop:vs",
+  "text": "📊 مشخصات",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnp",
+  "text": "✅ تایید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agp",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agq",
+  "text": "🔄 تمدید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:ct",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:mv",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:mvg",
+  "text": "✅ بله، منتقل کن",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:mvp",
+  "text": "📍",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:my",
+  "text": "📡 سرویس‌های من",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:p",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:pg",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:pn",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rf",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rn",
+  "text": "🔄 تمدید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rnp",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:s",
+  "text": "🔙 بازگشت",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:test",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "xo",
+  "text": "❌ انصراف",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "xp",
+  "text": "❌ انصراف",
+  "dyn": false,
   "scope": "user"
  },
  {
@@ -193,8 +487,14 @@
  },
  {
   "key": "adm:bcasta",
-  "text": "",
+  "text": "🖧",
   "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:bcastv",
+  "text": "🛡 مخاطبان VPN (سرویس، پنل، نماینده)",
+  "dyn": false,
   "scope": "admin"
  },
  {
@@ -312,6 +612,12 @@
   "scope": "admin"
  },
  {
+  "key": "adm:dlresume",
+  "text": "▶️ از سرگیری تحویل خودکار",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:dnew",
   "text": "➕ ساخت کد تخفیف",
   "dyn": false,
@@ -384,6 +690,12 @@
   "scope": "admin"
  },
  {
+  "key": "adm:dw:v",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
   "key": "adm:dx",
   "text": "🗑 حذف",
   "dyn": false,
@@ -450,6 +762,18 @@
   "scope": "admin"
  },
  {
+  "key": "adm:mirza",
+  "text": "🚚 مهاجرت از میرزا",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:mirza:go",
+  "text": "✅ وارد کن + همگام‌سازی با پنل‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:noop",
   "text": "",
   "dyn": true,
@@ -465,6 +789,12 @@
   "key": "adm:p",
   "text": "",
   "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:pays",
+  "text": "💳 رسیدها",
+  "dyn": false,
   "scope": "admin"
  },
  {
@@ -517,7 +847,7 @@
  },
  {
   "key": "adm:rates",
-  "text": "💹 نرخ‌ها و سود",
+  "text": "💹 نرخ‌ها، قیمت‌گذاری و تحویل",
   "dyn": false,
   "scope": "admin"
  },
@@ -558,6 +888,18 @@
   "scope": "admin"
  },
  {
+  "key": "adm:rep",
+  "text": "📈 گزارش مالی و خروجی CSV",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:repx",
+  "text": "📥 CSV سفارش‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:restore",
   "text": "📥 وارد کردن بکاپ",
   "dyn": false,
@@ -594,6 +936,12 @@
   "scope": "admin"
  },
  {
+  "key": "adm:rv",
+  "text": "🕵️ بازبینی رسیدهای خودکار (",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
   "key": "adm:sf",
   "text": "",
   "dyn": true,
@@ -625,7 +973,7 @@
  },
  {
   "key": "adm:sg",
-  "text": "◀️",
+  "text": "",
   "dyn": true,
   "scope": "admin"
  },
@@ -651,6 +999,42 @@
   "key": "adm:sg:rates",
   "text": "⚙️ API نرخ‌ها",
   "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:sms",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:sms:clr",
+  "text": "🗑 حذف همه پیامک‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:sms:qr",
+  "text": "🔗 لینک و QR تنظیم اپ",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:sms:rk",
+  "text": "♻️ ساخت کلید جدید",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:sms:t",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:sms:un",
+  "text": "⏳ پیامک‌های مچ‌نشده (",
+  "dyn": true,
   "scope": "admin"
  },
  {
@@ -684,14 +1068,56 @@
   "scope": "admin"
  },
  {
+  "key": "adm:tkl",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:tkl:answered",
+  "text": "💬 پاسخ داده‌شده (",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:tkl:closed",
+  "text": "🔒 بسته (",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:tkl:open",
+  "text": "🟢 باز — منتظر پاسخ (",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:tkr",
+  "text": "✍️ پاسخ",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:tkv",
+  "text": "🎫 مشاهده و پاسخ",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:tkx",
+  "text": "🔒 بستن",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:u",
-  "text": "",
+  "text": "👤",
   "dyn": true,
   "scope": "admin"
  },
  {
   "key": "adm:ub",
-  "text": "➕ افزایش",
+  "text": "➕ افزایش موجودی",
   "dyn": false,
   "scope": "admin"
  },
@@ -699,6 +1125,24 @@
   "key": "adm:ubn",
   "text": "",
   "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:ubr",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:ubr:custom",
+  "text": "✍️ دلیل دلخواه",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:ubr:none",
+  "text": "➖ بدون دلیل",
+  "dyn": false,
   "scope": "admin"
  },
  {
@@ -780,6 +1224,954 @@
   "scope": "admin"
  },
  {
+  "key": "adm:vc",
+  "text": "📁 دسته‌بندی پلن‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:cl",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:d",
+  "text": "📁",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:dl",
+  "text": "🗑 حذف دسته",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:l:agent",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:l:vpn",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:mv",
+  "text": "👇",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:new",
+  "text": "➕ افزودن دسته‌بندی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:pl",
+  "text": "📦 انتخاب پلن‌ها",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:pt",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:rn",
+  "text": "✏️ تغییر نام",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vc:tg",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn",
+  "text": "◀️",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abb",
+  "text": "↩️ بازگشت این جابه‌جایی",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abk",
+  "text": "🧰 عملیات گروهی نماینده‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abka",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkc",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkca",
+  "text": "☑️ همه‌ی این صفحه",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkcx",
+  "text": "🧹 پاک کردن انتخاب",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkd",
+  "text": "➡️ ادامه با",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkf",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkg",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkgo",
+  "text": "✅ اجرا",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkm",
+  "text": "🔁 جابه‌جایی خودکار (ادمین)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkp",
+  "text": "🖧 همه‌ی پنل‌ها",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkq",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:abkt",
+  "text": "📍",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ad",
+  "text": "📦 بسته‌های افزودنی ثابت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ada",
+  "text": "➕ بسته‌ی جدید",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:adel",
+  "text": "🗑 حذف",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ae",
+  "text": "➕ مشاهده",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ag",
+  "text": "🧑‍💼",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:aga",
+  "text": "♻️ ریست مصرف",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agaa",
+  "text": "➕ بسته‌ی حجم",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agad",
+  "text": "🗑 حذف",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agae",
+  "text": "✏️ قیمت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agao",
+  "text": "📦 بسته‌های افزودنی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agat",
+  "text": "⏯ فعال/غیرفعال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agav",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agco",
+  "text": "✏️ حجم/زمان دلخواه",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agcp",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agct",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agf",
+  "text": "🔎 جستجو",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agl",
+  "text": "◀️",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agl:all",
+  "text": "🗂 نماینده‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agn",
+  "text": "🆕 ساخت برای کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agp",
+  "text": "🧑‍💼 پلن‌های نمایندگی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpa",
+  "text": "➕ پلن نمایندگی جدید",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpd",
+  "text": "🗑 حذف",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpe",
+  "text": "✏️",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpn",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpo",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpt",
+  "text": "⏯ فعال/غیرفعال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agpv",
+  "text": "🧑‍💼 مشاهده",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agv",
+  "text": "➕ روز",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:amg",
+  "text": "📍",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:amv",
+  "text": "📍 انتقال به پنل دیگر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:amvg",
+  "text": "تغییر لوکیشن توسط نماینده:",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:amvm",
+  "text": "🔢 سقف دفعات",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:amvs",
+  "text": "📍 تغییر لوکیشن — نماینده‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:amvt",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:aq",
+  "text": "✏️ قیمت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:arv",
+  "text": "↩️ بازگشت به لوکیشن قبلی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:atg",
+  "text": "⏯ فعال/غیرفعال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bk",
+  "text": "🧰 عملیات گروهی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bka",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkc",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkca",
+  "text": "☑️ همه‌ی این صفحه",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkcx",
+  "text": "🧹 پاک کردن انتخاب",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkd",
+  "text": "➡️ ادامه با",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkf",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkg",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkgo",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkm",
+  "text": "🔁 جابه‌جایی خودکار (ادمین)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkn",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkp",
+  "text": "🖧 همه‌ی پنل‌ها",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkq",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:bkt",
+  "text": "📍",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cfa",
+  "text": "➕ اضافه کردن کانفیگ",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cfd",
+  "text": "🗑 حذف کانفیگ",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cfda",
+  "text": "🗑 حذف همه‌ی",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cfe",
+  "text": "✏️ ویرایش کانفیگ",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cfs",
+  "text": "📦 موجودی کانفیگ",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cp",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cvp",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cvq",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cvr",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:cvs",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:find",
+  "text": "🔎 جستجو",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:fs",
+  "text": "⚙️",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ft",
+  "text": "📊 وضعیت قابلیت‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:hl",
+  "text": "🩺 سلامت پنل‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:hlr",
+  "text": "🔄 بررسی همین الان",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:mvb",
+  "text": "↩️ بازگشت این جابه‌جایی",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:mvg",
+  "text": "تغییر لوکیشن توسط کاربر:",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:mvs",
+  "text": "📍 تغییر لوکیشن — کاربران",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:mvt",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:n",
+  "text": "📦 مشاهده",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ndel",
+  "text": "🗑 حذف",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ne",
+  "text": "✏️ قیمت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:new",
+  "text": "🆕 ساخت سرویس دستی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:noop",
+  "text": "عنوان",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ntg",
+  "text": "⏯ فعال/غیرفعال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:p",
+  "text": "❌ خیر",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pa",
+  "text": "➕ افزودن پنل",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pat",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pb",
+  "text": "🎨 بازگشت به رنگ و ایموجی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pb:a",
+  "text": "🎨 رنگ و ایموجی دکمه‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pb:v",
+  "text": "🎨 رنگ و ایموجی دکمه‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pbe",
+  "text": "🌟 ایموجی پریمیوم",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pdel",
+  "text": "🗑 حذف پنل",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pe",
+  "text": "✏️ نام",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pf",
+  "text": "🧩 قابلیت‌های پنل",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pft",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pgd",
+  "text": "⬇️ کاهش گروهی قیمت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pgi",
+  "text": "⬆️ افزایش گروهی قیمت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ph",
+  "text": "🚫 مخفی کردن برای کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pha",
+  "text": "➕ مخفی کردن برای یک کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:phr",
+  "text": "❌",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pl",
+  "text": "🖧 پنل‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pn",
+  "text": "📦 محصولات (پلن‌ها)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pna",
+  "text": "🛍 اضافه کردن محصول",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pnd",
+  "text": "❌ حذف محصول",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pne",
+  "text": "✏️ ویرایش محصول",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ps",
+  "text": "📈 وضعیت پنل",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pt",
+  "text": "🔌 تست اتصال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ptg",
+  "text": "⏯ فعال/غیرفعال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:qb",
+  "text": "🖼 پس‌زمینه QR",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:qbc",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:qbp",
+  "text": "👁 پیش‌نمایش",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:qbs",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:qbs:none",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:s",
+  "text": "📡",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sa",
+  "text": "🗑 حذف",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sd",
+  "text": "📝 ثبت کانفیگ و ارسال برای کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:se",
+  "text": "📦 حجم:",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:se:vpn_allow_addon",
+  "text": "خرید حجم/زمان اضافه (کل):",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:smg",
+  "text": "📍",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:smv",
+  "text": "📍 انتقال به پنل دیگر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:soon",
+  "text": "⏳",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:srv",
+  "text": "↩️ بازگشت به لوکیشن قبلی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ss",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ssv",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:st",
+  "text": "🛡 تنظیمات فروش VPN",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sv",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sv:active",
+  "text": "فعال",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sv:all",
+  "text": "📡 سرویس‌ها",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sv:expired",
+  "text": "منقضی",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:sv:pending_manual",
+  "text": "🕓 منتظر تحویل (",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:u",
+  "text": "♻️ بروزرسانی اطلاعات",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ua",
+  "text": "n — نماینده نوع ۲",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:ucn",
+  "text": "🆕 ساخت سرویس",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:us",
+  "text": "👤 مدیریت کاربران",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:uv",
+  "text": "📡 سرویس‌های این کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:xs:u",
+  "text": "➕ حجم و زمان اضافه — کاربران",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:xt:e",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:xt:p",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:xt:s",
+  "text": "🔎 جستجوی دیگر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "oadm:auto",
   "text": "🎁 ارسال خودکار با ستاره ربات",
   "dyn": false,
@@ -804,14 +2196,56 @@
   "scope": "admin"
  },
  {
+  "key": "oadm:retryf",
+  "text": "✅ مطمئنم، ارسال کن",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "oadm:retryfc",
+  "text": "⚠️ تلاش مجدد (مطمئنم ارسال نشده)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "padm:bn",
+  "text": "⛔ بلاک کردن کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "padm:bny",
+  "text": "⛔ بله، مسدود کن",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "padm:nc",
+  "text": "✍️ دلیل دلخواه (تایپ می‌کنم)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "padm:no",
-  "text": "❌ رد",
+  "text": "❌ رد پرداخت",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "padm:nr",
+  "text": "بدون ذکر دلیل",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "padm:nx",
+  "text": "🔙 انصراف",
   "dyn": false,
   "scope": "admin"
  },
  {
   "key": "padm:ok",
-  "text": "✅ تأیید",
+  "text": "✅ تایید پرداخت",
   "dyn": false,
   "scope": "admin"
  }

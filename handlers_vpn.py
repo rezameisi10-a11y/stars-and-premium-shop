@@ -66,8 +66,8 @@ def _by_panel(plans) -> dict:
 async def _show_plans(cb: CallbackQuery, shop: Shop, tr, plans, panel_name="", multi=False, back_text=""):
     rows = []
     if plans:                                       # دو ستون مثل خرید نمایندگی: مشخصات | قیمت
-        rows.append([btn(tr("🛡 پلن مناسب خود را انتخاب کنید"), "vpn:agnoop", role="confirm")])
-        rows.append([btn(tr("📊 مشخصات"), "vpn:agnoop", role="back"), btn(tr("💲 قیمت"), "vpn:agnoop", role="back")])
+        rows.append([btn(tr("🛡 پلن مناسب خود را انتخاب کنید"), "vpn:agnoop:vh", role="confirm")])
+        rows.append([btn(tr("📊 مشخصات"), "vpn:agnoop:vs", role="back"), btn(tr("💲 قیمت"), "vpn:agnoop:vp", role="back")])
     for p in plans[:40]:
         gb = tr("نامحدود") if not p["gb"] else ltr(f"{p['gb']:g}GB")
         spec = f"{p['title']} | {gb} | {tr('{d} روز', d=p['days']) if p['days'] else tr('بدون انقضا')}"
@@ -745,8 +745,8 @@ async def _agent_screen(cb: CallbackQuery, shop: Shop, tr, plans, u, title="", c
         if other:
             rows.append([btn(f"{tr('📦 سایر پلن‌ها')} ({other})", "vpn:agct:0", role="action")])
     elif plans:
-        rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), noop, role="confirm")])
-        rows.append([btn(tr("📊 حجم"), noop, role="back"), btn(tr("💲 قیمت"), noop, role="back")])
+        rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), noop + ":ah", role="confirm")])
+        rows.append([btn(tr("📊 حجم"), noop + ":as", role="back"), btn(tr("💲 قیمت"), noop + ":ap", role="back")])
     for p in ([] if cats else plans[:40]):
         gb = tr("نامحدود") if not p["traffic_gb"] else ltr(f"{p['traffic_gb']:g}GB")
         rows.append([btn(gb, f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "s")), btn(f"{fmt(p['user_price'])} {tr('تومان')}", f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "p"))])
@@ -785,7 +785,7 @@ async def agent_category(cb: CallbackQuery, shop: Shop, tr):
     await cb.answer()
 
 
-@router.callback_query(F.data == "vpn:agnoop")
+@router.callback_query(F.data.startswith("vpn:agnoop"))
 async def agent_noop(cb: CallbackQuery):
     await cb.answer()
 

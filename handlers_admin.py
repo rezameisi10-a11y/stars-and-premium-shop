@@ -62,6 +62,7 @@ def home_kb(shop: Shop, uid: int):
     add(("⚙️ تنظیمات", "adm:set", c("settings") or c("pricing")), ("🎨 دکمه‌ها و رنگ‌ها", "adm:btn", c("buttons")))
     add(("🏷 کدهای تخفیف", "adm:disc", c("discounts")), ("📢 پیام همگانی", "adm:bcast", c("broadcast")))
     add(("🌐 زبان‌ها", "adm:langs", c("languages")), ("👮 ادمین‌ها", "adm:admins", c("admins")))
+    add(("🔎 ویرایش متن و دکمه", "adm:xt:s", c("languages")))
     add(("⭐ موجودی ستاره ربات", "adm:stars", c("stars")), ("💾 بکاپ / وارد کردن", "adm:backup", c("backup")))
     add(("🛡 فروش VPN", "adm:vpn", c("vpn")), ("🖥 پنل وب", "adm:web", True))
     rows.append([btn("🔙 منوی کاربر", "menu", role="back")])
