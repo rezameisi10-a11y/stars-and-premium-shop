@@ -11,6 +11,7 @@ from aiohttp import web
 
 import backup as bk
 from i18n import CATALOG, N_, SRC_LANG, _, valid_lang_code
+from premium_text import TGE_TAG_RE
 from service import PERM_PRESETS, PERMS, Shop, hash_pw
 from ui import esc as e
 from ui import fmt
@@ -174,6 +175,8 @@ TAG_RE = re.compile(r"</?\w+")
 
 
 def compatible(src: str, text: str) -> bool:
+    # تگ‌های ایموجی پریمیوم (<tg-emoji ...>) آزادانه اضافه می‌شوند و در مقایسه‌ی تگ‌ها حساب نمی‌شوند
+    src, text = TGE_TAG_RE.sub("", src), TGE_TAG_RE.sub("", text)
     return sorted(PH_RE.findall(src)) == sorted(PH_RE.findall(text)) and sorted(TAG_RE.findall(src)) == sorted(TAG_RE.findall(text))
 
 
@@ -523,7 +526,9 @@ async def backup_page(request):
         safety = (f"<div class='card'><h2>🛟 {T('بکاپ‌های ایمنی (قبل از هر بازگردانی)')}</h2>"
                   + tbl([_("فایل"), _("حجم"), _("زمان"), ""], [[f"<code>{e(f)}</code>", f"{os.path.getsize(os.path.join(d, f)) // 1024} KB",
                                                                  fdate(os.path.getmtime(os.path.join(d, f))), f"<a class='b sm' href='/backup/file/{e(f)}'>⬇️</a>"] for f in files]) + "</div>")
-    return await layout(request, _("بکاپ و وارد کردن بکاپ"), dl + imp + safety, "/backup")
+    mz = (f"<div class='card'><h2>🚚 {T('مهاجرت از ربات میرزا')}</h2><p class='hint'>{T('بکاپ (دامپ MySQL با پسوند .sql، یا zip/gz) ربات میرزا را بارگذاری کنید. کاربران با موجودی و دعوت‌کننده، پنل‌ها، پلن‌ها، سرویس‌های کاربران و کدهای تخفیف وارد می‌شوند؛ ظاهر و متن‌های همین ربات تغییر نمی‌کند. اول پیش‌نمایش نشان داده می‌شود و تا تأیید نکنید چیزی نوشته نمی‌شود. ورود تکرارپذیر است.')}</p>"
+          + pform(request, "/backup/mirza", f"<input type='file' name='file' accept='.sql,.zip,.gz' required> <button class='b pri'>{T('بارگذاری و پیش‌نمایش')}</button>", cls="", multipart=True) + "</div>") if is_full(request) else ""
+    return await layout(request, _("بکاپ و وارد کردن بکاپ"), dl + imp + mz + safety, "/backup")
 
 
 @get("/backup/download", "backup")
@@ -609,3 +614,81 @@ async def backup_apply(request):
     body = (f"<div class='card'><div class='flash ok'>✅ {T('بکاپ بازگردانی شد.')}</div><p>{e(note)}</p>"
             f"<p class='hint'>{T('بکاپ ایمنی')}: <code>{e(os.path.basename(res['safety']))}</code></p><p><a class='b pri' href='/'>{T('رفتن به داشبورد')}</a></p></div>")
     return await layout(request, _("وارد کردن بکاپ"), body, "/backup")
+
+
+# ---------------------------------------------------------------- مهاجرت از میرزا
+MIRZA: dict[str, dict] = {}
+
+
+def _mirza_clean():
+    now = time.time()
+    for t in [t for t, v in MIRZA.items() if v["exp"] < now]:
+        MIRZA.pop(t, None)
+
+
+@post("/backup/mirza", "backup")
+async def mirza_upload(request):
+    import import_mirza as im
+    if not is_full(request):
+        raise redirect("/backup", err=_("فقط مدیر کامل می‌تواند از میرزا وارد کند."))
+    _mirza_clean()
+    d = await request.post()
+    f = d.get("file")
+    if f is None or not hasattr(f, "file"):
+        raise redirect("/backup", err=_("فایلی انتخاب نشده است."))
+    try:
+        tabs = await asyncio.get_running_loop().run_in_executor(None, lambda: im.parse_sql(im.read_upload(f.file.read())))
+        plan = im.build_plan(tabs)
+    except (im.MirzaError, ValueError, IndexError) as ex:
+        raise redirect("/backup", err=_("فایل میرزا معتبر نیست: {err}", err=str(ex)[:160]))
+    s = im.summary(plan)
+    tok = secrets.token_urlsafe(16)
+    MIRZA[tok] = {"plan": plan, "exp": time.time() + PENDING_TTL, "uid": request["uid"]}
+    await request.app["shop"].db.log(actor(request), "mirza_upload", f"users={s['users']} services={s['services']}")
+    def chk(name, label, n, on=True):
+        return f"<p><label><input type='checkbox' name='{name}' {'checked' if on else ''}> {e(label)} <b>({fmt(n)})</b></label></p>"
+    summ = kv([(T("کاربران"), fmt(s["users"])), (T("مجموع موجودی کیف پول"), f"{fmt(s['balance_total'])} {T('تومان')}"), (T("مسدودشده"), fmt(s["banned"])),
+               (T("دارای دعوت‌کننده"), fmt(s["referrals"])), (T("پنل‌ها"), fmt(s["panels"])), (T("پلن‌ها"), fmt(s["plans"])),
+               (T("سرویس‌ها"), fmt(s["services"])), (T("سرویس‌های ردشده (حذف‌شده/پرداخت‌نشده)"), fmt(s["skipped_services"])), (T("کدهای تخفیف"), fmt(s["discounts"]))])
+    warns = "".join(f"<div class='flash warn' style='margin-top:8px'>{e(w)}</div>" for w in plan["warnings"])
+    form = (chk("users", _("کاربران و موجودی‌ها"), s["users"]) + chk("panels", _("پنل‌ها"), s["panels"]) + chk("plans", _("پلن‌ها (محصولات)"), s["plans"])
+            + chk("services", _("سرویس‌های کاربران"), s["services"]) + chk("discounts", _("کدهای تخفیف"), s["discounts"])
+            + chk("sync", _("بعد از ورود، مصرف و تاریخ واقعی هر سرویس از پنل خوانده شود"), s["services"])
+            + f"<p><button class='b pri'>✅ {T('وارد کن')}</button> <a class='b' href='/backup'>{T('انصراف')}</a></p>")
+    body = (f"<div class='card'><h2>🚚 {T('پیش‌نمایش مهاجرت از میرزا')}</h2>{summ}{warns}"
+            f"<div class='flash' style='margin-top:12px'>{T('قبل از نوشتن یک بکاپ ایمنی از دیتابیس فعلی گرفته می‌شود. کاربران و سرویس‌هایی که از قبل در این ربات هستند دست نمی‌خورند؛ موجودی هر کاربر فقط یک بار اضافه می‌شود.')}</div>"
+            + pform(request, "/backup/mirza/apply", hidden("token", tok) + form, cls="") + "</div>")
+    return await layout(request, _("مهاجرت از میرزا"), body, "/backup")
+
+
+@post("/backup/mirza/apply", "backup")
+async def mirza_apply(request):
+    import import_mirza as im
+    shop: Shop = request.app["shop"]
+    if not is_full(request):
+        raise redirect("/backup", err=_("فقط مدیر کامل می‌تواند از میرزا وارد کند."))
+    d = await request.post()
+    _mirza_clean()
+    item = MIRZA.pop(str(d.get("token", "")), None)
+    if not item or item.get("uid") != request["uid"]:
+        raise redirect("/backup", err=_("مهلت تأیید تمام شده؛ دوباره فایل را بارگذاری کنید."))
+    opts = {k: (k in d) for k in ("users", "panels", "plans", "services", "discounts")}
+    try:
+        res = await im.apply(shop, item["plan"], opts)
+    except Exception as ex:  # noqa: BLE001
+        raise redirect("/backup", err=_("ورود ناموفق: {err}", err=str(ex)[:160]))
+    sync = {}
+    if "sync" in d and res["new_service_ids"]:
+        sync = await im.sync_new(shop, res["new_service_ids"])
+    await shop.db.log(actor(request), "mirza_apply", f"users={res['users_new']} services={res['services_new']}")
+    rows = [(T("کاربران جدید / موجود"), f"{fmt(res['users_new'])} / {fmt(res['users_existing'])}"), (T("موجودی اضافه‌شده"), f"{fmt(res['balances'])} {T('تومان')}"),
+            (T("پنل‌ها جدید / موجود"), f"{fmt(res['panels_new'])} / {fmt(res['panels_existing'])}"), (T("پلن‌ها جدید / موجود"), f"{fmt(res['plans_new'])} / {fmt(res['plans_existing'])}"),
+            (T("سرویس‌ها جدید / موجود"), f"{fmt(res['services_new'])} / {fmt(res['services_existing'])}"), (T("کدهای تخفیف جدید"), fmt(res["discounts_new"]))]
+    if sync:
+        rows.append((T("همگام‌سازی با پنل"), f"{fmt(sync['synced'])} {T('موفق')} · {fmt(sync['failed'])} {T('ناموفق')}"))
+    errs = "".join(f"<div class='flash warn'>{e(x)}</div>" for x in res["errors"])
+    note = (f"<p class='hint'>{T('بکاپ ایمنی')}: <code>{e(os.path.basename(res['safety']))}</code></p>" if res.get("safety") else "")
+    body = (f"<div class='card'><div class='flash ok'>✅ {T('مهاجرت انجام شد.')}</div>{kv(rows)}{errs}{note}"
+            f"<p class='hint'>{T('پنل‌های وارد‌شده را در «VPN ← پنل‌ها» بررسی کنید (رمز/توکن را در صورت نیاز اصلاح و «تست اتصال» بزنید)؛ سرویس‌های پنل‌های بدون درایور فقط ثبت شده‌اند.')}</p>"
+            f"<p><a class='b pri' href='/'>{T('رفتن به داشبورد')}</a></p></div>")
+    return await layout(request, _("مهاجرت از میرزا"), body, "/backup")

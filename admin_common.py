@@ -54,6 +54,8 @@ class Adm(StatesGroup):
     mirza = State()
     lang_new = State()
     lang_text = State()
+    xt_search = State()
+    xt_text = State()
     fj_val = State()
 
 
@@ -84,6 +86,7 @@ PERM_MAP = [
     ("adm:stars", "stars"), ("adm:stopup", "stars"), ("adm:grp:", "settings"),
     ("adm:rpr", "vpn"), ("adm:backup", "backup"), ("adm:restore", "backup"), ("adm:vpn", "vpn"), ("adm:vc", "vpn"),
     ("adm:langs", "languages"), ("adm:lg:", "languages"), ("adm:lnew", "languages"), ("adm:lt:", "languages"),
+    ("adm:xt:", "languages"),
 ]
 _PERM_SORTED = sorted(PERM_MAP, key=lambda x: -len(x[0]))
 

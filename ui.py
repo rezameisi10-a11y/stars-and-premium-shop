@@ -8,6 +8,7 @@ from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
 from i18n import NW_
+from premium_text import strip_tg_emoji
 
 log = logging.getLogger("ui")
 
@@ -165,6 +166,7 @@ def btn(text, data=None, url=None, role=None, style=None, emoji=None, webapp=Non
             em = ov["e"]
         if ov["t"] and not url:
             text = ov["t"]
+    text = strip_tg_emoji(text)     # متن دکمه HTML ندارد؛ ایموجی پریمیوم متن فقط با آیکون دکمه (icon_custom_emoji_id) نشان داده می‌شود
     if webapp and not url:
         url = None
     kw = {"style": st} if st in ("primary", "success", "danger") else {}

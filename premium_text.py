@@ -1,0 +1,116 @@
+"""ایموجی پریمیوم داخل متن پیام‌ها (بدون وابستگی به aiogram، قابل تست مستقل).
+
+تلگرام ایموجی پریمیوم را در پیام‌های HTML با تگ <tg-emoji emoji-id="ID">😀</tg-emoji> نشان می‌دهد.
+وقتی ادمین متنی با ایموجی پریمیوم برای ربات می‌فرستد، تلگرام آن را به‌صورت entity می‌فرستد؛ این ماژول
+entityها را به همین تگ‌ها تبدیل می‌کند. متن معمولی (حتی اگر خودِ ادمین <b> تایپ کرده باشد) دست‌نخورده می‌ماند.
+"""
+import re
+from collections import defaultdict
+from html import escape
+
+_SIMPLE = {
+    "bold": ("<b>", "</b>"), "italic": ("<i>", "</i>"), "underline": ("<u>", "</u>"),
+    "strikethrough": ("<s>", "</s>"), "spoiler": ("<tg-spoiler>", "</tg-spoiler>"),
+    "code": ("<code>", "</code>"), "pre": ("<pre>", "</pre>"),
+    "blockquote": ("<blockquote>", "</blockquote>"),
+    "expandable_blockquote": ("<blockquote expandable>", "</blockquote>"),
+}
+
+TGE_RE = re.compile(r"<tg-emoji\b[^>]*>(.*?)</tg-emoji>", re.S)
+TGE_TAG_RE = re.compile(r"</?tg-emoji\b[^>]*>")
+PH_RE = re.compile(r"\{\w+\}")
+_TAG = re.compile(r"<(/?)([A-Za-z][\w-]*)([^<>]*)>")
+_ALLOWED = {"b", "strong", "i", "em", "u", "ins", "s", "strike", "del", "a", "code", "pre",
+            "tg-spoiler", "tg-emoji", "blockquote", "span"}
+
+
+def has_premium(text: str) -> bool:
+    return "<tg-emoji" in (text or "")
+
+
+def strip_tg_emoji(text: str) -> str:
+    """تگ‌های ایموجی پریمیوم را برمی‌دارد و فقط ایموجی معمولی داخلشان را نگه می‌دارد
+    (برای جاهایی که HTML ندارند: متن دکمه، هشدار callback و ...)."""
+    if not text or "<tg-emoji" not in text:
+        return text
+    return TGE_RE.sub(lambda m: m.group(1), text)
+
+
+def _u16(s: str) -> bytes:
+    return s.encode("utf-16-le")
+
+
+def _sub(u: bytes, a: int, b: int) -> str:
+    return u[a * 2:b * 2].decode("utf-16-le")
+
+
+def to_html(text: str, entities) -> str:
+    """متن پیام + entityها ← HTML تلگرام. فقط متنِ داخل entityها تگ می‌گیرد؛ بقیه‌ی متن همان‌طور که تایپ شده می‌ماند.
+    offset/length تلگرام بر حسب UTF-16 است."""
+    text = text or ""
+    u = _u16(text)
+    n = len(u) // 2
+    ents = []
+    for e in entities or []:
+        t = getattr(e, "type", "")
+        a = int(getattr(e, "offset", 0))
+        b = a + int(getattr(e, "length", 0))
+        if not (0 <= a < b <= n):
+            continue
+        if t == "custom_emoji" and getattr(e, "custom_emoji_id", None):
+            eid = str(e.custom_emoji_id)
+            if not eid.isdigit():
+                continue
+            ents.append((a, b, f'<tg-emoji emoji-id="{eid}">', "</tg-emoji>"))
+        elif t == "text_link" and getattr(e, "url", None):
+            ents.append((a, b, f'<a href="{escape(str(e.url), quote=True)}">', "</a>"))
+        elif t in _SIMPLE:
+            ents.append((a, b, *_SIMPLE[t]))
+    if not ents:
+        return text
+    order = sorted(range(len(ents)), key=lambda i: (ents[i][0], -ents[i][1], i))
+    opens, closes = defaultdict(list), defaultdict(list)
+    for i in order:
+        opens[ents[i][0]].append(i)
+    for i in reversed(order):
+        closes[ents[i][1]].append(i)
+    points = sorted({0, n} | {x[0] for x in ents} | {x[1] for x in ents})
+    out = []
+    for k, p in enumerate(points):
+        out += [ents[i][3] for i in closes[p]]
+        out += [ents[i][2] for i in opens[p]]
+        if k + 1 < len(points):
+            out.append(_sub(u, p, points[k + 1]))
+    return "".join(out)
+
+
+def check_html(text: str) -> str:
+    """'' اگر HTML برای تلگرام معتبر است؛ وگرنه پیام خطا (تگ بسته‌نشده/ناشناخته، علامت < تنها)."""
+    if re.search(r"<(?!/?[A-Za-z])", text):
+        return "علامت < بدون تگ معتبر در متن هست."
+    stack = []
+    for m in _TAG.finditer(text):
+        close, name = m.group(1) == "/", m.group(2).lower()
+        if name not in _ALLOWED:
+            return f"تگ ناشناخته: {name}"
+        if close:
+            if not stack or stack[-1] != name:
+                return f"تگ </{name}> بسته نشده یا جایش درست نیست."
+            stack.pop()
+        else:
+            stack.append(name)
+    if stack:
+        return f"تگ <{stack[-1]}> بسته نشده است."
+    if re.search(r"<(?![^<>]*>)", text):
+        return "تگ ناقص در متن هست."
+    return ""
+
+
+def placeholders_missing(src: str, text: str) -> set:
+    return set(PH_RE.findall(src)) - set(PH_RE.findall(text))
+
+
+def looks_like_label(src: str) -> bool:
+    """متن کوتاهِ تک‌خطی و بدون تگ HTML معمولاً متن دکمه/برچسب/هشدار است، نه پیام HTML؛ ایموجی پریمیوم آنجا خراب نشان داده می‌شود."""
+    s = (src or "").strip()
+    return "\n" not in s and "<" not in s and len(s) <= 40

@@ -13,6 +13,7 @@ from aiogram.types import (BufferedInputFile, CallbackQuery, KeyboardButton, Key
 
 from admin_common import ans, TXT, Adm, back_row, make_router, num, short, view
 from i18n import CATALOG, SRC_LANG, valid_lang_code
+from premium_text import check_html, has_premium, looks_like_label, placeholders_missing, strip_tg_emoji, to_html
 from service import PERM_PRESETS, PERMS, Shop, hash_pw
 from ui import btn, esc, fmt, ikb
 
@@ -620,6 +621,8 @@ async def lang_card(shop: Shop, code):
            btn(("✅" if l["web_enabled"] else "⬜") + " پنل وب", f"adm:lg:{code}:web", role="admin"),
            btn(("✅" if l["rtl"] else "⬜") + " RTL", f"adm:lg:{code}:rtl", role="admin")],
           [btn("⭐ پیش‌فرض ربات", f"adm:lg:{code}:defbot", role="action"), btn("⭐ پیش‌فرض وب", f"adm:lg:{code}:defweb", role="action")]]
+    if code == SRC_LANG:
+        kb.append([btn("💎 ویرایش متن‌های ربات (ایموجی پریمیوم)", "adm:xt:s", role="action")])
     if code != SRC_LANG:
         kb.append([btn("📝 ترجمه‌ی ربات", f"adm:lt:{code}:bot:0", role="action"), btn("📝 ترجمه‌ی وب", f"adm:lt:{code}:web:0", role="action")])
         kb.append([btn("📤 خروجی JSON ربات", f"adm:lt:{code}:exp:bot", role="admin"), btn("📤 خروجی JSON وب", f"adm:lt:{code}:exp:web", role="admin")])
@@ -768,6 +771,133 @@ async def got_trans(m: Message, shop: Shop, state: FSMContext):
     await shop.reload_i18n()
     await state.clear()
     await m.answer("✅ ذخیره شد.", reply_markup=ikb([[btn("➡️ مورد بعدی", f"adm:lt:{d['code']}:{d['scope']}:0", role="action")], back_row(f"adm:lg:{d['code']}")]))
+
+
+# ---------- ویرایش متن‌های فارسی ربات (با ایموجی پریمیوم)
+XT_PAGE = 8
+
+
+def xt_eff(src: str) -> str:
+    return CATALOG.over.get(("bot", SRC_LANG), {}).get(src, src)
+
+
+def xt_matches(q: str):
+    srcs = src_list("bot")
+    q = q.lower()
+    return [(i, s) for i, s in enumerate(srcs) if q in s.lower() or q in xt_eff(s).lower()]
+
+
+def xt_list_card(q: str, page: int):
+    items = xt_matches(q)
+    pages = max(1, (len(items) + XT_PAGE - 1) // XT_PAGE)
+    page = max(0, min(page, pages - 1))
+    kb = []
+    for i, s in items[page * XT_PAGE:(page + 1) * XT_PAGE]:
+        cur = xt_eff(s)
+        mark = "💎 " if has_premium(cur) else ("✏️ " if cur != s else "")
+        kb.append([btn(mark + short(strip_tg_emoji(cur), 44), f"adm:xt:e:{i}", role="admin")])
+    nav = []
+    if page > 0:
+        nav.append(btn("◀️", f"adm:xt:p:{page - 1}", role="nav"))
+    if page < pages - 1:
+        nav.append(btn("▶️", f"adm:xt:p:{page + 1}", role="nav"))
+    if nav:
+        kb.append(nav)
+    kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
+    kb.append(back_row(f"adm:lg:{SRC_LANG}"))
+    text = (f"💎 <b>ویرایش متن‌های ربات</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد\n"
+            "روی متنی که می‌خواهید ایموجی پریمیوم بگیرد بزنید. (💎 = دارای ایموجی پریمیوم، ✏️ = ویرایش‌شده)"
+            if items else f"موردی برای «{esc(q)}» پیدا نشد. کلمه‌ی دیگری را امتحان کنید.")
+    return text, ikb(kb)
+
+
+@router.callback_query(F.data == "adm:xt:s")
+async def cb_xt_start(cb: CallbackQuery, state: FSMContext):
+    await state.set_state(Adm.xt_search)
+    await cb.message.answer("🔎 یک کلمه از متنی که می‌خواهید ویرایش کنید بفرستید (مثلاً <code>زیرمجموعه</code> یا <code>پرداخت</code>).\n"
+                            "(برای لغو /admin)")
+    await cb.answer()
+
+
+@router.message(Adm.xt_search, TXT)
+async def got_xt_search(m: Message, state: FSMContext):
+    q = m.text.strip()
+    if len(q) < 2:
+        await m.answer("حداقل دو حرف بفرستید.")
+        return
+    await state.set_state(None)
+    await state.update_data(xt_q=q)
+    await ans(m, xt_list_card(q, 0))
+
+
+@router.callback_query(F.data.regexp(r"^adm:xt:p:\d+$"))
+async def cb_xt_page(cb: CallbackQuery, state: FSMContext):
+    q = (await state.get_data()).get("xt_q")
+    if not q:
+        await cb_xt_start(cb, state)
+        return
+    await view(cb, *xt_list_card(q, int(cb.data.split(":")[3])))
+    await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^adm:xt:e:\d+$"))
+async def cb_xt_edit(cb: CallbackQuery, state: FSMContext):
+    idx = int(cb.data.split(":")[3])
+    srcs = src_list("bot")
+    if idx >= len(srcs):
+        await cb.answer("پیدا نشد", show_alert=True)
+        return
+    q = (await state.get_data()).get("xt_q")
+    await state.set_state(Adm.xt_text)
+    await state.update_data(xt_idx=idx, xt_q=q)
+    src = srcs[idx]
+    note = ("\n⚠️ این متن به‌نظر یک دکمه/برچسب کوتاه است؛ ایموجی پریمیوم دکمه‌ها را از «🎨 دکمه‌ها» تنظیم کنید."
+            if looks_like_label(src) else "")
+    await cb.message.answer(f"متن فعلی:\n<code>{esc(xt_eff(src))}</code>\n\n"
+                            "متن جدید را بفرستید؛ ایموجی پریمیوم را مستقیم از کیبورد ایموجی در متن بگذارید "
+                            "(اکانت ادمین باید پریمیوم باشد). جاهای خالی مثل <code>{نام}</code> و تگ‌هایی مثل &lt;b&gt; را حفظ کنید.\n"
+                            "«-» = برگشت به متن اصلی. (لغو: /admin)" + note)
+    await cb.answer()
+
+
+@router.message(Adm.xt_text, TXT)
+async def got_xt_text(m: Message, shop: Shop, state: FSMContext):
+    d = await state.get_data()
+    srcs = src_list("bot")
+    if d.get("xt_idx") is None or d["xt_idx"] >= len(srcs):
+        await state.clear()
+        await m.answer("پیدا نشد؛ دوباره جستجو کنید.")
+        return
+    src = srcs[d["xt_idx"]]
+    reset = m.text.strip() == "-"
+    text = "" if reset else to_html(m.text, m.entities).strip()
+    if text:
+        miss = placeholders_missing(src, text)
+        if miss:
+            await m.answer("❌ جاهای خالی زیر در متن نیست: " + " ".join(sorted(miss)) + "\nدوباره بفرستید.")
+            return
+        bad = check_html(text)
+        if bad:
+            await m.answer(f"❌ HTML متن معتبر نیست: {esc(bad)}\nدوباره بفرستید.")
+            return
+        if has_premium(text) and looks_like_label(src):
+            await m.answer("❌ این متن یک دکمه/برچسب کوتاه است و ایموجی پریمیوم در آن درست نشان داده نمی‌شود. "
+                           "برای دکمه‌ها از «🎨 دکمه‌ها» استفاده کنید.")
+            return
+        try:                                    # اول پیش‌نمایش؛ اگر تلگرام نپذیرد ذخیره نمی‌شود تا پیام کاربران خراب نشود
+            await m.answer("👁 پیش‌نمایش:\n\n" + text)
+        except TelegramBadRequest as e:
+            await m.answer(f"❌ تلگرام این متن را نپذیرفت: {esc(str(e))}\nدوباره بفرستید.")
+            return
+    await shop.db.set_translations("bot", SRC_LANG, {src: text})
+    await shop.reload_i18n()
+    shop._lang_cache.clear()
+    await shop.db.log(f"tg:{m.from_user.id}", "text_edit", short(src, 60))
+    await state.set_state(None)
+    q = d.get("xt_q")
+    kb = [[btn("📝 ادامه‌ی همین جستجو", "adm:xt:p:0", role="action")]] if q else []
+    kb += [[btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")], back_row(f"adm:lg:{SRC_LANG}")]
+    await m.answer("✅ برگشت به متن اصلی." if not text else "✅ ذخیره شد.", reply_markup=ikb(kb))
 
 
 @router.callback_query(F.data.regexp(r"^adm:lt:[^:]+:exp:(bot|web)$"))
