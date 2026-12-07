@@ -3,7 +3,7 @@
 import asyncio
 import hmac
 import time
-from urllib.parse import quote
+from urllib.parse import parse_qsl, quote
 
 from aiohttp import web
 
@@ -30,6 +30,21 @@ def lang_info(shop: Shop, code: str):
     return None
 
 
+async def unlimited_form(request: web.Request) -> None:
+    """aiohttp بیش از ۱۰۰۰ فیلد فرم را رد می‌کند («Maximum number of form fields 1000 exceeded»)، ولی فرم «همه‌ی دکمه‌های ربات»
+    چند صد دکمه × چند فیلد دارد. فرم urlencoded را خودمان بدون سقف می‌خوانیم و در cache خودِ aiohttp می‌گذاریم تا هر
+    request.post() بعدی (CSRF و هندلرها) همین را برگرداند. حجم بدنه قبلاً با MAX_BODY محدود شده است."""
+    if request.content_type != "application/x-www-form-urlencoded":
+        return
+    try:
+        from multidict import MultiDict, MultiDictProxy
+        cs = request.charset or "utf-8"
+        pairs = parse_qsl((await request.read()).rstrip().decode(cs), keep_blank_values=True, encoding=cs)
+        request._post = MultiDictProxy(MultiDict(pairs))
+    except Exception:
+        pass                                    # اگر نشد، رفتار عادی aiohttp
+
+
 @web.middleware
 async def security(request: web.Request, handler):
     shop: Shop = request.app["shop"]
@@ -54,6 +69,7 @@ async def security(request: web.Request, handler):
             limit = 9 * 1024 * 1024
         if cl is None or cl > limit:
             return web.Response(status=413, text="Request too large")
+        await unlimited_form(request)
     if not public:
         sid = request.cookies.get("sid", "")
         uid = read_session(shop.cfg.web_secret, sid)
