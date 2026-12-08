@@ -337,112 +337,112 @@
 "❌ انصراف": [
 "handlers_user.py:<module>",
 "btn",
-273
+277
 ],
 "🙋 برای خودم": [
 "handlers_user.py:<module>",
 "btn",
-301
+305
 ],
 "🔗 لینک شما:": [
 "handlers_user.py:referral",
 "msg",
-177
+181
 ],
 "👥 تعداد دعوت‌شده‌ها: <b>{n}</b>": [
 "handlers_user.py:referral",
 "msg",
-178
+182
 ],
 "✅ تأییدشده: <b>{n}</b>": [
 "handlers_user.py:referral",
 "msg",
-179
+183
 ],
 "💰 مجموع پورسانت: <b>{n}</b> تومان": [
 "handlers_user.py:referral",
 "msg",
-180
+184
 ],
 "محصول مورد نظر را انتخاب کنید:": [
 "handlers_user.py:catalog",
 "msg",
-209
+213
 ],
 "گیرنده: {who}": [
 "handlers_user.py:order_text",
 "msg",
-250
+254
 ],
 "روش پرداخت را انتخاب کنید:": [
 "handlers_user.py:order_text",
 "msg",
-254
+258
 ],
 "✅ پرداخت شما تأیید شده است.": [
 "handlers_user.py:check_payment",
 "msg",
-493
+497
 ],
 "⏳ هنوز پرداختی دریافت نشده است.": [
 "handlers_user.py:check_payment",
 "msg",
-493
+497
 ],
 "⌛ مهلت این پرداخت تمام شده است.": [
 "handlers_user.py:check_payment",
 "msg",
-494
+498
 ],
 "❌ پرداخت رد شده است.": [
 "handlers_user.py:check_payment",
 "msg",
-494
+498
 ],
 "👛 <b>کیف پول و مشخصات شما</b>": [
 "handlers_user.py:profile_text",
 "msg",
-505
+509
 ],
 "🆔 شناسه عددی: <code>{v}</code>": [
 "handlers_user.py:profile_text",
 "msg",
-506
+510
 ],
 "📅 تاریخ عضویت: {v}": [
 "handlers_user.py:profile_text",
 "msg",
-512
+516
 ],
 "🌐 زبان: {v}": [
 "handlers_user.py:profile_text",
 "msg",
-515
+519
 ],
 "🧾 سفارش‌ها: <b>{n}</b> (تحویل‌شده: {d})": [
 "handlers_user.py:profile_text",
 "msg",
-518
+522
 ],
 "📈 مجموع خرید: <b>{v}</b> تومان": [
 "handlers_user.py:profile_text",
 "msg",
-523
+527
 ],
 "➕ مجموع شارژ: <b>{v}</b> تومان": [
 "handlers_user.py:profile_text",
 "msg",
-523
+527
 ],
 "🤝 دعوت‌شده‌ها: <b>{n}</b>": [
 "handlers_user.py:profile_text",
 "msg",
-524
+528
 ],
 "👛 موجودی کیف پول شما: <b>{b}</b> تومان": [
 "handlers_user.py:profile_text",
 "msg",
-527
+531
 ],
 "✅ زبان تغییر کرد.": [
 "handlers_user.py:set_lang",
@@ -452,92 +452,92 @@
 "با لینک اختصاصی خود دوستانتان را دعوت کنید؛ از هر سفارش تحویل‌شده‌ی آن‌ها <b>{pct}٪</b> پورسانت به کیف پولتان اضافه می‌شود.": [
 "handlers_user.py:referral",
 "msg",
-172
+176
 ],
 "🕓 در انتظار واریز: <b>{n}</b> تومان": [
 "handlers_user.py:referral",
 "msg",
-184
+188
 ],
 "🎁 تخفیف اختصاصی شما ({p}٪) در قیمت‌ها اعمال شده است.": [
 "handlers_user.py:catalog",
 "msg",
-211
+215
 ],
 "قیمت اصلی: {orig} | کد {code}": [
 "handlers_user.py:order_text",
 "msg",
-249
+253
 ],
 "✅ گیرنده ثبت شد.": [
 "handlers_user.py:_create_and_offer",
 "msg",
-268
+272
 ],
 "لغو شد.": [
 "handlers_user.py:cancel_target",
 "msg",
-276
+280
 ],
 "🏷 کد تخفیف را بفرستید (برای انصراف /start):": [
 "handlers_user.py:ask_discount",
 "msg",
-337
+341
 ],
 "🚫 پرداخت لغو شد. اگر مبلغی واریز کرده‌اید با پشتیبانی تماس بگیرید.": [
 "handlers_user.py:cancel_pay",
 "msg",
-445
+449
 ],
 "🧾 رسید دریافت شد. پس از بررسی ادمین، نتیجه همین‌جا اعلام می‌شود.": [
 "handlers_user.py:receipt",
 "msg",
-475
+479
 ],
 "لطفاً فقط عکس رسید را ارسال کنید. برای خروج /start را بزنید.": [
 "handlers_user.py:receipt_wrong",
 "msg",
-480
+484
 ],
 "🙍 نام: {v}": [
 "handlers_user.py:profile_text",
 "msg",
-509
+513
 ],
 "👤 نام کاربری: @{v}": [
 "handlers_user.py:profile_text",
 "msg",
-511
+515
 ],
 "🕒 آخرین بازدید: {v}": [
 "handlers_user.py:profile_text",
 "msg",
-514
+518
 ],
 "🎁 تخفیف اختصاصی: {v}٪": [
 "handlers_user.py:profile_text",
 "msg",
-517
+521
 ],
 "⏳ در انتظار پرداخت: <b>{n}</b>": [
 "handlers_user.py:profile_text",
 "msg",
-520
+524
 ],
 "🕓 در صف/دارای مشکل: <b>{n}</b>": [
 "handlers_user.py:profile_text",
 "msg",
-522
+526
 ],
 "💰 مجموع پورسانت: <b>{v}</b> تومان": [
 "handlers_user.py:profile_text",
 "msg",
-526
+530
 ],
 "مبلغ شارژ را به تومان بفرستید (حداقل {lo}):": [
 "handlers_user.py:topup",
 "msg",
-546
+550
 ],
 "✅ عضویت تأیید شد": [
 "handlers_user.py:join_check",
@@ -562,192 +562,192 @@
 "🤝 <b>زیرمجموعه‌گیری</b>": [
 "handlers_user.py:referral",
 "msg",
-171
+175
 ],
 "🎁 به‌ازای هر دوست تأییدشده <b>{b}</b> تومان جایزه می‌گیرید.": [
 "handlers_user.py:referral",
 "msg",
-174
+178
 ],
 "⚠️ جایزه وقتی فعال می‌شود که دوست شما در کانال ما عضو شود و عضو بماند.": [
 "handlers_user.py:referral",
 "msg",
-176
+180
 ],
 "فعلاً موردی برای فروش موجود نیست.": [
 "handlers_user.py:catalog",
 "alert",
-196
+200
 ],
 "◀️ قبلی": [
 "handlers_user.py:catalog",
 "btn",
-203
+207
 ],
 "بعدی ▶️": [
 "handlers_user.py:catalog",
 "btn",
-205
+209
 ],
 "🔙 منوی اصلی": [
 "handlers_user.py:catalog",
 "btn",
-208
+212
 ],
 "این محصول در دسترس نیست.": [
 "handlers_user.py:buy",
 "alert",
-223
+227
 ],
 "این محصول دیگر در دسترس نیست.": [
 "handlers_user.py:_create_and_offer",
 "msg",
-262
+266
 ],
 "برای استارز، یوزرنیم گیرنده را تایپ کنید.": [
 "handlers_user.py:got_shared",
 "msg",
-291
+295
 ],
 "این کاربر یوزرنیم تلگرام ندارد؛ تحویل پریمیوم فقط با @username ممکن است. یوزرنیم گیرنده را تایپ کنید (مثال: @username)، یا از گیرنده بخواهید یوزرنیم تنظیم کند.": [
 "handlers_user.py:got_shared",
 "msg",
-296
+300
 ],
 "یوزرنیم نامعتبر است. مثال: @username": [
 "handlers_user.py:got_username",
 "msg",
-323
+327
 ],
 "این سفارش دیگر قابل ویرایش نیست.": [
 "handlers_user.py:ask_discount",
 "alert",
-333
+337
 ],
 "این سفارش دیگر قابل پرداخت نیست.": [
 "handlers_user.py:_own_pending",
 "alert",
-357
+361
 ],
 "این پرداخت دیگر قابل انصراف نیست (رسید ارسال شده یا پرداخت بسته شده است).": [
 "handlers_user.py:cancel_pay",
 "alert",
-438
+442
 ],
 "برای ادامه از منوی اصلی استفاده کنید.": [
 "handlers_user.py:cancel_order",
 "msg",
-461
+465
 ],
 "این پرداخت دیگر فعال نیست. دوباره از منو اقدام کنید.": [
 "handlers_user.py:receipt",
 "msg",
-471
+475
 ],
 "پرداخت پیدا نشد.": [
 "handlers_user.py:check_payment",
 "alert",
-488
+492
 ],
 "مبلغ نامعتبر است. بین {lo} تا {hi} تومان، فقط عدد.": [
 "handlers_user.py:topup_amount",
 "msg",
-556
+560
 ],
 "هنوز سفارشی ندارید.": [
 "handlers_user.py:my_orders",
 "alert",
-569
+573
 ],
 "ت": [
 "handlers_user.py:my_orders",
 "msg",
-571
+575
 ],
 "یوزرنیم تلگرام گیرنده را بفرستید (مثال: @username):": [
 "handlers_user.py:buy",
 "msg",
-234
+238
 ],
 "یا یوزرنیم گیرنده را تایپ کنید (مثال: @username)": [
 "handlers_user.py:buy",
 "msg",
-240
+244
 ],
 "مبلغ: {amount}": [
 "handlers_user.py:order_text",
 "msg",
-252
+256
 ],
 "شما یوزرنیم ندارید؛ یوزرنیم گیرنده را تایپ کنید.": [
 "handlers_user.py:for_me",
 "msg",
-307
+311
 ],
 "شما یوزرنیم تلگرام ندارید؛ تحویل پریمیوم فقط با @username ممکن است. یوزرنیم گیرنده را تایپ کنید یا در تلگرام برای خودتان یوزرنیم تنظیم کنید.": [
 "handlers_user.py:for_me",
 "msg",
-312
+316
 ],
 "برای شارژ نمی‌توان از کیف پول استفاده کرد.": [
 "handlers_user.py:pay",
 "alert",
-389
+393
 ],
 "✅ پرداخت از کیف پول انجام شد؛ سفارش #{oid} در حال تحویل است.": [
 "handlers_user.py:pay",
 "msg",
-400
+404
 ],
 "موجودی کیف پول کافی نیست.": [
 "handlers_user.py:pay",
 "alert",
-403
+407
 ],
 "🚫 لغو شد.": [
 "handlers_user.py:cancel_order",
 "msg",
-461
+465
 ],
 "شارژ کیف پول به مبلغ <b>{amount}</b> تومان": [
 "handlers_user.py:topup_amount",
 "msg",
-561
+565
 ],
 "🧾 آخرین سفارش‌های شما:": [
 "handlers_user.py:my_orders",
 "msg",
-572
+576
 ],
 "⏳ در انتظار عضویت: <b>{n}</b>": [
 "handlers_user.py:referral",
 "msg",
-182
+186
 ],
 "👤 انتخاب گیرنده": [
 "handlers_user.py:buy",
 "btn",
-237
+241
 ],
 "گیرنده را انتخاب کنید:": [
 "handlers_user.py:buy",
 "msg",
-240
+244
 ],
 "آخرین تراکنش‌ها:": [
 "handlers_user.py:wallet",
 "msg",
-537
+541
 ],
 "🧾 سفارش #{oid}": [
 "handlers_user.py:order_text",
 "msg",
-251
+255
 ],
 "➕ شارژ کیف پول": [
 "handlers_user.py:wallet",
 "btn",
-538
+542
 ],
 "نام کاربری ادمین پنل را به‌صورت انگلیسی بفرستید (حداقل ۴ حرف؛ حروف کوچک انگلیسی، عدد یا _ ، حداکثر ۴۰). برای انصراف /start:": [
 "handlers_vpn.py:_ask_text",

@@ -160,9 +160,13 @@ async def referral(cb: CallbackQuery, shop: Shop, tr):
     pct = s.get("referral_percent", "0")
     bonus = int(float(s.get("referral_join_bonus") or 0))
     need = shop._need_join()
-    def cust(key, n=""):                        # متن دلخواه ادمین از تنظیمات ← زیرمجموعه‌گیری؛ خالی = None (متن پیش‌فرض)
+    def cust(key, n="", suffix=""):             # متن دلخواه ادمین از تنظیمات ← زیرمجموعه‌گیری؛ خالی = None (متن پیش‌فرض)
         c = (s.get(key) or "").strip()
-        return c.replace("{n}", str(n)) if c else None
+        if not c:
+            return None
+        if "{n}" not in c and n != "":          # {n} ننوشته: عدد خودکار آخر خط اضافه می‌شود تا از صفحه نیفتد
+            c = f"{c} <b>{{n}}</b>{suffix}"
+        return c.replace("{n}", str(n))
 
     custom = (s.get("referral_text") or "").strip()
     if custom:                                  # بالای صفحه؛ {pct} و {bonus} جایگزین می‌شوند
@@ -177,7 +181,7 @@ async def referral(cb: CallbackQuery, shop: Shop, tr):
     l_link = cust("referral_t_link") or tr("🔗 لینک شما:")
     l_count = cust("referral_t_count", st["count"]) or tr("👥 تعداد دعوت‌شده‌ها: <b>{n}</b>", n=st["count"])
     l_active = cust("referral_t_active", st["active"]) or tr("✅ تأییدشده: <b>{n}</b>", n=st["active"])
-    l_earned = cust("referral_t_earned", fmt(st["earned"])) or tr("💰 مجموع پورسانت: <b>{n}</b> تومان", n=fmt(st["earned"]))
+    l_earned = cust("referral_t_earned", fmt(st["earned"]), " تومان") or tr("💰 مجموع پورسانت: <b>{n}</b> تومان", n=fmt(st["earned"]))
     text += ("\n\n" + l_link + f"\n<code>{link}</code>\n\n" + l_count + "\n" + l_active
              + (("  |  " + tr("⏳ در انتظار عضویت: <b>{n}</b>", n=st["pending"])) if st["pending"] else "") + "\n" + l_earned)
     if st["held"]:
