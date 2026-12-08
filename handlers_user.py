@@ -161,8 +161,15 @@ async def referral(cb: CallbackQuery, shop: Shop, tr):
     bonus = int(float(s.get("referral_join_bonus") or 0))
     need = shop._need_join()
     custom = (s.get("referral_text") or "").strip()
-    if custom:                                  # متن دلخواه ادمین (تنظیمات ← زیرمجموعه‌گیری)؛ {pct} و {bonus} جایگزین می‌شوند
-        text = custom.replace("{pct}", esc(pct)).replace("{bonus}", fmt(bonus))
+    reps = {"{pct}": esc(pct), "{bonus}": fmt(bonus), "{link}": f"<code>{link}</code>", "{count}": str(st["count"]), "{active}": str(st["active"]),
+            "{pending}": str(st["pending"]), "{earned}": fmt(st["earned"]), "{held}": fmt(st["held"])}
+    # متن دلخواه ادمین (تنظیمات ← زیرمجموعه‌گیری). اگر یکی از {link} {count} {active} {pending} {earned} {held} در آن باشد، کل صفحه همین است؛
+    # وگرنه فقط بالای صفحه را عوض می‌کند و لینک و آمار پیش‌فرض زیرش می‌آید.
+    full = any(k in custom for k in ("{link}", "{count}", "{active}", "{pending}", "{earned}", "{held}"))
+    if custom:
+        text = custom
+        for k, v in reps.items():
+            text = text.replace(k, v)
     else:
         text = (tr("🤝 <b>زیرمجموعه‌گیری</b>") + "\n"
                 + tr("با لینک اختصاصی خود دوستانتان را دعوت کنید؛ از هر سفارش تحویل‌شده‌ی آن‌ها <b>{pct}٪</b> پورسانت به کیف پولتان اضافه می‌شود.", pct=esc(pct)))
@@ -170,12 +177,13 @@ async def referral(cb: CallbackQuery, shop: Shop, tr):
             text += "\n" + tr("🎁 به‌ازای هر دوست تأییدشده <b>{b}</b> تومان جایزه می‌گیرید.", b=fmt(bonus))
         if need:
             text += "\n" + tr("⚠️ جایزه وقتی فعال می‌شود که دوست شما در کانال ما عضو شود و عضو بماند.")
-    text += ("\n\n" + tr("🔗 لینک شما:") + f"\n<code>{link}</code>\n\n"
-             + tr("👥 تعداد دعوت‌شده‌ها: <b>{n}</b>", n=st["count"]) + "\n"
-             + tr("✅ تأییدشده: <b>{n}</b>", n=st["active"]) + (("  |  " + tr("⏳ در انتظار عضویت: <b>{n}</b>", n=st["pending"])) if st["pending"] else "") + "\n"
-             + tr("💰 مجموع پورسانت: <b>{n}</b> تومان", n=fmt(st["earned"])))
-    if st["held"]:
-        text += "\n" + tr("🕓 در انتظار واریز: <b>{n}</b> تومان", n=fmt(st["held"]))
+    if not full:
+        text += ("\n\n" + tr("🔗 لینک شما:") + f"\n<code>{link}</code>\n\n"
+                 + tr("👥 تعداد دعوت‌شده‌ها: <b>{n}</b>", n=st["count"]) + "\n"
+                 + tr("✅ تأییدشده: <b>{n}</b>", n=st["active"]) + (("  |  " + tr("⏳ در انتظار عضویت: <b>{n}</b>", n=st["pending"])) if st["pending"] else "") + "\n"
+                 + tr("💰 مجموع پورسانت: <b>{n}</b> تومان", n=fmt(st["earned"])))
+        if st["held"]:
+            text += "\n" + tr("🕓 در انتظار واریز: <b>{n}</b> تومان", n=fmt(st["held"]))
     await cb.message.answer(text, reply_markup=ikb([[btn(tr("🔙 منوی اصلی"), "menu", role="back")]]))
     await cb.answer()
 
