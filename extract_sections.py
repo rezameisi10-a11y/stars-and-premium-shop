@@ -58,11 +58,23 @@ def build():
     return bot
 
 
+def write_index(data):
+    """text_index.py: همان فهرست متن‌ها و بخش‌ها به‌صورت کد پایتون. اگر پوشه‌ی locales روی سرور نباشد (مثلاً آپلود ناقص)،
+    ویرایشگر متن‌ها از همین فایل استفاده می‌کند؛ چون کنار بقیه‌ی *.py می‌رود."""
+    with open(os.path.join(ROOT, "locales", "_source.bot.json"), encoding="utf-8") as f:
+        sources = json.load(f)
+    with open(os.path.join(ROOT, "text_index.py"), "w", encoding="utf-8") as f:
+        f.write('"""ساخته‌شده با tools/extract_sections.py؛ دستی ویرایش نکنید."""\n')
+        f.write("SOURCES = " + json.dumps(sources, ensure_ascii=False, indent=0) + "\n\n")
+        f.write("SECTIONS = " + json.dumps(data, ensure_ascii=False, indent=0) + "\n")
+
+
 def main():
     data = build()
     out = os.path.join(ROOT, "locales", "_sections.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=0)
+    write_index(data)
     import collections
     print(len(data), "متن،", len({v[0] for v in data.values()}), "بخش،", dict(collections.Counter(v[1] for v in data.values())))
 

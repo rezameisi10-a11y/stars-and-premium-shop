@@ -621,8 +621,6 @@ async def lang_card(shop: Shop, code):
            btn(("✅" if l["web_enabled"] else "⬜") + " پنل وب", f"adm:lg:{code}:web", role="admin"),
            btn(("✅" if l["rtl"] else "⬜") + " RTL", f"adm:lg:{code}:rtl", role="admin")],
           [btn("⭐ پیش‌فرض ربات", f"adm:lg:{code}:defbot", role="action"), btn("⭐ پیش‌فرض وب", f"adm:lg:{code}:defweb", role="action")]]
-    if code == SRC_LANG:
-        kb.append([btn("💎 ویرایش متن‌های ربات (ایموجی پریمیوم)", "adm:xt:s", role="action")])
     if code != SRC_LANG:
         kb.append([btn("📝 ترجمه‌ی ربات", f"adm:lt:{code}:bot:0", role="action"), btn("📝 ترجمه‌ی وب", f"adm:lt:{code}:web:0", role="action")])
         kb.append([btn("📤 خروجی JSON ربات", f"adm:lt:{code}:exp:bot", role="admin"), btn("📤 خروجی JSON وب", f"adm:lt:{code}:exp:web", role="admin")])
@@ -715,6 +713,12 @@ def src_list(scope):
         for (sc, _lang), pack in CATALOG.packs.items():
             if sc == scope and pack:
                 return list(pack)
+        if scope == "bot":                      # پوشه‌ی locales اصلاً نیست: فهرست داخل کد (text_index.py)
+            try:
+                from text_index import SOURCES
+                return SOURCES
+            except ImportError:
+                pass
     return lst
 
 

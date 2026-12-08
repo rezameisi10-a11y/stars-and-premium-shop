@@ -146,6 +146,12 @@ def _sections(path=None):
                 break
             except (OSError, ValueError):
                 continue
+        if not _SEC and not path:               # پوشه‌ی locales نیست: نسخه‌ی داخل کد (text_index.py)
+            try:
+                from text_index import SECTIONS
+                _SEC = SECTIONS
+            except ImportError:
+                pass
     return _SEC
 
 

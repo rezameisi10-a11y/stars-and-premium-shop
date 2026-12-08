@@ -160,12 +160,16 @@ async def referral(cb: CallbackQuery, shop: Shop, tr):
     pct = s.get("referral_percent", "0")
     bonus = int(float(s.get("referral_join_bonus") or 0))
     need = shop._need_join()
-    text = (tr("🤝 <b>زیرمجموعه‌گیری</b>") + "\n"
-            + tr("با لینک اختصاصی خود دوستانتان را دعوت کنید؛ از هر سفارش تحویل‌شده‌ی آن‌ها <b>{pct}٪</b> پورسانت به کیف پولتان اضافه می‌شود.", pct=esc(pct)))
-    if bonus:
-        text += "\n" + tr("🎁 به‌ازای هر دوست تأییدشده <b>{b}</b> تومان جایزه می‌گیرید.", b=fmt(bonus))
-    if need:
-        text += "\n" + tr("⚠️ جایزه وقتی فعال می‌شود که دوست شما در کانال ما عضو شود و عضو بماند.")
+    custom = (s.get("referral_text") or "").strip()
+    if custom:                                  # متن دلخواه ادمین (تنظیمات ← زیرمجموعه‌گیری)؛ {pct} و {bonus} جایگزین می‌شوند
+        text = custom.replace("{pct}", esc(pct)).replace("{bonus}", fmt(bonus))
+    else:
+        text = (tr("🤝 <b>زیرمجموعه‌گیری</b>") + "\n"
+                + tr("با لینک اختصاصی خود دوستانتان را دعوت کنید؛ از هر سفارش تحویل‌شده‌ی آن‌ها <b>{pct}٪</b> پورسانت به کیف پولتان اضافه می‌شود.", pct=esc(pct)))
+        if bonus:
+            text += "\n" + tr("🎁 به‌ازای هر دوست تأییدشده <b>{b}</b> تومان جایزه می‌گیرید.", b=fmt(bonus))
+        if need:
+            text += "\n" + tr("⚠️ جایزه وقتی فعال می‌شود که دوست شما در کانال ما عضو شود و عضو بماند.")
     text += ("\n\n" + tr("🔗 لینک شما:") + f"\n<code>{link}</code>\n\n"
              + tr("👥 تعداد دعوت‌شده‌ها: <b>{n}</b>", n=st["count"]) + "\n"
              + tr("✅ تأییدشده: <b>{n}</b>", n=st["active"]) + (("  |  " + tr("⏳ در انتظار عضویت: <b>{n}</b>", n=st["pending"])) if st["pending"] else "") + "\n"

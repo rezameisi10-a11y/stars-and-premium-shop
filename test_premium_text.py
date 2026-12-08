@@ -76,4 +76,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import extract_sections
 cur = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "locales", "_sections.json"), encoding="utf-8"))
 ok(cur == extract_sections.build(), "locales/_sections.json با کد هم‌خوان است (python3 tools/extract_sections.py)")
+import text_index
+ok(text_index.SOURCES == srcs and text_index.SECTIONS == cur, "text_index.py با کد و locales هم‌خوان است")
 print("PREMIUM TEXT DONE")
