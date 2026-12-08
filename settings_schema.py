@@ -38,7 +38,11 @@ GROUPS = [
          N_("فقط وقتی کار می‌کند که مالک ربات تلگرام پریمیوم داشته باشد")),
     ]),
     ("referral", N_("زیرمجموعه‌گیری و ضدتقلب"), "settings", [
-        ("referral_text", N_("متن صفحه‌ی زیرمجموعه‌گیری"), "textarea", N_("خالی = متن پیش‌فرض. جای‌خالی‌ها: {pct} درصد پورسانت، {bonus} جایزه، {link} لینک، {count} دعوت‌شده‌ها، {active} تأییدشده، {pending} در انتظار عضویت، {earned} مجموع پورسانت، {held} در انتظار واریز. اگر یکی از {link} {count} {active} {pending} {earned} {held} را بنویسید کل صفحه همین متن است؛ وگرنه لینک و آمار پیش‌فرض زیرش می‌آید. HTML ساده و ایموجی پریمیوم مجاز است")),
+        ("referral_text", N_("متن بالای صفحه‌ی زیرمجموعه‌گیری"), "textarea", N_("عنوان + توضیح + جایزه. خالی = متن پیش‌فرض. جای‌خالی‌ها: {pct} درصد پورسانت، {bonus} جایزه‌ی ثابت (تومان). HTML ساده و ایموجی پریمیوم مجاز است")),
+        ("referral_t_count", N_("گزینه ۱ — متن تعداد دعوت‌شده‌ها"), "textarea", N_("خالی = «👥 تعداد دعوت‌شده‌ها: {n}». {n} = عدد. ایموجی پریمیوم مجاز است")),
+        ("referral_t_active", N_("گزینه ۲ — متن تأییدشده"), "textarea", N_("خالی = «✅ تأییدشده: {n}». {n} = عدد. ایموجی پریمیوم مجاز است")),
+        ("referral_t_earned", N_("گزینه ۳ — متن مجموع پورسانت"), "textarea", N_("خالی = «💰 مجموع پورسانت: {n} تومان». {n} = مبلغ. ایموجی پریمیوم مجاز است")),
+        ("referral_t_link", N_("گزینه ۴ — متن لینک شما"), "textarea", N_("خالی = «🔗 لینک شما:». بالای لینک می‌آید؛ خود لینک خودکار است. ایموجی پریمیوم مجاز است")),
         ("referral_percent", N_("درصد پورسانت از سفارش زیرمجموعه (٪)"), "number", N_("از مبلغ هر سفارش تحویل‌شده؛ ۰ = غیرفعال")),
         ("referral_join_bonus", N_("جایزه‌ی ثابت هر زیرمجموعه‌ی تأییدشده (تومان)"), "number", N_("بعد از تأیید عضویت در کانال و گذشت مدت نگهداری؛ ۰ = غیرفعال")),
         ("referral_require_join", N_("شرط عضویت در کانال برای فعال‌شدن جایزه"), "bool",
@@ -294,11 +298,11 @@ GROUP_OF = {k: gid for gid, _, _, fields in GROUPS for k, *_ in fields}
 FIELDS["force_channel"] = (N_("کانال عضویت اجباری"), "text", N_("مثال: @mychannel"))
 GROUP_OF["force_channel"] = "general"
 EDITABLE_KEYS = set(FIELDS)
-TEXT_KEYS = {"welcome_text", "rules_text", "support_text", "maintenance_text", "join_text", "success_text", "referral_text"}
+TEXT_KEYS = {"welcome_text", "rules_text", "support_text", "maintenance_text", "join_text", "success_text", "referral_text", "referral_t_count", "referral_t_active", "referral_t_earned", "referral_t_link"}
 
 DEFAULTS = {
     "sms_on": "0", "sms_unique": "1", "sms_unique_max": "999", "sms_secret": "", "sms_senders": "", "sms_unit": "rial", "sms_window_min": "120", "sms_max": "0", "sms_notify_unmatched": "1",
-    "btn_ovr": "", "force_channels": "", "referral_text": "",
+    "btn_ovr": "", "force_channels": "", "referral_text": "", "referral_t_count": "", "referral_t_active": "", "referral_t_earned": "", "referral_t_link": "",
     "miniapp_ui": "", "miniapp_layout": "", "miniapp_enabled": "1", "miniapp_ai_on": "1", "miniapp_menu_button": "1", "miniapp_title": "🛍 فروشگاه", "miniapp_skin": "a", "miniapp_skin_pick": "0", "miniapp_mode": "auto",
     "vpn_enabled": "1", "vpn_name_mode": "random", "vpn_prefix": "vpn", "vpn_test_enabled": "0", "vpn_test_days": "1",
     "vpn_test_gb": "0.5", "vpn_test_panel": "0", "vpn_stack": "1", "vpn_allow_addon": "1", "deliver_max_attempts": "2", "deliver_user_day_max": "5", "deliver_max_stars": "0", "deliver_day_max_stars": "0", "deliver_dup_min": "10", "deliver_breaker_n": "3", "deliver_pause_min": "30", "vpn_allow_revoke": "1", "vpn_allow_transfer": "1", "vpn_transfer_max": "1", "vpn_agent_transfer": "1", "vpn_agent_transfer_max": "1", "vpn_allow_move": "0", "vpn_agent_move": "0", "vpn_agent_move_max": "1", "rc_auto_on": "0", "rc_auto_max": "300000", "rc_auto_min_orders": "0", "rc_auto_open_max": "1", "rc_auto_wallet": "0", "rc_auto_ban": "0", "rc_fake_text": "", "rc_warn_text": "", "tickets_on": "1", "tickets_max_open": "3",
