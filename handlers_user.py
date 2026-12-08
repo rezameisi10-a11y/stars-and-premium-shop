@@ -506,29 +506,37 @@ async def profile_text(shop, tr, user, tg_user) -> str:
     st = await shop.db.user_profile_stats(uid)
     langs = {l["code"]: l["name"] for l in await shop.db.list_languages()}
     s = await shop.settings()
-    L = [tr("👛 <b>کیف پول و مشخصات شما</b>"), "",
-         tr("🆔 شناسه عددی: <code>{v}</code>", v=uid)]
+    def cl(key, val, suffix=""):                # عنوان دلخواه ادمین (تنظیمات ← متن‌های ربات)؛ مقدار خودکار بعدش می‌آید. خالی = None
+        c = (s.get(key) or "").strip()
+        if not c:
+            return None
+        return c.replace("{v}", str(val)) if "{v}" in c else f"{c} {val}{suffix}"
+
+    L = [(s.get("wal_t_title") or "").strip() or tr("👛 <b>کیف پول و مشخصات شما</b>"), "",
+         cl("wal_t_id", f"<code>{uid}</code>") or tr("🆔 شناسه عددی: <code>{v}</code>", v=uid)]
     name = " ".join(x for x in (tg_user.first_name, tg_user.last_name) if x)
     if name:
-        L.append(tr("🙍 نام: {v}", v=esc(name)))
+        L.append(cl("wal_t_name", esc(name)) or tr("🙍 نام: {v}", v=esc(name)))
     if tg_user.username:
-        L.append(tr("👤 نام کاربری: @{v}", v=esc(tg_user.username)))
-    L.append(tr("📅 تاریخ عضویت: {v}", v=jdate(user["created_at"])))
+        L.append(cl("wal_t_username", "@" + esc(tg_user.username)) or tr("👤 نام کاربری: @{v}", v=esc(tg_user.username)))
+    L.append(cl("wal_t_joined", jdate(user["created_at"])) or tr("📅 تاریخ عضویت: {v}", v=jdate(user["created_at"])))
     if user.get("last_seen"):
-        L.append(tr("🕒 آخرین بازدید: {v}", v=jdate(user["last_seen"])))
-    L.append(tr("🌐 زبان: {v}", v=esc(langs.get(user.get("lang") or "", user.get("lang") or "-"))))
+        L.append(cl("wal_t_seen", jdate(user["last_seen"])) or tr("🕒 آخرین بازدید: {v}", v=jdate(user["last_seen"])))
+    lang_name = esc(langs.get(user.get("lang") or "", user.get("lang") or "-"))
+    L.append(cl("wal_t_lang", lang_name) or tr("🌐 زبان: {v}", v=lang_name))
     if user.get("personal_discount"):
-        L.append(tr("🎁 تخفیف اختصاصی: {v}٪", v=user["personal_discount"]))
-    L += ["", tr("🧾 سفارش‌ها: <b>{n}</b> (تحویل‌شده: {d})", n=st["orders"], d=st["done"])]
+        L.append(cl("wal_t_discount", f"{user['personal_discount']}٪") or tr("🎁 تخفیف اختصاصی: {v}٪", v=user["personal_discount"]))
+    L += ["", cl("wal_t_orders", f"<b>{st['orders']}</b> " + tr("(تحویل‌شده: {d})", d=st["done"])) or tr("🧾 سفارش‌ها: <b>{n}</b> (تحویل‌شده: {d})", n=st["orders"], d=st["done"])]
     if st["pending"]:
-        L.append(tr("⏳ در انتظار پرداخت: <b>{n}</b>", n=st["pending"]))
+        L.append(cl("wal_t_pending", f"<b>{st['pending']}</b>") or tr("⏳ در انتظار پرداخت: <b>{n}</b>", n=st["pending"]))
     if st["issue"]:
-        L.append(tr("🕓 در صف/دارای مشکل: <b>{n}</b>", n=st["issue"]))
-    L += [tr("📈 مجموع خرید: <b>{v}</b> تومان", v=fmt(st["spent"])), tr("➕ مجموع شارژ: <b>{v}</b> تومان", v=fmt(st["topped"])),
-          tr("🤝 دعوت‌شده‌ها: <b>{n}</b>", n=st["invited"])]
+        L.append(cl("wal_t_issue", f"<b>{st['issue']}</b>") or tr("🕓 در صف/دارای مشکل: <b>{n}</b>", n=st["issue"]))
+    L += [cl("wal_t_spent", f"<b>{fmt(st['spent'])}</b>", " " + tr("تومان")) or tr("📈 مجموع خرید: <b>{v}</b> تومان", v=fmt(st["spent"])),
+          cl("wal_t_topped", f"<b>{fmt(st['topped'])}</b>", " " + tr("تومان")) or tr("➕ مجموع شارژ: <b>{v}</b> تومان", v=fmt(st["topped"])),
+          cl("wal_t_invited", f"<b>{st['invited']}</b>") or tr("🤝 دعوت‌شده‌ها: <b>{n}</b>", n=st["invited"])]
     if st["invited"] and st["earned"]:
-        L.append(tr("💰 مجموع پورسانت: <b>{v}</b> تومان", v=fmt(st["earned"])))
-    L += ["", tr("👛 موجودی کیف پول شما: <b>{b}</b> تومان", b=fmt(user["balance"]))]
+        L.append(cl("wal_t_earned", f"<b>{fmt(st['earned'])}</b>", " " + tr("تومان")) or tr("💰 مجموع پورسانت: <b>{v}</b> تومان", v=fmt(st["earned"])))
+    L += ["", cl("wal_t_balance", f"<b>{fmt(user['balance'])}</b>", " " + tr("تومان")) or tr("👛 موجودی کیف پول شما: <b>{b}</b> تومان", b=fmt(user["balance"]))]
     return "\n".join(L)
 
 

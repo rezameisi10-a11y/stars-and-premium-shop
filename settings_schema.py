@@ -288,6 +288,22 @@ GROUPS = [
         ("maintenance_text", N_("پیام حالت تعمیر"), "textarea", ""),
         ("join_text", N_("پیام عضویت اجباری"), "textarea", ""),
         ("success_text", N_("جمله پایانی پیام تحویل سفارش"), "text", ""),
+        ("wal_t_title", N_("کیف پول — عنوان صفحه"), "textarea", N_("خالی = «👛 کیف پول و مشخصات شما». فقط عنوان؛ چیزی اضافه نمی‌شود. ایموجی پریمیوم مجاز است")),
+        ("wal_t_id", N_("کیف پول — شناسه عددی"), "textarea", N_("خالی = «🆔 شناسه عددی:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_name", N_("کیف پول — نام"), "textarea", N_("خالی = «🙍 نام:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_username", N_("کیف پول — نام کاربری"), "textarea", N_("خالی = «👤 نام کاربری:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_joined", N_("کیف پول — تاریخ عضویت"), "textarea", N_("خالی = «📅 تاریخ عضویت:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_seen", N_("کیف پول — آخرین بازدید"), "textarea", N_("خالی = «🕒 آخرین بازدید:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_lang", N_("کیف پول — زبان"), "textarea", N_("خالی = «🌐 زبان:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_discount", N_("کیف پول — تخفیف اختصاصی"), "textarea", N_("خالی = «🎁 تخفیف اختصاصی:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_orders", N_("کیف پول — سفارش‌ها (تعداد و تحویل‌شده)"), "textarea", N_("خالی = «🧾 سفارش‌ها:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_pending", N_("کیف پول — در انتظار پرداخت"), "textarea", N_("خالی = «⏳ در انتظار پرداخت:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_issue", N_("کیف پول — در صف/دارای مشکل"), "textarea", N_("خالی = «🕓 در صف/دارای مشکل:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_spent", N_("کیف پول — مجموع خرید"), "textarea", N_("خالی = «📈 مجموع خرید:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_topped", N_("کیف پول — مجموع شارژ"), "textarea", N_("خالی = «➕ مجموع شارژ:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_invited", N_("کیف پول — دعوت‌شده‌ها"), "textarea", N_("خالی = «🤝 دعوت‌شده‌ها:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_earned", N_("کیف پول — مجموع پورسانت"), "textarea", N_("خالی = «💰 مجموع پورسانت:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
+        ("wal_t_balance", N_("کیف پول — موجودی کیف پول"), "textarea", N_("خالی = «👛 موجودی کیف پول شما:». فقط عنوان را بنویسید؛ مقدار (عدد/تاریخ/نام) خودکار بعدش می‌آید. ایموجی پریمیوم مجاز است")),
     ]),
 ]
 
@@ -298,11 +314,11 @@ GROUP_OF = {k: gid for gid, _, _, fields in GROUPS for k, *_ in fields}
 FIELDS["force_channel"] = (N_("کانال عضویت اجباری"), "text", N_("مثال: @mychannel"))
 GROUP_OF["force_channel"] = "general"
 EDITABLE_KEYS = set(FIELDS)
-TEXT_KEYS = {"welcome_text", "rules_text", "support_text", "maintenance_text", "join_text", "success_text", "referral_text", "referral_t_count", "referral_t_active", "referral_t_earned", "referral_t_link"}
+TEXT_KEYS = {"welcome_text", "rules_text", "support_text", "maintenance_text", "join_text", "success_text", "referral_text", "referral_t_count", "referral_t_active", "referral_t_earned", "referral_t_link", "wal_t_title", "wal_t_id", "wal_t_name", "wal_t_username", "wal_t_joined", "wal_t_seen", "wal_t_lang", "wal_t_discount", "wal_t_orders", "wal_t_pending", "wal_t_issue", "wal_t_spent", "wal_t_topped", "wal_t_invited", "wal_t_earned", "wal_t_balance"}
 
 DEFAULTS = {
     "sms_on": "0", "sms_unique": "1", "sms_unique_max": "999", "sms_secret": "", "sms_senders": "", "sms_unit": "rial", "sms_window_min": "120", "sms_max": "0", "sms_notify_unmatched": "1",
-    "btn_ovr": "", "force_channels": "", "referral_text": "", "referral_t_count": "", "referral_t_active": "", "referral_t_earned": "", "referral_t_link": "",
+    "btn_ovr": "", "force_channels": "", "referral_text": "", "referral_t_count": "", "referral_t_active": "", "referral_t_earned": "", "referral_t_link": "", "wal_t_title": "", "wal_t_id": "", "wal_t_name": "", "wal_t_username": "", "wal_t_joined": "", "wal_t_seen": "", "wal_t_lang": "", "wal_t_discount": "", "wal_t_orders": "", "wal_t_pending": "", "wal_t_issue": "", "wal_t_spent": "", "wal_t_topped": "", "wal_t_invited": "", "wal_t_earned": "", "wal_t_balance": "",
     "miniapp_ui": "", "miniapp_layout": "", "miniapp_enabled": "1", "miniapp_ai_on": "1", "miniapp_menu_button": "1", "miniapp_title": "🛍 فروشگاه", "miniapp_skin": "a", "miniapp_skin_pick": "0", "miniapp_mode": "auto",
     "vpn_enabled": "1", "vpn_name_mode": "random", "vpn_prefix": "vpn", "vpn_test_enabled": "0", "vpn_test_days": "1",
     "vpn_test_gb": "0.5", "vpn_test_panel": "0", "vpn_stack": "1", "vpn_allow_addon": "1", "deliver_max_attempts": "2", "deliver_user_day_max": "5", "deliver_max_stars": "0", "deliver_day_max_stars": "0", "deliver_dup_min": "10", "deliver_breaker_n": "3", "deliver_pause_min": "30", "vpn_allow_revoke": "1", "vpn_allow_transfer": "1", "vpn_transfer_max": "1", "vpn_agent_transfer": "1", "vpn_agent_transfer_max": "1", "vpn_allow_move": "0", "vpn_agent_move": "0", "vpn_agent_move_max": "1", "rc_auto_on": "0", "rc_auto_max": "300000", "rc_auto_min_orders": "0", "rc_auto_open_max": "1", "rc_auto_wallet": "0", "rc_auto_ban": "0", "rc_fake_text": "", "rc_warn_text": "", "tickets_on": "1", "tickets_max_open": "3",

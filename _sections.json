@@ -399,51 +399,6 @@
 "msg",
 498
 ],
-"👛 <b>کیف پول و مشخصات شما</b>": [
-"handlers_user.py:profile_text",
-"msg",
-509
-],
-"🆔 شناسه عددی: <code>{v}</code>": [
-"handlers_user.py:profile_text",
-"msg",
-510
-],
-"📅 تاریخ عضویت: {v}": [
-"handlers_user.py:profile_text",
-"msg",
-516
-],
-"🌐 زبان: {v}": [
-"handlers_user.py:profile_text",
-"msg",
-519
-],
-"🧾 سفارش‌ها: <b>{n}</b> (تحویل‌شده: {d})": [
-"handlers_user.py:profile_text",
-"msg",
-522
-],
-"📈 مجموع خرید: <b>{v}</b> تومان": [
-"handlers_user.py:profile_text",
-"msg",
-527
-],
-"➕ مجموع شارژ: <b>{v}</b> تومان": [
-"handlers_user.py:profile_text",
-"msg",
-527
-],
-"🤝 دعوت‌شده‌ها: <b>{n}</b>": [
-"handlers_user.py:profile_text",
-"msg",
-528
-],
-"👛 موجودی کیف پول شما: <b>{b}</b> تومان": [
-"handlers_user.py:profile_text",
-"msg",
-531
-],
 "✅ زبان تغییر کرد.": [
 "handlers_user.py:set_lang",
 "alert",
@@ -499,45 +454,55 @@
 "msg",
 484
 ],
-"🙍 نام: {v}": [
-"handlers_user.py:profile_text",
-"msg",
-513
-],
-"👤 نام کاربری: @{v}": [
+"👛 <b>کیف پول و مشخصات شما</b>": [
 "handlers_user.py:profile_text",
 "msg",
 515
 ],
-"🕒 آخرین بازدید: {v}": [
+"🆔 شناسه عددی: <code>{v}</code>": [
 "handlers_user.py:profile_text",
 "msg",
-518
+516
 ],
-"🎁 تخفیف اختصاصی: {v}٪": [
+"📅 تاریخ عضویت: {v}": [
 "handlers_user.py:profile_text",
 "msg",
-521
+522
 ],
-"⏳ در انتظار پرداخت: <b>{n}</b>": [
-"handlers_user.py:profile_text",
-"msg",
-524
-],
-"🕓 در صف/دارای مشکل: <b>{n}</b>": [
+"🌐 زبان: {v}": [
 "handlers_user.py:profile_text",
 "msg",
 526
 ],
-"💰 مجموع پورسانت: <b>{v}</b> تومان": [
+"🧾 سفارش‌ها: <b>{n}</b> (تحویل‌شده: {d})": [
 "handlers_user.py:profile_text",
 "msg",
-530
+529
+],
+"📈 مجموع خرید: <b>{v}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg",
+534
+],
+"➕ مجموع شارژ: <b>{v}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg",
+535
+],
+"🤝 دعوت‌شده‌ها: <b>{n}</b>": [
+"handlers_user.py:profile_text",
+"msg",
+536
+],
+"👛 موجودی کیف پول شما: <b>{b}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg",
+539
 ],
 "مبلغ شارژ را به تومان بفرستید (حداقل {lo}):": [
 "handlers_user.py:topup",
 "msg",
-550
+558
 ],
 "✅ عضویت تأیید شد": [
 "handlers_user.py:join_check",
@@ -649,20 +614,55 @@
 "alert",
 492
 ],
+"🙍 نام: {v}": [
+"handlers_user.py:profile_text",
+"msg",
+519
+],
+"👤 نام کاربری: @{v}": [
+"handlers_user.py:profile_text",
+"msg",
+521
+],
+"🕒 آخرین بازدید: {v}": [
+"handlers_user.py:profile_text",
+"msg",
+524
+],
+"🎁 تخفیف اختصاصی: {v}٪": [
+"handlers_user.py:profile_text",
+"msg",
+528
+],
+"⏳ در انتظار پرداخت: <b>{n}</b>": [
+"handlers_user.py:profile_text",
+"msg",
+531
+],
+"🕓 در صف/دارای مشکل: <b>{n}</b>": [
+"handlers_user.py:profile_text",
+"msg",
+533
+],
+"💰 مجموع پورسانت: <b>{v}</b> تومان": [
+"handlers_user.py:profile_text",
+"msg",
+538
+],
 "مبلغ نامعتبر است. بین {lo} تا {hi} تومان، فقط عدد.": [
 "handlers_user.py:topup_amount",
 "msg",
-560
+568
 ],
 "هنوز سفارشی ندارید.": [
 "handlers_user.py:my_orders",
 "alert",
-573
+581
 ],
 "ت": [
 "handlers_user.py:my_orders",
 "msg",
-575
+583
 ],
 "یوزرنیم تلگرام گیرنده را بفرستید (مثال: @username):": [
 "handlers_user.py:buy",
@@ -709,15 +709,25 @@
 "msg",
 465
 ],
+"(تحویل‌شده: {d})": [
+"handlers_user.py:profile_text",
+"msg",
+529
+],
+"تومان": [
+"handlers_user.py:profile_text",
+"msg",
+534
+],
 "شارژ کیف پول به مبلغ <b>{amount}</b> تومان": [
 "handlers_user.py:topup_amount",
 "msg",
-565
+573
 ],
 "🧾 آخرین سفارش‌های شما:": [
 "handlers_user.py:my_orders",
 "msg",
-576
+584
 ],
 "⏳ در انتظار عضویت: <b>{n}</b>": [
 "handlers_user.py:referral",
@@ -737,7 +747,7 @@
 "آخرین تراکنش‌ها:": [
 "handlers_user.py:wallet",
 "msg",
-541
+549
 ],
 "🧾 سفارش #{oid}": [
 "handlers_user.py:order_text",
@@ -747,7 +757,7 @@
 "➕ شارژ کیف پول": [
 "handlers_user.py:wallet",
 "btn",
-542
+550
 ],
 "نام کاربری ادمین پنل را به‌صورت انگلیسی بفرستید (حداقل ۴ حرف؛ حروف کوچک انگلیسی، عدد یا _ ، حداکثر ۴۰). برای انصراف /start:": [
 "handlers_vpn.py:_ask_text",
@@ -1093,11 +1103,6 @@
 "handlers_vpn.py:_own_agent",
 "alert",
 727
-],
-"تومان": [
-"handlers_vpn.py:_agent_plan_text",
-"msg",
-735
 ],
 "🧑‍💼 <b>خرید پنل نمایندگی</b>": [
 "handlers_vpn.py:_agent_screen",
