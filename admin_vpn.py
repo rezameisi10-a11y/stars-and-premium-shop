@@ -11,6 +11,7 @@ from aiogram.types import CallbackQuery, Message
 import vpn_panels
 from admin_common import TXT, back_row, make_router, view
 from service import Shop
+from premium_text import check_html, safe_html, split_title, to_html
 from ui import btn, esc, fmt, ikb, rtl_fix
 from vpn_service import PANEL_FLAG_TITLES, PANEL_FLAGS, STATUS_FA, bar, days_left, fmt_gb, hidden_for, parse_stock_text, pextra, pflag, plimit
 
@@ -1309,7 +1310,7 @@ async def cb_plan(cb: CallbackQuery, shop: Shop):
     txt = (f"📦 <b>{esc(p['title'])}</b> — {'✅ فعال' if p['active'] else '⚫️ غیرفعال'}\nپنل: {esc(p['panel_name'])}\n"
            f"مدت: {p['days'] or '∞'} روز | حجم: {p['gb']:g} GB {'(نامحدود)' if not p['gb'] else ''} | محدودیت IP: {p['ip_limit'] or '∞'}\n"
            f"قیمت: {fmt(p['price'])} تومان\n"
-           f"نوع کاربر: <code>{p.get('utype') or 'f'}</code>" + (f"\n📝 {esc(p['note'])}" if p.get("note") else ""))
+           f"نوع کاربر: <code>{p.get('utype') or 'f'}</code>" + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else ""))
     rows = [[btn("⏯ فعال/غیرفعال", f"adm:vpn:ntg:{pid}", role="action"), btn("🗑 حذف", f"adm:vpn:ndel:{pid}", role="reject")],
             [btn("✏️ قیمت", f"adm:vpn:ne:{pid}:price", role="admin")],
             [btn("✏️ روز", f"adm:vpn:ne:{pid}:days", role="admin"), btn("✏️ حجم", f"adm:vpn:ne:{pid}:gb", role="admin")],
@@ -1349,14 +1350,26 @@ PROMPT_OF = {k: p for k, p, _ in PLAN_STEPS + ADDON_STEPS} | {"utype": "نوع �
                                                                "note": "یادداشت محصول را بفرستید (در پیش‌فاکتور کاربر نشان داده می‌شود). برای پاک کردن «-» بفرستید:"}
 
 
+def _inp(kind, m):
+    """ورودی ادمین: برای یادداشت، ایموجی پریمیوم پیام به تگ <tg-emoji> تبدیل می‌شود؛ بقیه همان متن."""
+    return to_html(m.text, m.entities) if kind == "note" else m.text
+
+
 def _num(kind, text):
     t = (text or "").strip().translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٫٬", "0123456789.,")).replace(",", "")
     if kind == "utype":
         if t.lower() not in ("f", "n", "n2"):
             raise ValueError("فقط f یا n یا n2.")
         return t.lower()
-    if kind == "note":
-        return "" if t == "-" else (text or "").strip()[:300]
+    if kind == "note":                          # یادداشت HTML است (ایموجی پریمیوم به <tg-emoji> تبدیل شده)
+        if t == "-":
+            return ""
+        v = (text or "").strip()
+        if len(v) > 600:
+            raise ValueError("یادداشت خیلی بلند است (حداکثر ۶۰۰ حرف، با تگ ایموجی پریمیوم).")
+        if check_html(v):
+            raise ValueError("HTML یادداشت معتبر نیست: " + check_html(v))
+        return v
     if kind == "text":
         if not t:
             raise ValueError("متن خالی است.")
@@ -1428,9 +1441,12 @@ async def _np_step(m: Message, shop: Shop, state: FSMContext, d):
         return
     try:
         if step == "title":
-            if not t:
+            ct, eid = split_title(m.text, m.entities)          # ایموجی پریمیوم عنوان ← آیکون دکمه‌ی پلن
+            if not ct:
                 raise ValueError("متن خالی است.")
-            vals["title"] = t[:80]
+            vals["title"] = ct[:80]
+            if eid:
+                vals["s_emoji"] = eid
         elif step == "utype":
             if t.lower() not in ("f", "n", "n2"):
                 raise ValueError("فقط یکی از f یا n یا n2 را بفرستید.")
@@ -1449,7 +1465,10 @@ async def _np_step(m: Message, shop: Shop, state: FSMContext, d):
             if step == "price" and not vals[step]:
                 raise ValueError("قیمت باید بیشتر از صفر باشد.")
         elif step == "note":
-            vals["note"] = "" if t in ("0", "-") else t[:300]
+            nt = to_html(m.text, m.entities).strip()
+            if nt not in ("0", "-") and (len(nt) > 600 or check_html(nt)):
+                raise ValueError("یادداشت خیلی بلند است یا HTML معتبر نیست؛ دوباره بفرستید.")
+            vals["note"] = "" if nt in ("0", "-") else nt
     except ValueError as e:
         await ans(m, f"❌ {e}")
         return
@@ -1460,7 +1479,7 @@ async def _np_step(m: Message, shop: Shop, state: FSMContext, d):
         return
     await state.clear()
     for pid in vals["panels"]:
-        await shop.db.add_vpn_plan(title=vals["title"], panel_id=pid, days=vals["days"], gb=vals["gb"], price=vals["price"], utype=vals["utype"], note=vals["note"])
+        await shop.db.add_vpn_plan(title=vals["title"], panel_id=pid, days=vals["days"], gb=vals["gb"], price=vals["price"], utype=vals["utype"], note=vals["note"], s_emoji=vals.get("s_emoji", ""))
     await shop.db.log(f"tg:{m.from_user.id}", "vpn_plan_add", f"{vals['title']} x{len(vals['panels'])}")
     await m.answer("🎉😋 محصول با موفقیت ذخیره شد", reply_markup=ReplyKeyboardRemove())
     await ans(m, "🛍 یک گزینه را انتخاب کنید.", ikb([[btn("🛍 اضافه کردن محصول", "adm:vpn:pna", role="confirm")], back_row("adm:vpn:pn", "🔙 بازگشت به منوی محصولات")]))
@@ -1487,28 +1506,38 @@ async def _wiz_money(m: Message, shop: Shop, state: FSMContext, d):
     flow = d["flow"]
     if flow == "pedit2":
         field = d["field"]
+        eid = ""
         try:
-            v = _num(KIND_OF[field], m.text)
+            if field == "title" and d["obj"] == "plan":
+                text_in, eid = split_title(m.text, m.entities)
+            else:
+                text_in = _inp(KIND_OF[field], m)
+            v = _num(KIND_OF[field], text_in)
         except ValueError as e:
             await ans(m, f"❌ {e}")
             return
         await state.clear()
         if d["obj"] == "plan":
-            await shop.db.update_vpn_plan(d["oid"], **{field: v})
+            await shop.db.update_vpn_plan(d["oid"], **({field: v} | ({"s_emoji": eid} if eid else {})))
             back = f"adm:vpn:n:{d['oid']}"
         else:
             await shop.db.update_vpn_addon(d["oid"], **{field: v})
             back = f"adm:vpn:ae:{d['oid']}"
-        await ans(m, "✅ ذخیره شد.", ikb([back_row(back)]))
+        await ans(m, "✅ ذخیره شد." + (" 🌟 ایموجی پریمیوم هم آیکون دکمه‌ی پلن شد." if eid else ""), ikb([back_row(back)]))
         return
     steps = d["steps"]
     key = steps[d["i"]]
+    eid = ""
     try:
-        v = _num(KIND_OF[key], m.text)
+        if key == "title" and flow == "plan":
+            text_in, eid = split_title(m.text, m.entities)
+        else:
+            text_in = _inp(KIND_OF[key], m)
+        v = _num(KIND_OF[key], text_in)
     except ValueError as e:
         await ans(m, f"❌ {e}")
         return
-    vals = {**d["vals"], key: v}
+    vals = {**d["vals"], key: v, **({"s_emoji": eid} if eid else {})}
     i = d["i"] + 1
     if i >= len(steps):
         await state.clear()

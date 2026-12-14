@@ -246,13 +246,13 @@ async def buy(cb: CallbackQuery, shop: Shop, state: FSMContext, lang: str, tr):
     await cb.answer()
 
 
-def order_text(o, tr, title, shop=None) -> str:
+def order_text(o, tr, title, shop=None, extra="") -> str:
     who = f"@{esc(o['target_username'])}" if o["target_username"] else f"<code>{o['target_id']}</code>"
     disc = ""
     if o.get("discount_code") and o.get("orig_amount") and o["orig_amount"] != o["amount"]:
         disc = "\n" + tr("قیمت اصلی: {orig} | کد {code}", orig=f"<s>{fmt(o['orig_amount'])}</s>", code=esc(o["discount_code"]))
     who_line = "" if o["kind"] == "vpn" else tr("گیرنده: {who}", who=who)
-    return (tr("🧾 سفارش #{oid}", oid=o["id"]) + f"\n{esc(title)}\n" + who_line + f"{disc}\n"
+    return (tr("🧾 سفارش #{oid}", oid=o["id"]) + f"\n{esc(title)}\n" + (extra + "\n" if extra else "") + who_line + f"{disc}\n"
             + tr("مبلغ: {amount}", amount=f"<b>{shop.money(o['amount'], tr) if shop else fmt(o['amount'])}</b>")
             + (("\n" + shop.crypto_line(o["amount"])) if shop and shop.crypto_line(o["amount"]) else "")
             + "\n\n" + tr("روش پرداخت را انتخاب کنید:"))

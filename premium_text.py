@@ -106,6 +106,12 @@ def check_html(text: str) -> str:
     return ""
 
 
+def safe_html(s: str) -> str:
+    """متن ادمین برای پیام HTML: اگر تگ‌هایش معتبر است همان (ایموجی پریمیوم کار می‌کند)، وگرنه escape."""
+    s = s or ""
+    return s if not check_html(s) else escape(s)
+
+
 def placeholders_missing(src: str, text: str) -> set:
     return set(PH_RE.findall(src)) - set(PH_RE.findall(text))
 
@@ -177,3 +183,19 @@ def line_of(src: str) -> int:
 def bare(s: str) -> str:
     """فقط حرف و عدد (بدون ایموجی/فاصله/تگ) برای تطبیق متن دکمه با عنوان صفحه‌اش."""
     return re.sub(r"[\W_]+", "", norm(s))
+
+
+def split_title(text: str, entities):
+    """عنوان دکمه (نام پلن) که ادمین با ایموجی پریمیوم فرستاده: اولین ایموجی پریمیوم از متن برداشته می‌شود
+    و شناسه‌اش برگردانده می‌شود تا آیکون دکمه شود (تلگرام داخل متن دکمه ایموجی پریمیوم نمی‌پذیرد، فقط آیکون جلوی آن).
+    (متن بدون آن ایموجی، شناسه یا '')"""
+    text = text or ""
+    ents = sorted((e for e in entities or [] if getattr(e, "type", "") == "custom_emoji" and str(getattr(e, "custom_emoji_id", "")).isdigit()),
+                  key=lambda e: e.offset)
+    if not ents:
+        return text.strip(), ""
+    e = ents[0]
+    u = _u16(text)
+    a, b = int(e.offset), int(e.offset) + int(e.length)
+    clean = _sub(u, 0, a) + _sub(u, b, len(u) // 2)
+    return re.sub(r"[ \t]{2,}", " ", clean).strip(), str(e.custom_emoji_id)

@@ -1569,7 +1569,7 @@ class VPN:
             if row:
                 rows.append(row)
             row = [btn(tr("📲 QR کد"), f"vpn:qr:{sid}", role="action")] if pflag(svc, "qr") else []
-            rows.append(row + [btn(tr("♻️ بروزرسانی"), f"vpn:rf:{sid}", role="action")])
+            rows.append(row + [btn(tr("♻️ بروزرسانی سرویس"), f"vpn:rfs:{sid}", role="action")])
             if self._flag("vpn_allow_revoke", "1") and svc["sub_url"] and pflag(svc, "revoke"):
                 rows.append([btn(tr("🔑 لینک جدید"), f"vpn:rv:{sid}", role="action")])
             row = []

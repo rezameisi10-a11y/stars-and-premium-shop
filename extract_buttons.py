@@ -12,7 +12,7 @@ sys.path.insert(0, ROOT)
 from ui import bkey  # noqa: E402
 
 FILES = ["handlers_user.py", "handlers_admin.py", "admin_settings.py", "admin_manage.py", "service.py", "ui.py", "admin_common.py",
-         "handlers_vpn.py", "handlers_tickets.py", "handlers_ai.py", "admin_vpn.py", "admin_vpn_agent.py", "admin_vpn_abulk.py", "admin_vpn_cats.py"]
+         "handlers_vpn.py", "vpn_service.py", "handlers_tickets.py", "handlers_ai.py", "admin_vpn.py", "admin_vpn_agent.py", "admin_vpn_abulk.py", "admin_vpn_cats.py"]
 
 
 def literal_prefix(node):

@@ -306,9 +306,27 @@
   "scope": "user"
  },
  {
+  "key": "vpn:au",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cf",
+  "text": "📥 دریافت کانفیگ",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:ct",
   "text": "",
   "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:dl",
+  "text": "🗑 حذف سرویس منقضی",
+  "dyn": false,
   "scope": "user"
  },
  {
@@ -336,6 +354,12 @@
   "scope": "user"
  },
  {
+  "key": "vpn:nt",
+  "text": "📝 تغییر یادداشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:p",
   "text": "",
   "dyn": true,
@@ -354,8 +378,32 @@
   "scope": "user"
  },
  {
+  "key": "vpn:qk",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:qr",
+  "text": "📲 QR کد",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:rf",
   "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rfd",
+  "text": "💸 بازگشت وجه",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rfs",
+  "text": "♻️ بروزرسانی سرویس",
   "dyn": false,
   "scope": "user"
  },
@@ -372,13 +420,43 @@
   "scope": "user"
  },
  {
+  "key": "vpn:rp",
+  "text": "⚠️ گزارش اختلال",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rv",
+  "text": "🔑 لینک جدید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:s",
   "text": "🔙 بازگشت",
   "dyn": true,
   "scope": "user"
  },
  {
+  "key": "vpn:sl",
+  "text": "🔗 لینک اشتراک",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:test",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:tf",
+  "text": "🚚 انتقال به کاربر دیگر",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:tg",
   "text": "",
   "dyn": true,
   "scope": "user"
@@ -932,6 +1010,12 @@
  {
   "key": "adm:roles",
   "text": "🎨 رنگ و ایموجی گروه‌های دکمه",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:rpr",
+  "text": "✉️ پاسخ به کاربر",
   "dyn": false,
   "scope": "admin"
  },

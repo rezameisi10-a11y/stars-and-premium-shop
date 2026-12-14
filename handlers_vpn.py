@@ -11,6 +11,7 @@ from handlers_user import order_text
 from i18n import N_
 from service import Shop
 import plancats
+from premium_text import safe_html
 from ui import cat_btn_kw
 from ui import plan_btn_kw, btn, esc, fmt, ikb
 from vpn_ops import MoveError
@@ -41,10 +42,27 @@ def _plan_label(p, tr, price) -> str:
     return lab + (" | " + tr("❌ ناموجود") if p.get("out_of_stock") else "")
 
 
+async def _plan_extra(shop: Shop, tr, o) -> str:
+    """مشخصات (حجم/مدت) و یادداشت پلن برای پیش‌فاکتور خرید سرویس جدید."""
+    parts = (o.get("ref") or "").split(":")
+    if o["kind"] != "vpn" or len(parts) < 3 or parts[:2] != ["vpn", "new"] or not parts[2].isdigit():
+        return ""
+    p = await shop.db.get_vpn_plan(int(parts[2]))
+    if not p:
+        return ""
+    gb = tr("نامحدود") if not p["gb"] else ltr(f"{p['gb']:g}GB")
+    days = tr("{d} روز", d=p["days"]) if p["days"] else tr("بدون انقضا")
+    lines = [tr("📦 حجم: {v}", v=gb), tr("⏳ مدت: {v}", v=days)]
+    if p.get("note"):
+        lines.append(safe_html(p["note"]))
+    return "\n".join(lines)
+
+
 async def _offer(target, shop: Shop, tr, oid: int, uid: int):
     o = await shop.db.get_order(oid)
     msg = target.message if isinstance(target, CallbackQuery) else target
-    await msg.answer(order_text(o, tr, o["title"], shop), reply_markup=await shop.pay_methods_kb(str(oid), uid, allow_wallet=True, tr=tr))
+    await msg.answer(order_text(o, tr, o["title"], shop, extra=await _plan_extra(shop, tr, o)),
+                     reply_markup=await shop.pay_methods_kb(str(oid), uid, allow_wallet=True, tr=tr))
 
 
 async def _own(cb: CallbackQuery, shop: Shop, tr, sid):
@@ -65,14 +83,18 @@ def _by_panel(plans) -> dict:
 
 async def _show_plans(cb: CallbackQuery, shop: Shop, tr, plans, panel_name="", multi=False, back_text=""):
     rows = []
-    if plans:                                       # دو ستون مثل خرید نمایندگی: مشخصات | قیمت
+    if plans:                                       # دو ستون: قیمت | مشخصات
         rows.append([btn(tr("🛡 پلن مناسب خود را انتخاب کنید"), "vpn:agnoop:vh", role="confirm")])
-        rows.append([btn(tr("📊 مشخصات"), "vpn:agnoop:vs", role="back"), btn(tr("💲 قیمت"), "vpn:agnoop:vp", role="back")])
+        rows.append([btn(tr("💲 قیمت"), "vpn:agnoop:vp", role="back"), btn(tr("📊 مشخصات"), "vpn:agnoop:vs", role="back")])
+    name_only = (shop.s.get("vpn_plan_label") or "name") == "name"
     for p in plans[:40]:
         gb = tr("نامحدود") if not p["gb"] else ltr(f"{p['gb']:g}GB")
-        spec = f"{p['title']} | {gb} | {tr('{d} روز', d=p['days']) if p['days'] else tr('بدون انقضا')}"
+        if name_only and (p["title"] or "").strip():       # فقط توضیح/نامی که ادمین برای پلن نوشته؛ بدون حجم و روز خودکار
+            spec = p["title"]
+        else:
+            spec = f"{p['title']} | {gb} | {tr('{d} روز', d=p['days']) if p['days'] else tr('بدون انقضا')}"
         price = tr("❌ ناموجود") if p.get("out_of_stock") else f"{fmt(p['user_price'])} {tr('تومان')}"
-        rows.append([btn(spec, f"vpn:p:{p['id']}", role="action", **plan_btn_kw(p, "s")), btn(price, f"vpn:p:{p['id']}", role="action", **plan_btn_kw(p, "p"))])
+        rows.append([btn(price, f"vpn:p:{p['id']}", role="action", **plan_btn_kw(p, "p")), btn(spec, f"vpn:p:{p['id']}", role="action", **plan_btn_kw(p, "s"))])
     if multi:
         rows.append([btn(back_text or tr("🔙 انتخاب لوکیشن/پنل"), "vpn", role="back")])
     else:
@@ -263,7 +285,7 @@ async def vpn_show(cb: CallbackQuery, shop: Shop, tr):
     await cb.answer()
 
 
-@router.callback_query(F.data.startswith("vpn:rf:"))
+@router.callback_query(F.data.regexp(r"^vpn:rfs?:\d+$"))
 async def vpn_refresh(cb: CallbackQuery, shop: Shop, tr):
     svc = await _own(cb, shop, tr, cb.data.split(":")[2])
     if not svc:

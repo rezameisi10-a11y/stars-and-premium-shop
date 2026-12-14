@@ -10,6 +10,7 @@ from aiogram.types import CallbackQuery, Message
 from admin_common import TXT, back_row, make_router, view
 from admin_vpn import _num, _ask_kb
 from service import Shop
+from premium_text import split_title
 from ui import btn, esc, fmt, ikb
 from vpn_service import bar, days_left, fmt_gb
 
@@ -304,13 +305,18 @@ async def wiz_text(m: Message, shop: Shop, state: FSMContext):
     d = await state.get_data()
     flow = d.get("flow")
     if flow == "pedit":
+        eid = ""
         try:
-            v = _val(d["field"], m.text)
+            if d["field"] == "title":
+                text_in, eid = split_title(m.text, m.entities)   # ایموجی پریمیوم عنوان ← آیکون دکمه
+            else:
+                text_in = m.text
+            v = _val(d["field"], text_in)
         except ValueError as e:
             await m.answer(f"❌ {e}")
             return
         await state.clear()
-        await shop.db.update_agent_plan(d["oid"], **{d["field"]: v})
+        await shop.db.update_agent_plan(d["oid"], **({d["field"]: v} | ({"s_emoji": eid} if eid else {})))
         await m.answer("✅ ذخیره شد.", reply_markup=ikb([back_row(f"adm:vpn:agpv:{d['oid']}")]))
         return
     if flow == "aoadd":
@@ -345,12 +351,17 @@ async def wiz_text(m: Message, shop: Shop, state: FSMContext):
         return
     if flow == "plan":
         key = d["steps"][d["i"]]
+        eid = ""
         try:
-            v = _val(key, m.text)
+            if key == "title":
+                text_in, eid = split_title(m.text, m.entities)
+            else:
+                text_in = m.text
+            v = _val(key, text_in)
         except ValueError as e:
             await m.answer(f"❌ {e}")
             return
-        vals = {**d["vals"], key: v}
+        vals = {**d["vals"], key: v, **({"s_emoji": eid} if eid else {})}
         i = d["i"] + 1
         if i >= len(d["steps"]):
             await state.clear()
