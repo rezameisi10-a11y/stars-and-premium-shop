@@ -608,11 +608,11 @@ class Shop:
         emoji = it.get("emoji_id") or None
         if a == "url":
             u = normalize_url(it["extra"])
-            return btn(label, url=u, style=it["style"], emoji=emoji) if u else None
+            return btn(label, url=u, style=it["style"], emoji=emoji, ovr=False) if u else None
         if a == "text":
-            return btn(label, f"txt:{it['id']}", style=it["style"], emoji=emoji)
+            return btn(label, f"txt:{it['id']}", style=it["style"], emoji=emoji, ovr=False)
         if a in MENU_CALLBACKS:
-            return btn(label, MENU_CALLBACKS[a], style=it["style"], emoji=emoji)
+            return btn(label, MENU_CALLBACKS[a], style=it["style"], emoji=emoji, ovr=False)
         return None
 
     async def main_menu_kb(self, uid):
@@ -1065,7 +1065,7 @@ class Shop:
                     await self.db.set_pay_amount(pid, pay)
             note = f"\n{esc(s['card_note'])}\n" if s.get("card_note") else ""
             if sms and pay != amount:
-                head = tr("💳 مبلغ <b>{amount}</b> تومان را <b>دقیقاً با همین رقم</b> به کارت زیر واریز کنید:", amount=fmt(pay)) + f"\n<code>{pay}</code>\n\n"
+                head = tr("💳 مبلغ <b>{amount}</b> تومان را <b>دقیقاً با همین رقم</b> به کارت زیر واریز کنید:", amount=f"<code>{pay}</code>") + "\n\n"   # مبلغ بدون ویرگول؛ با لمس کپی می‌شود
                 from aiogram.types import CopyTextButton, InlineKeyboardButton, InlineKeyboardMarkup
                 kb = InlineKeyboardMarkup(inline_keyboard=[[
                     InlineKeyboardButton(text=tr("📋 کپی مبلغ"), copy_text=CopyTextButton(text=str(pay))),

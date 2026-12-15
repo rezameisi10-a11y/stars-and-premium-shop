@@ -199,3 +199,8 @@ def split_title(text: str, entities):
     a, b = int(e.offset), int(e.offset) + int(e.length)
     clean = _sub(u, 0, a) + _sub(u, b, len(u) // 2)
     return re.sub(r"[ \t]{2,}", " ", clean).strip(), str(e.custom_emoji_id)
+
+
+def plain_note(s: str) -> str:
+    """یادداشت ادمین برای مینی‌اپ (متن ساده، بدون HTML): ایموجی پریمیوم ← ایموجی معمولی، بقیه‌ی تگ‌ها حذف."""
+    return re.sub(r"<[^>]*>", "", strip_tg_emoji(s or ""))

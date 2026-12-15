@@ -22,6 +22,7 @@ from aiohttp import web
 import miniapp_ui
 from i18n import CATALOG, SRC_LANG
 from service import KIND_FA, METHOD_FA, PAY_STATUS_FA, STATUS_FA, Shop, normalize_url
+from premium_text import plain_note
 from ui import fmt
 from vpn_service import STATUS_FA as VPN_STATUS_FA
 from vpn_agent import AGENT_STATUS_FA
@@ -450,7 +451,7 @@ def _cats_out(cats) -> list:
 
 def _plan_dict(ctx: Ctx, p: dict) -> dict:
     return {"id": p["id"], "title": p["title"], "days": p["days"], "gb": p["gb"], "panel": p.get("panel_name", ""), "panel_id": p["panel_id"],
-            "price": _money(ctx, p["user_price"]), "note": p.get("note") or "", "cat_id": p.get("cat_id") or 0}
+            "price": _money(ctx, p["user_price"]), "note": plain_note(p.get("note")), "cat_id": p.get("cat_id") or 0}
 
 
 def _svc_dict(ctx: Ctx, sv: dict, full=False) -> dict:
@@ -728,7 +729,7 @@ async def a_vpn_send(ctx: Ctx, d: dict) -> dict:
 # ------------------------------------------------------------------ پنل نمایندگی
 def _agent_plan_dict(ctx: Ctx, p: dict) -> dict:
     return {"id": p["id"], "title": p["title"], "days": p["days"], "gb": p["traffic_gb"], "max_users": p["max_users"], "panel_id": p["panel_id"],
-            "price": _money(ctx, p["user_price"]), "note": p.get("note") or "", "cat_id": p.get("cat_id") or 0}
+            "price": _money(ctx, p["user_price"]), "note": plain_note(p.get("note")), "cat_id": p.get("cat_id") or 0}
 
 
 def _agent_dict(ctx: Ctx, ag: dict, full=False) -> dict:
