@@ -762,7 +762,7 @@
 "نام کاربری ادمین پنل را به‌صورت انگلیسی بفرستید (حداقل ۴ حرف؛ حروف کوچک انگلیسی، عدد یا _ ، حداکثر ۴۰). برای انصراف /start:": [
 "handlers_vpn.py:_ask_text",
 "msg",
-864
+875
 ],
 "نامحدود": [
 "handlers_vpn.py:_plan_label",
@@ -772,582 +772,582 @@
 "بدون انقضا": [
 "handlers_vpn.py:_plan_extra",
 "msg",
-54
+63
 ],
 "📦 حجم: {v}": [
 "handlers_vpn.py:_plan_extra",
 "msg",
-55
+64
 ],
 "⏳ مدت: {v}": [
 "handlers_vpn.py:_plan_extra",
 "msg",
-55
+64
 ],
 "📦 <b>خرید حجم اضافه</b>\nحداقل حجم خرید: {a} گیگابایت\nحداکثر حجم خرید: {b} گیگابایت\nقیمت هر گیگابایت: {p} تومان\n\nمقدار دلخواه را (فقط عدد، به گیگابایت) بفرستید. برای انصراف /start:": [
 "handlers_vpn.py:vpn_custom_ask",
 "msg",
-481
+490
 ],
 "⏳ <b>خرید زمان اضافه</b>\nحداقل زمان خرید: {a} روز\nحداکثر زمان خرید: {b} روز\nقیمت هر روز: {p} تومان\n\nمقدار دلخواه را (فقط عدد، به روز) بفرستید. برای انصراف /start:": [
 "handlers_vpn.py:vpn_custom_ask",
 "msg",
-483
+492
 ],
 "یک پیشوند برای نام کاربری ادمین پنل به‌صورت انگلیسی بفرستید (حداقل ۴ حرف، حداکثر ۳۰؛ حروف کوچک انگلیسی، عدد یا _ ). چند نویسه‌ی تصادفی بعدش اضافه می‌شود. برای انصراف /start:": [
 "handlers_vpn.py:_ask_text",
 "msg",
-863
+874
 ],
 "❌ ناموجود": [
 "handlers_vpn.py:_show_plans",
 "msg",
-96
+105
 ],
 "یکی از پلن‌ها را انتخاب کنید:": [
 "handlers_vpn.py:_show_plans",
 "msg",
-103
+112
 ],
 "در حال حاضر پلنی برای فروش موجود نیست.": [
 "handlers_vpn.py:_show_plans",
 "msg",
-103
+112
 ],
 "📡 <b>سرویس‌های VPN شما</b>": [
 "handlers_vpn.py:_list",
 "msg",
-260
+269
 ],
 "بروزرسانی شد.": [
 "handlers_vpn.py:vpn_refresh",
 "alert",
-308
+317
 ],
 "⚠️ با ساخت لینک جدید، لینک فعلی دیگر کار نمی‌کند. ادامه می‌دهید؟": [
 "handlers_vpn.py:vpn_revoke_ask",
 "msg",
-330
+339
 ],
 "یکی از بسته‌ها را انتخاب کنید.": [
 "handlers_vpn.py:vpn_addons",
 "alert",
-463
+472
 ],
 "انجام شد.": [
 "handlers_vpn.py:vpn_toggle",
 "alert",
-561
+570
 ],
 "📝 یادداشت جدید را بفرستید (حداکثر ۶۰ حرف). برای پاک کردن «-» بفرستید. برای انصراف /start": [
 "handlers_vpn.py:vpn_note_ask",
 "msg",
-572
+581
 ],
 "✅ یادداشت ذخیره شد.": [
 "handlers_vpn.py:vpn_note_set",
 "msg",
-585
+594
 ],
 "🚚 آیدی عددی تلگرام کاربر مقصد را بفرستید (او باید قبلاً ربات را استارت کرده باشد). برای انصراف /start": [
 "handlers_vpn.py:vpn_transfer_ask",
 "msg",
-597
+606
 ],
 "⚠️ سرویس {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.": [
 "handlers_vpn.py:vpn_transfer_target",
 "msg",
-613
+622
 ],
 "🚚 یک سرویس VPN به حساب شما منتقل شد: <code>{n}</code>. از «سرویس‌های من» ببینید.": [
 "handlers_vpn.py:vpn_transfer_do",
 "msg",
-626
+635
 ],
 "💸 با بازگشت وجه، سرویس حذف و مبلغ سفارش به کیف پول شما برمی‌گردد. ادامه می‌دهید؟": [
 "handlers_vpn.py:vpn_refund_ask",
 "msg",
-639
+648
 ],
 "🗑 این سرویس منقضی برای همیشه حذف شود؟": [
 "handlers_vpn.py:vpn_delete_ask",
 "msg",
-658
+667
 ],
 "در حال انتقال ...": [
 "handlers_vpn.py:vpn_move_go",
 "alert",
-716
+725
 ],
 "✅ سرویس شما به لوکیشن «{p}» منتقل شد؛ حجم و زمان باقی‌مانده حفظ شد.": [
 "handlers_vpn.py:vpn_move_go",
 "msg",
-722
+731
 ],
 "⚠️ مشکل سرویس را کوتاه بنویسید (یا «-» برای ارسال بدون توضیح). برای انصراف /start": [
 "handlers_vpn.py:vpn_report_ask",
 "msg",
-733
+742
 ],
 "پلن مورد نظر را انتخاب کنید؛ پس از پرداخت، پنل شما خودکار ساخته و اطلاعات ورود ارسال می‌شود.": [
 "handlers_vpn.py:_agent_screen",
 "msg",
-762
+771
 ],
 "➕ <b>خرید پنل نمایندگی با حجم دلخواه</b>\nحداقل حجم: {a} گیگابایت\nحداکثر حجم: {b} گیگابایت\nقیمت هر گیگابایت: {p} تومان\n\nحجم دلخواه را (فقط عدد، به گیگابایت) بفرستید.": [
 "handlers_vpn.py:agent_cv_start",
 "msg",
-823
+834
 ],
 "🗂 <b>پنل‌های نمایندگی شما</b>": [
 "handlers_vpn.py:_agent_list",
 "msg",
-920
+931
 ],
 "⚠️ پنل نمایندگی {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.": [
 "handlers_vpn.py:agent_transfer_target",
 "msg",
-970
+981
 ],
 "🚚 یک پنل نمایندگی به حساب شما منتقل شد: <code>{n}</code>. از بخش پنل‌های نمایندگی من ببینید.": [
 "handlers_vpn.py:agent_transfer_do",
 "msg",
-983
+994
 ],
 "ورود به وب‌پنل": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1062
+1073
 ],
 "لینک": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1063
+1074
 ],
 "نام کاربری": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1064
+1075
 ],
 "رمز عبور": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1065
+1076
 ],
 "⚠️ رمز فعلی پنل تغییر می‌کند و رمز جدید برای شما ارسال می‌شود. ادامه می‌دهید؟": [
 "handlers_vpn.py:agent_pw_ask",
 "msg",
-1079
+1090
 ],
 "سرویس پیدا نشد.": [
 "handlers_vpn.py:_own",
 "alert",
-71
+80
 ],
 "🛡 <b>خرید VPN</b>": [
 "handlers_vpn.py:_show_plans",
 "msg",
-103
+112
 ],
 "فروش VPN فعال نیست.": [
 "handlers_vpn.py:vpn_home",
 "alert",
-111
+120
 ],
 "📡 سرویس‌های من": [
 "handlers_vpn.py:vpn_home",
 "btn",
-131
+140
 ],
 "نوع سرویس / لوکیشن را انتخاب کنید:": [
 "handlers_vpn.py:vpn_home",
 "msg",
-133
+142
 ],
 "سایر پلن‌ها": [
 "handlers_vpn.py:vpn_category",
 "msg",
-147
+156
 ],
 "🔙 دسته‌بندی‌ها": [
 "handlers_vpn.py:vpn_category",
 "msg",
-147
+156
 ],
 "اکانت تست در حال حاضر در دسترس نیست.": [
 "handlers_vpn.py:vpn_tests",
 "alert",
-224
+233
 ],
 "🎁 <b>اکانت تست رایگان</b>\nپنل (لوکیشن) مورد نظر را انتخاب کنید:": [
 "handlers_vpn.py:vpn_tests",
 "msg",
-229
+238
 ],
 "هنوز سرویسی ندارید.": [
 "handlers_vpn.py:_list",
 "alert",
-248
+257
 ],
 "🛒 خرید سرویس جدید": [
 "handlers_vpn.py:_list",
 "btn",
-259
+268
 ],
 "QR برای این سرویس در دسترس نیست.": [
 "handlers_vpn.py:vpn_qr",
 "alert",
-317
+326
 ],
 "این قابلیت غیرفعال است.": [
 "handlers_vpn.py:vpn_revoke_ask",
 "alert",
-328
+337
 ],
 "لطفاً {s} ثانیه‌ی دیگر دوباره تلاش کنید.": [
 "handlers_vpn.py:vpn_revoke",
 "alert",
-346
+355
 ],
 "انجام نشد؛ بعداً دوباره تلاش کنید.": [
 "handlers_vpn.py:vpn_revoke",
 "alert",
-350
+359
 ],
 "پلنی برای تمدید این سرویس موجود نیست.": [
 "handlers_vpn.py:vpn_renew",
 "alert",
-367
+376
 ],
 "🔙 بازگشت": [
 "handlers_vpn.py:vpn_renew",
 "btn",
-370
+379
 ],
 "پلن مورد نظر را انتخاب کنید:": [
 "handlers_vpn.py:vpn_renew",
 "msg",
-371
+380
 ],
 "تمدید خودکار برای این سرویس در دسترس نیست.": [
 "handlers_vpn.py:vpn_auto_toggle",
 "alert",
-394
+403
 ],
 "🔁 تمدید خودکار روشن شد. {d} روز مانده به پایان، {p} تومان از کیف پول کم می‌شود؛ موجودی را نگه دارید.": [
 "handlers_vpn.py:vpn_auto_toggle",
 "alert",
-407
+416
 ],
 "تمدید خودکار خاموش شد.": [
 "handlers_vpn.py:vpn_auto_toggle",
 "alert",
-410
+419
 ],
 "بسته‌ی اضافه‌ای موجود نیست.": [
 "handlers_vpn.py:vpn_addons",
 "alert",
-456
+465
 ],
 "این امکان دیگر در دسترس نیست.": [
 "handlers_vpn.py:vpn_custom_ask",
 "alert",
-474
+483
 ],
 "لینک اشتراک موجود نیست.": [
 "handlers_vpn.py:vpn_sub_link",
 "alert",
-494
+503
 ],
 "ارسال کانفیگ برای این سرویس غیرفعال است.": [
 "handlers_vpn.py:vpn_get_configs",
 "alert",
-507
+516
 ],
 "کانفیگ مستقیمی موجود نیست؛ از لینک اشتراک استفاده کنید.": [
 "handlers_vpn.py:vpn_get_configs",
 "alert",
-516
+525
 ],
 "تغییر یادداشت برای این سرویس فعال نیست.": [
 "handlers_vpn.py:vpn_note_set",
 "msg",
-582
+591
 ],
 "فقط آیدی عددی بفرستید.": [
 "handlers_vpn.py:vpn_transfer_target",
 "msg",
-606
+615
 ],
 "کاربر مقصد پیدا نشد (او باید قبلاً ربات را استارت کرده باشد).": [
 "handlers_vpn.py:vpn_transfer_target",
 "msg",
-611
+620
 ],
 "✅ سرویس منتقل شد.": [
 "handlers_vpn.py:vpn_transfer_do",
 "msg",
-627
+636
 ],
 "تغییر لوکیشن برای این سرویس فعال نیست.": [
 "handlers_vpn.py:vpn_move_list",
 "alert",
-679
+688
 ],
 "لوکیشن جدید را انتخاب کنید. حجم و زمان باقی‌مانده‌ی شما همان‌طور که هست منتقل می‌شود.": [
 "handlers_vpn.py:vpn_move_list",
 "msg",
-683
+692
 ],
 "این لوکیشن در دسترس نیست.": [
 "handlers_vpn.py:vpn_move_confirm",
 "alert",
-697
+706
 ],
 "لینک اشتراک قبلی بعد از انتقال کار نمی‌کند و لینک جدید برای شما ارسال می‌شود. ادامه می‌دهید؟": [
 "handlers_vpn.py:vpn_move_confirm",
 "msg",
-707
+716
 ],
 "نماینده پیدا نشد.": [
 "handlers_vpn.py:_own_agent",
 "alert",
-749
+758
 ],
 "🧑‍💼 <b>خرید پنل نمایندگی</b>": [
 "handlers_vpn.py:_agent_screen",
 "msg",
-762
+771
 ],
 "فروش پنل نمایندگی فعال نیست.": [
 "handlers_vpn.py:agent_home",
 "alert",
-784
+795
 ],
 "مقدار خارج از بازه است؛ حداقل {a} و حداکثر {b} مجاز است.": [
 "handlers_vpn.py:agent_cv_amount",
 "msg",
-851
+862
 ],
 "این پلن دیگر در دسترس نیست.": [
 "handlers_vpn.py:agent_pick",
 "msg",
-879
+890
 ],
 "🛒 خرید پنل نمایندگی": [
 "handlers_vpn.py:_agent_list",
 "btn",
-919
+930
 ],
 "انتقال این پنل نمایندگی ممکن نیست.": [
 "handlers_vpn.py:agent_transfer_ask",
 "alert",
-950
+961
 ],
 "✅ پنل نمایندگی منتقل شد.": [
 "handlers_vpn.py:agent_transfer_do",
 "msg",
-984
+995
 ],
 "تغییر لوکیشن برای این پنل نمایندگی فعال نیست.": [
 "handlers_vpn.py:agent_move_list",
 "alert",
-995
+1006
 ],
 "لوکیشن جدید پنل نمایندگی را انتخاب کنید. حجم و زمان باقی‌مانده‌ی شما همان‌طور که هست منتقل می‌شود.": [
 "handlers_vpn.py:agent_move_list",
 "msg",
-999
+1010
 ],
 "آدرس و رمز پنل نمایندگی شما عوض می‌شود. کاربرانی که قبلاً داخل پنل قبلی ساخته‌اید خودکار منتقل نمی‌شوند و باید برای آن‌ها با پشتیبانی هماهنگ کنید. ادامه می‌دهید؟": [
 "handlers_vpn.py:agent_move_confirm",
 "msg",
-1014
+1025
 ],
 "تمدید خودکار برای این پنل در دسترس نیست.": [
 "handlers_vpn.py:agent_auto_toggle",
 "alert",
-1104
+1115
 ],
 "پلنی برای تمدید موجود نیست.": [
 "handlers_vpn.py:agent_quick_renew",
 "alert",
-1130
+1141
 ],
 "🔄 <b>تمدید پنل نمایندگی</b> {n}\n\nآیا مایل به تمدید پنل خود هستید؟\n📦 حجم: {g}\n⏳ مدت: {d}\n💰 مبلغ: {p} تومان": [
 "handlers_vpn.py:agent_renew",
 "msg",
-1245
+1256
 ],
 "🛡 پلن مناسب خود را انتخاب کنید": [
 "handlers_vpn.py:_show_plans",
 "btn",
-87
+96
 ],
 "💲 قیمت": [
 "handlers_vpn.py:_show_plans",
 "btn",
-88
+97
 ],
 "📊 مشخصات": [
 "handlers_vpn.py:_show_plans",
 "btn",
-88
+97
 ],
 "دسته‌بندی مورد نظر را انتخاب کنید:": [
 "handlers_vpn.py:vpn_home",
 "msg",
-122
+131
 ],
 "نام کاربری دلخواه برای سرویس را بفرستید (۳ تا ۲۴ حرف کوچک انگلیسی، عدد یا _). برای انصراف /start:": [
 "handlers_vpn.py:vpn_pick",
 "msg",
-173
+182
 ],
 "ارتباط با سرور برقرار نشد؛ کمی بعد دوباره تلاش کنید.": [
 "handlers_vpn.py:vpn_refresh",
 "alert",
-296
+305
 ],
 "🔄 تمدید سرویس {n}": [
 "handlers_vpn.py:vpn_renew",
 "msg",
-371
+380
 ],
 "✏️ حجم اضافه دلخواه": [
 "handlers_vpn.py:vpn_addons",
 "btn",
-459
+468
 ],
 "✏️ زمان اضافه دلخواه": [
 "handlers_vpn.py:vpn_addons",
 "btn",
-459
+468
 ],
 "یکی را انتخاب کنید:": [
 "handlers_vpn.py:vpn_addons",
 "msg",
-462
+471
 ],
 "🔗 لینک اشتراک (روی آن بزنید تا کپی شود):": [
 "handlers_vpn.py:vpn_sub_link",
 "msg",
-497
+506
 ],
 "📍 <b>تغییر لوکیشن</b>": [
 "handlers_vpn.py:vpn_move_list",
 "msg",
-683
+692
 ],
 "➕ حجم دلخواه": [
 "handlers_vpn.py:_agent_screen",
 "btn",
-776
+787
 ],
 "فقط یک عدد معتبر بفرستید.": [
 "handlers_vpn.py:agent_cv_amount",
 "msg",
-847
+858
 ],
 "هنوز پنل نمایندگی ندارید.": [
 "handlers_vpn.py:_agent_list",
 "msg",
-915
+926
 ],
 "📍 انتقال به «{p}»": [
 "handlers_vpn.py:agent_move_confirm",
 "msg",
-1014
+1025
 ],
 "📋 کپی نام کاربری": [
 "handlers_vpn.py:agent_web_login",
 "btn",
-1067
+1078
 ],
 "📋 کپی رمز": [
 "handlers_vpn.py:agent_web_login",
 "btn",
-1068
+1079
 ],
 "🔙 انتخاب لوکیشن/پنل": [
 "handlers_vpn.py:_show_plans",
 "btn",
-99
+108
 ],
 "➕ بسته‌ی اضافه برای {n}": [
 "handlers_vpn.py:vpn_addons",
 "msg",
-462
+471
 ],
 "زمان باقی‌مانده: {t}": [
 "handlers_vpn.py:vpn_move_confirm",
 "msg",
-706
+715
 ],
 "🧑‍💼 پلن پنل نمایندگی را انتخاب کنید": [
 "handlers_vpn.py:_agent_screen",
 "btn",
-770
+779
 ],
 "📊 حجم": [
 "handlers_vpn.py:_agent_screen",
 "btn",
-771
+780
 ],
 "🌐 باز کردن پنل": [
 "handlers_vpn.py:agent_web_login",
 "btn",
-1066
+1077
 ],
 "ℹ️ این حجم روی حجم فعلی پنل شما اضافه می‌شود و مصرف قبلی صفر نمی‌شود.": [
 "handlers_vpn.py:agent_renew",
 "msg",
-1246
+1257
 ],
 "📦 سایر پلن‌ها": [
 "handlers_vpn.py:vpn_home",
 "btn",
-119
+128
 ],
 "استفاده شده": [
 "handlers_vpn.py:vpn_tests",
 "btn",
-227
+236
 ],
 "✅ بله، لینک جدید": [
 "handlers_vpn.py:vpn_revoke_ask",
 "btn",
-331
+340
 ],
 "✅ بله، منتقل کن": [
 "handlers_vpn.py:vpn_transfer_target",
 "btn",
-614
+623
 ],
 "✅ بله، بازگشت وجه": [
 "handlers_vpn.py:vpn_refund_ask",
 "btn",
-640
+649
 ],
 "✅ بله، حذف": [
 "handlers_vpn.py:vpn_delete_ask",
 "btn",
-659
+668
 ],
 "حجم باقی‌مانده: {v}": [
 "handlers_vpn.py:vpn_move_confirm",
 "msg",
-706
+715
 ],
 "✅ بله، رمز جدید": [
 "handlers_vpn.py:agent_pw_ask",
 "btn",
-1080
+1091
 ],
 "✅ تایید": [
 "handlers_vpn.py:agent_renew",
 "btn",
-1247
+1258
 ],
 "⛔ حساب شما مسدود شده است.": [
 "middlewares.py:__call__",

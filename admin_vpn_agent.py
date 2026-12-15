@@ -10,7 +10,7 @@ from aiogram.types import CallbackQuery, Message
 from admin_common import TXT, back_row, make_router, view
 from admin_vpn import _num, _ask_kb
 from service import Shop
-from premium_text import split_title
+from premium_text import check_html, safe_html, split_title, to_html
 from ui import btn, esc, fmt, ikb
 from vpn_service import bar, days_left, fmt_gb
 
@@ -31,8 +31,9 @@ STEP = {
     "service_ids": ("نماینده به کدام سرویس‌ها دسترسی داشته باشد؟ شماره‌ی سرویس‌ها را بفرستید؛ چند تا را با کاما جدا کنید. برای همه‌ی سرویس‌ها فقط «-» بفرستید.", "opt"),
     "price": ("قیمت فروش این پلن چند تومان باشد؟", "int"),
     "cost": ("هزینه‌ی تمام‌شده برای شما (تومان، برای محاسبه‌ی سود؛ ۰ = نامشخص):", "int"),
+    "note": ("یادداشت پلن را بفرستید؛ در لیست و پیش‌فاکتور خریدار نشان داده می‌شود (ایموجی پریمیوم پشتیبانی می‌شود). برای نداشتن یادداشت «-» بفرستید.", "note"),
 }
-EDITABLE = ("title", "days", "traffic_gb", "max_users", "price")
+EDITABLE = ("title", "days", "traffic_gb", "max_users", "price", "note")
 CUSTOM_FIELDS = ("custom_gb_price", "custom_gb_min", "custom_gb_max", "custom_days_price", "custom_days_min", "custom_days_max")
 STEP.update({
     "custom_gb_price": ("قیمت هر گیگابایت حجم اضافه (تومان):", "int"),
@@ -54,7 +55,7 @@ def steps_for(ptype: str) -> list[str]:
         s += ["traffic_gb", "max_users", "role_id"]
     elif ptype == "marzneshin":
         s += ["service_ids"]
-    return s + ["price"]
+    return s + ["price", "note"]
 
 
 def plan_card(p) -> str:
@@ -66,7 +67,8 @@ def plan_card(p) -> str:
         extra = [f"سرویس‌ها: {esc(p['service_ids']) or 'همه'}"]
     return (f"🧑‍💼 <b>{esc(p['title'])}</b> — {'✅ فعال' if p['active'] else '⚫️ غیرفعال'}\nپنل: {esc(p['panel_name'])} ({p['panel_type']})\n"
             f"مدت: {p['days'] or '∞'} روز" + ("\n" + " | ".join(extra) if extra else "") +
-            f"\nقیمت: {fmt(p['price'])} تومان\nحجم/زمان اضافه: {'✅ روشن' if p.get('addon_on', 1) else '⛔ خاموش'}")
+            f"\nقیمت: {fmt(p['price'])} تومان\nحجم/زمان اضافه: {'✅ روشن' if p.get('addon_on', 1) else '⛔ خاموش'}"
+            + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else ""))
 
 
 # ============================================================ پلن‌ها
@@ -91,8 +93,8 @@ async def cb_plan(cb: CallbackQuery, shop: Shop):
             [btn("➕ حجم/زمان اضافه: " + ("روشن ✅" if p.get("addon_on", 1) else "خاموش ⛔"), f"adm:vpn:agpo:{pid}", role="action"),
              btn("📦 بسته‌های افزودنی", f"adm:vpn:agao:{pid}", role="admin")],
             [btn("✏️ حجم/زمان دلخواه", f"adm:vpn:agco:{pid}", role="admin"), btn("🎨 رنگ و ایموجی دکمه‌ها", f"adm:vpn:pb:a:{pid}", role="admin")]]
-    fields = [f for f in EDITABLE if f in ("title", "days", "price") or (f in ("traffic_gb", "max_users") and p["panel_type"] == "pasarguard")]
-    lab = {"title": "عنوان", "days": "روز", "price": "قیمت", "traffic_gb": "حجم", "max_users": "سقف کاربر"}
+    fields = [f for f in EDITABLE if f in ("title", "days", "price", "note") or (f in ("traffic_gb", "max_users") and p["panel_type"] == "pasarguard")]
+    lab = {"title": "عنوان", "days": "روز", "price": "قیمت", "note": "یادداشت", "traffic_gb": "حجم", "max_users": "سقف کاربر"}
     btns = [btn(f"✏️ {lab[f]}", f"adm:vpn:agpe:{pid}:{f}", role="admin") for f in fields]
     rows += [btns[i:i + 2] for i in range(0, len(btns), 2)]
     rows.append(back_row("adm:vpn:agp"))
@@ -294,6 +296,15 @@ async def cb_plan_edit(cb: CallbackQuery, state: FSMContext):
 
 def _val(key, text):
     kind = STEP[key][1]
+    if kind == "note":                          # یادداشت HTML است (ایموجی پریمیوم ← <tg-emoji>)
+        v = (text or "").strip()
+        if v == "-":
+            return ""
+        if len(v) > 600:
+            raise ValueError("یادداشت خیلی بلند است (حداکثر ۶۰۰ حرف، با تگ ایموجی پریمیوم).")
+        if check_html(v):
+            raise ValueError("HTML یادداشت معتبر نیست: " + check_html(v))
+        return v
     if kind == "opt":
         t = (text or "").strip()
         return "" if t in ("-", "") else t.replace(" ", "")[:120]
@@ -309,6 +320,8 @@ async def wiz_text(m: Message, shop: Shop, state: FSMContext):
         try:
             if d["field"] == "title":
                 text_in, eid = split_title(m.text, m.entities)   # ایموجی پریمیوم عنوان ← آیکون دکمه
+            elif d["field"] == "note":
+                text_in = to_html(m.text, m.entities)
             else:
                 text_in = m.text
             v = _val(d["field"], text_in)
@@ -355,6 +368,8 @@ async def wiz_text(m: Message, shop: Shop, state: FSMContext):
         try:
             if key == "title":
                 text_in, eid = split_title(m.text, m.entities)
+            elif key == "note":
+                text_in = to_html(m.text, m.entities)
             else:
                 text_in = m.text
             v = _val(key, text_in)

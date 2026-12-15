@@ -45,6 +45,15 @@ def _plan_label(p, tr, price) -> str:
 async def _plan_extra(shop: Shop, tr, o) -> str:
     """مشخصات (حجم/مدت) و یادداشت پلن برای پیش‌فاکتور خرید سرویس جدید."""
     parts = (o.get("ref") or "").split(":")
+    if o["kind"] == "vpn" and len(parts) >= 3 and parts[:2] == ["vpn", "agent"] and parts[2].isdigit():      # پلن نمایندگی
+        ap = await shop.db.get_agent_plan(int(parts[2]))
+        if not ap:
+            return ""
+        from vpn_agent import plan_features
+        lines = ["• " + x for x in plan_features(ap, tr)]
+        if ap.get("note"):
+            lines.append(safe_html(ap["note"]))
+        return "\n".join(lines)
     if o["kind"] != "vpn" or len(parts) < 3 or parts[:2] != ["vpn", "new"] or not parts[2].isdigit():
         return ""
     p = await shop.db.get_vpn_plan(int(parts[2]))
@@ -753,7 +762,7 @@ async def _own_agent(cb: CallbackQuery, shop: Shop, tr, aid):
 
 def _agent_plan_text(p, tr, price) -> str:
     from vpn_agent import plan_features
-    return f"🧑‍💼 <b>{esc(p['title'])}</b>\n" + "\n".join("• " + x for x in plan_features(p, tr)) + (f"\n{esc(p['note'])}" if p.get("note") else "") + \
+    return f"🧑‍💼 <b>{esc(p['title'])}</b>\n" + "\n".join("• " + x for x in plan_features(p, tr)) + (f"\n{safe_html(p['note'])}" if p.get("note") else "") + \
         f"\n💰 {fmt(price)} {tr('تومان')}"
 
 
@@ -768,10 +777,12 @@ async def _agent_screen(cb: CallbackQuery, shop: Shop, tr, plans, u, title="", c
             rows.append([btn(f"{tr('📦 سایر پلن‌ها')} ({other})", "vpn:agct:0", role="action")])
     elif plans:
         rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), noop + ":ah", role="confirm")])
-        rows.append([btn(tr("📊 حجم"), noop + ":as", role="back"), btn(tr("💲 قیمت"), noop + ":ap", role="back")])
+        rows.append([btn(tr("💲 قیمت"), noop + ":ap", role="back"), btn(tr("📊 حجم"), noop + ":as", role="back")])
+    name_only = (shop.s.get("vpn_plan_label") or "name") == "name"
     for p in ([] if cats else plans[:40]):
         gb = tr("نامحدود") if not p["traffic_gb"] else ltr(f"{p['traffic_gb']:g}GB")
-        rows.append([btn(gb, f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "s")), btn(f"{fmt(p['user_price'])} {tr('تومان')}", f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "p"))])
+        label = p["title"] if name_only and (p["title"] or "").strip() else gb     # نام/توضیح خود ادمین؛ بدون آن همان حجم
+        rows.append([btn(f"{fmt(p['user_price'])} {tr('تومان')}", f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "p")), btn(label, f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "s"))])
     if cv:
         rows.append([btn(tr("➕ حجم دلخواه"), "vpn:agc", role="action"), btn(f"{fmt(shop._personal(cv['price'], u))} {tr('تومان')}", "vpn:agc", role="action")])
     rows.append([btn(tr("🔙 دسته‌بندی‌ها") if title else tr("🔙 منوی اصلی"), "vpn:agh" if title else "menu", role="back")])
