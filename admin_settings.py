@@ -926,6 +926,18 @@ def _cat(shop: Shop, scope: str):
     return [(i, c) for i, c in enumerate(shop.button_catalog()) if c["scope"] == scope]
 
 
+# دکمه‌هایی که متن یکسان ولی جای متفاوت دارند (خرید VPN / خرید پنل نمایندگی)؛ در فهرست کنار نامشان می‌آید تا قاطی نشوند
+KEY_HINT = {"vpn:agnoop:vh": "VPN", "vpn:agnoop:vs": "VPN", "vpn:agnoop:vp": "VPN",
+            "vpn:agnoop:ah": "نمایندگی", "vpn:agnoop:as": "نمایندگی", "vpn:agnoop:ap": "نمایندگی", "vpn:agc": "نمایندگی", "vpn:agcp": "نمایندگی"}
+KEY_NAME = {"vpn:agcp": "💲 قیمت حجم دلخواه"}
+
+
+def _bk_label(c) -> str:
+    name = c["text"] or KEY_NAME.get(c["key"]) or c["key"]
+    h = KEY_HINT.get(c["key"])
+    return f"{name} · {h}" if h else name
+
+
 def _bk_mark(shop: Shop, key: str) -> str:
     o = shop.button_overrides().get(key)
     if not o:
@@ -941,7 +953,7 @@ async def all_buttons_view(shop: Shop, scope: str, page: int):
     kb = []
     for i, c in items[page * BAPAGE:(page + 1) * BAPAGE]:
         mark = _bk_mark(shop, c["key"])
-        kb.append([btn(f"{mark + ' ' if mark else ''}{short(c['text'] or c['key'], 26)}", f"adm:bk:{i}", style="")])
+        kb.append([btn(f"{mark + ' ' if mark else ''}{short(_bk_label(c), 30)}", f"adm:bk:{i}", style="")])
     nav = []
     if page > 0:
         nav.append(btn("◀️", f"adm:ba:{scope}:{page - 1}", role="nav"))

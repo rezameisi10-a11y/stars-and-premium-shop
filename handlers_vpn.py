@@ -769,22 +769,21 @@ def _agent_plan_text(p, tr, price) -> str:
 async def _agent_screen(cb: CallbackQuery, shop: Shop, tr, plans, u, title="", cats=None, other=0, show_cv=True):
     cv = await shop.vpn.agents.cv_cfg() if show_cv else None
     head = tr("🧑‍💼 <b>خرید پنل نمایندگی</b>") + (f" — <b>{esc(title)}</b>" if title else "") + "\n" + (tr("پلن مورد نظر را انتخاب کنید؛ پس از پرداخت، پنل شما خودکار ساخته و اطلاعات ورود ارسال می‌شود.") if plans or cats or cv else tr("در حال حاضر پلنی برای فروش موجود نیست."))
-    noop = "vpn:agnoop"
     rows = []
     if cats:
         rows = [[btn(f"{c['title']} ({c['count']})", f"vpn:agct:{c['id']}", role="action", **cat_btn_kw(c))] for c in cats]
         if other:
             rows.append([btn(f"{tr('📦 سایر پلن‌ها')} ({other})", "vpn:agct:0", role="action")])
     elif plans:
-        rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), noop + ":ah", role="confirm")])
-        rows.append([btn(tr("💲 قیمت"), noop + ":ap", role="back"), btn(tr("📊 حجم"), noop + ":as", role="back")])
+        rows.append([btn(tr("🧑‍💼 پلن پنل نمایندگی را انتخاب کنید"), "vpn:agnoop:ah", role="confirm")])
+        rows.append([btn(tr("💲 قیمت"), "vpn:agnoop:ap", role="back"), btn(tr("📊 حجم"), "vpn:agnoop:as", role="back")])
     name_only = (shop.s.get("vpn_plan_label") or "name") == "name"
     for p in ([] if cats else plans[:40]):
         gb = tr("نامحدود") if not p["traffic_gb"] else ltr(f"{p['traffic_gb']:g}GB")
         label = p["title"] if name_only and (p["title"] or "").strip() else gb     # نام/توضیح خود ادمین؛ بدون آن همان حجم
         rows.append([btn(f"{fmt(p['user_price'])} {tr('تومان')}", f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "p")), btn(label, f"vpn:agp:{p['id']}", role="action", **plan_btn_kw(p, "s"))])
     if cv:
-        rows.append([btn(tr("➕ حجم دلخواه"), "vpn:agc", role="action"), btn(f"{fmt(shop._personal(cv['price'], u))} {tr('تومان')}", "vpn:agc", role="action")])
+        rows.append([btn(f"{fmt(shop._personal(cv['price'], u))} {tr('تومان')}", "vpn:agcp", role="action"), btn(tr("➕ حجم دلخواه"), "vpn:agc", role="action")])   # قیمت | حجم دلخواه؛ دو کلید جدا برای شخصی‌سازی
     rows.append([btn(tr("🔙 دسته‌بندی‌ها") if title else tr("🔙 منوی اصلی"), "vpn:agh" if title else "menu", role="back")])
     await cb.message.answer(head, reply_markup=ikb(rows))
 
@@ -823,7 +822,7 @@ async def agent_noop(cb: CallbackQuery):
     await cb.answer()
 
 
-@router.callback_query(F.data == "vpn:agc")
+@router.callback_query(F.data.in_({"vpn:agc", "vpn:agcp"}))
 async def agent_cv_start(cb: CallbackQuery, shop: Shop, state: FSMContext, tr):
     cv = await shop.vpn.agents.cv_cfg()
     if not cv:

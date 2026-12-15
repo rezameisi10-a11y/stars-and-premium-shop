@@ -1394,7 +1394,7 @@ SECTIONS = {
 "نام کاربری ادمین پنل را به‌صورت انگلیسی بفرستید (حداقل ۴ حرف؛ حروف کوچک انگلیسی، عدد یا _ ، حداکثر ۴۰). برای انصراف /start:": [
 "handlers_vpn.py:_ask_text",
 "msg",
-875
+874
 ],
 "نامحدود": [
 "handlers_vpn.py:_plan_label",
@@ -1429,7 +1429,7 @@ SECTIONS = {
 "یک پیشوند برای نام کاربری ادمین پنل به‌صورت انگلیسی بفرستید (حداقل ۴ حرف، حداکثر ۳۰؛ حروف کوچک انگلیسی، عدد یا _ ). چند نویسه‌ی تصادفی بعدش اضافه می‌شود. برای انصراف /start:": [
 "handlers_vpn.py:_ask_text",
 "msg",
-874
+873
 ],
 "❌ ناموجود": [
 "handlers_vpn.py:_show_plans",
@@ -1529,47 +1529,47 @@ SECTIONS = {
 "➕ <b>خرید پنل نمایندگی با حجم دلخواه</b>\nحداقل حجم: {a} گیگابایت\nحداکثر حجم: {b} گیگابایت\nقیمت هر گیگابایت: {p} تومان\n\nحجم دلخواه را (فقط عدد، به گیگابایت) بفرستید.": [
 "handlers_vpn.py:agent_cv_start",
 "msg",
-834
+833
 ],
 "🗂 <b>پنل‌های نمایندگی شما</b>": [
 "handlers_vpn.py:_agent_list",
 "msg",
-931
+930
 ],
 "⚠️ پنل نمایندگی {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.": [
 "handlers_vpn.py:agent_transfer_target",
 "msg",
-981
+980
 ],
 "🚚 یک پنل نمایندگی به حساب شما منتقل شد: <code>{n}</code>. از بخش پنل‌های نمایندگی من ببینید.": [
 "handlers_vpn.py:agent_transfer_do",
 "msg",
-994
+993
 ],
 "ورود به وب‌پنل": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1073
+1072
 ],
 "لینک": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1074
+1073
 ],
 "نام کاربری": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1075
+1074
 ],
 "رمز عبور": [
 "handlers_vpn.py:agent_web_login",
 "msg",
-1076
+1075
 ],
 "⚠️ رمز فعلی پنل تغییر می‌کند و رمز جدید برای شما ارسال می‌شود. ادامه می‌دهید؟": [
 "handlers_vpn.py:agent_pw_ask",
 "msg",
-1090
+1089
 ],
 "سرویس پیدا نشد.": [
 "handlers_vpn.py:_own",
@@ -1754,62 +1754,62 @@ SECTIONS = {
 "فروش پنل نمایندگی فعال نیست.": [
 "handlers_vpn.py:agent_home",
 "alert",
-795
+794
 ],
 "مقدار خارج از بازه است؛ حداقل {a} و حداکثر {b} مجاز است.": [
 "handlers_vpn.py:agent_cv_amount",
 "msg",
-862
+861
 ],
 "این پلن دیگر در دسترس نیست.": [
 "handlers_vpn.py:agent_pick",
 "msg",
-890
+889
 ],
 "🛒 خرید پنل نمایندگی": [
 "handlers_vpn.py:_agent_list",
 "btn",
-930
+929
 ],
 "انتقال این پنل نمایندگی ممکن نیست.": [
 "handlers_vpn.py:agent_transfer_ask",
 "alert",
-961
+960
 ],
 "✅ پنل نمایندگی منتقل شد.": [
 "handlers_vpn.py:agent_transfer_do",
 "msg",
-995
+994
 ],
 "تغییر لوکیشن برای این پنل نمایندگی فعال نیست.": [
 "handlers_vpn.py:agent_move_list",
 "alert",
-1006
+1005
 ],
 "لوکیشن جدید پنل نمایندگی را انتخاب کنید. حجم و زمان باقی‌مانده‌ی شما همان‌طور که هست منتقل می‌شود.": [
 "handlers_vpn.py:agent_move_list",
 "msg",
-1010
+1009
 ],
 "آدرس و رمز پنل نمایندگی شما عوض می‌شود. کاربرانی که قبلاً داخل پنل قبلی ساخته‌اید خودکار منتقل نمی‌شوند و باید برای آن‌ها با پشتیبانی هماهنگ کنید. ادامه می‌دهید؟": [
 "handlers_vpn.py:agent_move_confirm",
 "msg",
-1025
+1024
 ],
 "تمدید خودکار برای این پنل در دسترس نیست.": [
 "handlers_vpn.py:agent_auto_toggle",
 "alert",
-1115
+1114
 ],
 "پلنی برای تمدید موجود نیست.": [
 "handlers_vpn.py:agent_quick_renew",
 "alert",
-1141
+1140
 ],
 "🔄 <b>تمدید پنل نمایندگی</b> {n}\n\nآیا مایل به تمدید پنل خود هستید؟\n📦 حجم: {g}\n⏳ مدت: {d}\n💰 مبلغ: {p} تومان": [
 "handlers_vpn.py:agent_renew",
 "msg",
-1256
+1255
 ],
 "🛡 پلن مناسب خود را انتخاب کنید": [
 "handlers_vpn.py:_show_plans",
@@ -1874,32 +1874,32 @@ SECTIONS = {
 "➕ حجم دلخواه": [
 "handlers_vpn.py:_agent_screen",
 "btn",
-787
+786
 ],
 "فقط یک عدد معتبر بفرستید.": [
 "handlers_vpn.py:agent_cv_amount",
 "msg",
-858
+857
 ],
 "هنوز پنل نمایندگی ندارید.": [
 "handlers_vpn.py:_agent_list",
 "msg",
-926
+925
 ],
 "📍 انتقال به «{p}»": [
 "handlers_vpn.py:agent_move_confirm",
 "msg",
-1025
+1024
 ],
 "📋 کپی نام کاربری": [
 "handlers_vpn.py:agent_web_login",
 "btn",
-1078
+1077
 ],
 "📋 کپی رمز": [
 "handlers_vpn.py:agent_web_login",
 "btn",
-1079
+1078
 ],
 "🔙 انتخاب لوکیشن/پنل": [
 "handlers_vpn.py:_show_plans",
@@ -1919,22 +1919,22 @@ SECTIONS = {
 "🧑‍💼 پلن پنل نمایندگی را انتخاب کنید": [
 "handlers_vpn.py:_agent_screen",
 "btn",
-779
+778
 ],
 "📊 حجم": [
 "handlers_vpn.py:_agent_screen",
 "btn",
-780
+779
 ],
 "🌐 باز کردن پنل": [
 "handlers_vpn.py:agent_web_login",
 "btn",
-1077
+1076
 ],
 "ℹ️ این حجم روی حجم فعلی پنل شما اضافه می‌شود و مصرف قبلی صفر نمی‌شود.": [
 "handlers_vpn.py:agent_renew",
 "msg",
-1257
+1256
 ],
 "📦 سایر پلن‌ها": [
 "handlers_vpn.py:vpn_home",
@@ -1974,12 +1974,12 @@ SECTIONS = {
 "✅ بله، رمز جدید": [
 "handlers_vpn.py:agent_pw_ask",
 "btn",
-1091
+1090
 ],
 "✅ تایید": [
 "handlers_vpn.py:agent_renew",
 "btn",
-1258
+1257
 ],
 "⛔ حساب شما مسدود شده است.": [
 "middlewares.py:__call__",

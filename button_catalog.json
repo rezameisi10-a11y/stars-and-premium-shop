@@ -230,6 +230,12 @@
  {
   "key": "vpn:agc",
   "text": "➕ حجم دلخواه",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agcp",
+  "text": "",
   "dyn": true,
   "scope": "user"
  },
@@ -267,6 +273,24 @@
   "key": "vpn:agnoop",
   "text": "",
   "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop:ah",
+  "text": "🧑‍💼 پلن پنل نمایندگی را انتخاب کنید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop:ap",
+  "text": "💲 قیمت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agnoop:as",
+  "text": "📊 حجم",
+  "dyn": false,
   "scope": "user"
  },
  {
