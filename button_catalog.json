@@ -1254,12 +1254,6 @@
   "scope": "admin"
  },
  {
-  "key": "adm:ucd",
-  "text": "🏷 فعال‌سازی کد",
-  "dyn": false,
-  "scope": "admin"
- },
- {
   "key": "adm:ul",
   "text": "◀️",
   "dyn": true,
@@ -1296,6 +1290,18 @@
   "scope": "admin"
  },
  {
+  "key": "adm:uos",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:uov",
+  "text": "#",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
   "key": "adm:up",
   "text": "💳 پرداخت‌ها",
   "dyn": false,
@@ -1310,6 +1316,12 @@
  {
   "key": "adm:upd",
   "text": "🎁 تخفیف شخصی ٪",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:upx",
+  "text": "🚫 لغو تخفیف شخصی",
   "dyn": false,
   "scope": "admin"
  },
@@ -2287,7 +2299,7 @@
  },
  {
   "key": "adm:xt:s",
-  "text": "🔎 جستجوی دیگر",
+  "text": "🔎 ویرایش متن و دکمه (جستجو)",
   "dyn": false,
   "scope": "admin"
  },

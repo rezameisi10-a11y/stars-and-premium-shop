@@ -841,7 +841,7 @@ async def xt_list_card(shop: Shop, q: str, page: int):
     if nav:
         kb.append(nav)
     kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
-    kb.append(back_row("adm:home"))
+    kb.append(back_row("adm:btn"))
     cnt = {k: sum(1 for x in items if x[0] == k) for k in "mkt"}
     warn = "" if src_list("bot") else "\n⚠️ فهرست متن‌های ربات خالی است (فایل locales/_source.bot.json روی سرور پیدا نشد)؛ فقط دکمه‌ها جستجو می‌شوند."
     text = (f"🔎 <b>ویرایش متن و دکمه</b>\nجستجو: <code>{esc(q)}</code> — {len(items)} مورد "
@@ -914,7 +914,7 @@ async def xt_section_card(shop: Shop, idx: int, page: int):
     if nav:
         kb.append(nav)
     kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
-    kb.append(back_row("adm:home"))
+    kb.append(back_row("adm:btn"))
     return (f"📂 <b>متن‌های این صفحه</b> — {len(mem)} بخش، به ترتیب نمایش در ربات\n"
             "شماره‌ی هر بخش را بزنید تا متنش را ببینید و ویرایش کنید (ایموجی پریمیوم هم همان‌جا).\n"
             "💎 = ایموجی پریمیوم دارد | 🏷 متن دکمه | 🔔 هشدار کوچک (فقط متن ساده) | {n} و مانند آن در ربات عدد/اسم می‌شود.\n\n"

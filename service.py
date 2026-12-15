@@ -1671,15 +1671,24 @@ class Shop:
         why = f"admin:{actor}" + (f" {reason}" if reason else "")
         if op == "add":
             await self.db.add_balance(uid, amount, why)
-            await self.say(uid, "➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.", amount=fmt(amount))
+            if reason:
+                await self.say(uid, "➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.\n📝 دلیل: {r}", amount=fmt(amount), r=esc(reason))
+            else:
+                await self.say(uid, "➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.", amount=fmt(amount))
         elif op == "sub":
             if not await self.db.deduct_balance(uid, amount, why):
                 return False, NW_("موجودی کاربر کافی نیست.")
-            await self.say(uid, "➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.", amount=fmt(amount))
+            if reason:
+                await self.say(uid, "➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.\n📝 دلیل: {r}", amount=fmt(amount), r=esc(reason))
+            else:
+                await self.say(uid, "➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.", amount=fmt(amount))
         elif op == "set":
             delta = await self.db.set_balance_exact(uid, amount, why)
             if delta:
-                await self.say(uid, "👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.", amount=fmt(amount))
+                if reason:
+                    await self.say(uid, "👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.\n📝 دلیل: {r}", amount=fmt(amount), r=esc(reason))
+                else:
+                    await self.say(uid, "👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.", amount=fmt(amount))
         else:
             return False, NW_("عملیات نامعتبر.")
         await self.db.log(actor, "balance", f"{uid} {op} {amount} {reason}"[:200])

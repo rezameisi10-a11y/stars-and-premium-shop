@@ -609,6 +609,7 @@ async def buttons_view(shop: Shop):
         [btn("➕ دکمه‌ی جدید (لینک/متن)", "adm:badd", role="confirm")],
         [btn("🎨 رنگ و ایموجی گروه‌های دکمه", "adm:roles", role="action")],
         [btn("🧩 همه‌ی دکمه‌های ربات (جداگانه)", "adm:ba:user:0", role="action")],
+        [btn("🔎 ویرایش متن و دکمه (جستجو)", "adm:xt:s", role="action")],
         [btn(f"{'✅' if on else '⬜'} ایموجی پریمیوم روی دکمه‌ها", "adm:rem:_t", role="action")],
         [btn("♻️ بازگردانی چیدمان پیش‌فرض", "adm:breset", role="reject")],
         back_row(),

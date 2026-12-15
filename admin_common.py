@@ -65,7 +65,7 @@ PERM_MAP = [
     ("adm:stats", "stats"),
     ("adm:queue", "orders"), ("adm:retryall", "orders"), ("adm:ord:", "orders"), ("oadm:", "orders"),
     ("adm:pays", "receipts"), ("adm:rv", "receipts"), ("adm:sms", "receipts"), ("padm:", "receipts"),
-    ("adm:users", "users_view"), ("adm:ul:", "users_view"), ("adm:u:", "users_view"), ("adm:uo:", "users_view"),
+    ("adm:users", "users_view"), ("adm:ul:", "users_view"), ("adm:u:", "users_view"), ("adm:uo:", "users_view"), ("adm:uov:", "users_view"), ("adm:uos:", "users_view"), ("adm:upx:", "users_edit"),
     ("adm:up:", "users_view"), ("adm:ur:", "users_view"), ("adm:uw:", "users_view"),
     ("adm:ub:", "users_edit"), ("adm:ubr:", "users_edit"), ("adm:ubn:", "users_edit"), ("adm:um:", "users_edit"), ("adm:unb:", "users_edit"),
     ("adm:upd:", "users_edit"), ("adm:ucd:", "users_edit"), ("adm:upc:", "users_edit"), ("adm:unote:", "users_edit"),

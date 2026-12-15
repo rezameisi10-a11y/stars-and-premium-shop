@@ -1787,12 +1787,12 @@
 "پرداخت با موفقیت انجام شد ✅": [
 "service.py:zarinpal_callback",
 "msg",
-1906
+1915
 ],
 "پرداخت ناموفق بود یا لغو شد ❌": [
 "service.py:zarinpal_callback",
 "msg",
-1906
+1915
 ],
 "🎁 به ازای {n} دعوت موفق، یک سرویس هدیه برایتان ساخته شد!": [
 "service.py:_config_reward",
@@ -1849,30 +1849,25 @@
 "msg",
 1268
 ],
-"➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.": [
-"service.py:admin_adjust_balance",
-"msg",
-1674
-],
 "✅ مسدودی حساب شما برداشته شد.": [
 "service.py:admin_set_ban",
 "msg",
-1704
+1713
 ],
 "🎁 یک تخفیف اختصاصی <b>{p}٪</b> برای همه‌ی خریدهای شما فعال شد.": [
 "service.py:admin_set_personal_discount",
 "msg",
-1713
+1722
 ],
 "🏷 یک کد تخفیف اختصاصی برای شما فعال شد:\n<code>{code}</code>\nمقدار: {v}٪\nهنگام پرداخت «کد تخفیف دارم» را بزنید.": [
 "service.py:_say_code",
 "msg",
-1719
+1728
 ],
 "🏷 یک کد تخفیف اختصاصی برای شما فعال شد:\n<code>{code}</code>\nمقدار: {v} تومان\nهنگام پرداخت «کد تخفیف دارم» را بزنید.": [
 "service.py:_say_code",
 "msg",
-1722
+1731
 ],
 "📢 عضویت در کانال": [
 "service.py:join_buttons",
@@ -1949,25 +1944,30 @@
 "msg",
 1660
 ],
-"➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.": [
+"➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.\n📝 دلیل: {r}": [
 "service.py:admin_adjust_balance",
 "msg",
-1678
+1675
+],
+"➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.": [
+"service.py:admin_adjust_balance",
+"msg",
+1677
 ],
 "⛔ حساب شما مسدود شد.": [
 "service.py:admin_set_ban",
 "msg",
-1701
+1710
 ],
 "⛔ حساب شما مسدود شد.\nدلیل: {r}": [
 "service.py:admin_set_ban",
 "msg",
-1702
+1711
 ],
 "بازگشت به ربات": [
 "service.py:zarinpal_callback",
 "msg",
-1910
+1919
 ],
 "ریال": [
 "service.py:money",
@@ -2029,6 +2029,16 @@
 "msg",
 1544
 ],
+"➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.\n📝 دلیل: {r}": [
+"service.py:admin_adjust_balance",
+"msg",
+1682
+],
+"➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.": [
+"service.py:admin_adjust_balance",
+"msg",
+1684
+],
 "سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.": [
 "service.py:create_payment",
 "msg",
@@ -2048,11 +2058,6 @@
 "service.py:_copy_kb",
 "btn",
 1154
-],
-"👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.": [
-"service.py:admin_adjust_balance",
-"msg",
-1682
 ],
 "به نام: {owner}": [
 "service.py:create_payment",
@@ -2088,6 +2093,16 @@
 "service.py:_copy_kb",
 "btn",
 1153
+],
+"👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.\n📝 دلیل: {r}": [
+"service.py:admin_adjust_balance",
+"msg",
+1689
+],
+"👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.": [
+"service.py:admin_adjust_balance",
+"msg",
+1691
 ],
 "💎 دقیقاً مقدار <b>{ton}</b> TON را به آدرس زیر ارسال کنید:": [
 "service.py:create_payment",

@@ -15,7 +15,7 @@ from aiogram.types import BufferedInputFile, CallbackQuery, CopyTextButton, Inli
 
 import backup as bk
 import provider
-from admin_common import TXT, Adm, back_row, make_router, num, view, with_data
+from admin_common import TXT, Adm, back_row, make_router, num, short, view, with_data
 from apiutil import D
 from db import USER_FILTERS
 from service import KIND_FA, METHOD_FA, PAY_STATUS_FA, STATUS_FA, Shop, describe_order
@@ -62,7 +62,6 @@ def home_kb(shop: Shop, uid: int):
     add(("⚙️ تنظیمات", "adm:set", c("settings") or c("pricing")), ("🎨 دکمه‌ها و رنگ‌ها", "adm:btn", c("buttons")))
     add(("🏷 کدهای تخفیف", "adm:disc", c("discounts")), ("📢 پیام همگانی", "adm:bcast", c("broadcast")))
     add(("🌐 زبان‌ها", "adm:langs", c("languages")), ("👮 ادمین‌ها", "adm:admins", c("admins")))
-    add(("🔎 ویرایش متن و دکمه", "adm:xt:s", c("languages")))
     add(("⭐ موجودی ستاره ربات", "adm:stars", c("stars")), ("💾 بکاپ / وارد کردن", "adm:backup", c("backup")))
     add(("🛡 فروش VPN", "adm:vpn", c("vpn")), ("🖥 پنل وب", "adm:web", True))
     rows.append([btn("🔙 منوی کاربر", "menu", role="back")])
@@ -509,7 +508,7 @@ async def user_card(shop: Shop, uid, back="adm:users") -> tuple[str, object] | N
         [btn("➕ افزایش موجودی", f"adm:ub:{uid}:a", role="confirm"), btn("➖ کاهش موجودی", f"adm:ub:{uid}:s", role="reject")],
         [btn("✅ رفع مسدودی" if u["banned"] else "⛔ مسدود کردن", f"adm:ubn:{uid}", role="confirm" if u["banned"] else "reject"),
          btn("✉️ پیام", f"adm:um:{uid}", role="action")],
-        [btn("🎁 تخفیف شخصی ٪", f"adm:upd:{uid}", role="action"), btn("🏷 فعال‌سازی کد", f"adm:ucd:{uid}", role="action")],
+        [btn("🎁 تخفیف شخصی ٪", f"adm:upd:{uid}", role="action")] + ([btn("🚫 لغو تخفیف شخصی", f"adm:upx:{uid}", role="reject")] if u.get("personal_discount") else []),
         [btn("🎟 ساخت کد اختصاصی", f"adm:upc:{uid}", role="action"), btn("📝 یادداشت", f"adm:unote:{uid}", role="action")],
         [btn("🌐 زبان", f"adm:ulg:{uid}", role="admin"), btn("🤝 زیرمجموعه‌ها", f"adm:ur:{uid}", role="admin")],
         [btn("🧾 سفارش‌ها", f"adm:uo:{uid}", role="admin"), btn("💳 پرداخت‌ها", f"adm:up:{uid}", role="admin"),
@@ -554,9 +553,83 @@ async def cb_user(cb: CallbackQuery, shop: Shop):
 async def cb_user_orders(cb: CallbackQuery, shop: Shop):
     uid = int(cb.data.split(":")[2])
     rows = await shop.db.user_orders(uid, 15)
-    text = "\n".join(f"#{o['id']} | {esc(o['title'])} | {fmt(o['amount'])} ت | {STATUS_FA.get(o['status'], o['status'])}" for o in rows) or "سفارشی ندارد."
-    await cb.message.answer(f"🧾 سفارش‌های کاربر {uid}:\n\n{text}", reply_markup=ikb([back_row(f"adm:u:{uid}")]))
+    kb = [[btn(f"#{o['id']} {short(o['title'], 22)} | {fmt(o['amount'])} ت | {STATUS_FA.get(o['status'], o['status'])[:2]}", f"adm:uov:{o['id']}", role="admin")] for o in rows]
+    kb.append(back_row(f"adm:u:{uid}"))
+    await cb.message.answer(f"🧾 سفارش‌های کاربر {uid}" + (" — روی هر سفارش بزنید تا جزئیاتش و (برای سرویس/پنل) دکمه‌ی ارسال کانفیگ بیاید:" if rows else ":\n\nسفارشی ندارد."),
+                            reply_markup=ikb(kb))
     await cb.answer()
+
+
+async def _order_target(shop: Shop, o):
+    """سرویس یا پنل نمایندگی مربوط به سفارش: ('svc'|'agent', ردیف) یا None (سفارش‌های استارز/پریمیوم/گیفت چنین چیزی ندارند)."""
+    if o["kind"] != "vpn":
+        return None
+    oid = o["id"]
+    svc = await shop.db.vpn_service_by_order(oid)
+    if svc:
+        return "svc", svc
+    ag = await shop.db.agent_by_order(oid)
+    if ag:
+        return "agent", ag
+    parts = (o.get("ref") or "").split(":")          # تمدید/افزودنی: سرویس یا پنلِ همان سفارش
+    if len(parts) >= 3 and parts[2].isdigit():
+        if parts[1] in ("renew", "addon"):
+            svc = await shop.db.get_vpn_service(int(parts[2]))
+            return ("svc", svc) if svc else None
+        if parts[1] == "arenew":
+            ag = await shop.db.get_agent(int(parts[2]))
+            return ("agent", ag) if ag else None
+    return None
+
+
+@router.callback_query(F.data.startswith("adm:uov:"))
+async def cb_user_order_view(cb: CallbackQuery, shop: Shop):
+    o = await shop.db.get_order(int(cb.data.split(":")[2]))
+    if not o:
+        await cb.answer("پیدا نشد", show_alert=True)
+        return
+    text = describe_order(o)
+    kb = []
+    tgt = await _order_target(shop, o)
+    if tgt:
+        kind, row = tgt
+        if kind == "svc":
+            text += f"\n\n🛡 سرویس: <code>{esc(row['name'])}</code> · وضعیت: {esc(row['status'])}" + (f" · پنل: {esc(row.get('panel_name') or '-')}" if row.get("panel_name") else "")
+        else:
+            text += f"\n\n🧑‍💼 پنل نمایندگی: <b>{esc(row.get('title') or '-')}</b> · وضعیت: {esc(row.get('status') or '-')}"
+        kb.append([btn("📤 ارسال کانفیگ سرویس برای من" if kind == "svc" else "📤 ارسال اطلاعات پنل نمایندگی برای من", f"adm:uos:{o['id']}", role="confirm")])
+    if o["status"] in ("manual_pending", "failed", "paid"):
+        kb += list(shop.order_admin_kb(o).inline_keyboard)
+    kb.append(back_row(f"adm:uo:{o['user_id']}"))
+    await view(cb, text, ikb(kb))
+    await cb.answer()
+
+
+@router.callback_query(F.data.startswith("adm:uos:"))
+async def cb_user_order_send(cb: CallbackQuery, shop: Shop):
+    o = await shop.db.get_order(int(cb.data.split(":")[2]))
+    tgt = await _order_target(shop, o) if o else None
+    if not tgt:
+        await cb.answer("برای این سفارش سرویس یا پنلی ثبت نشده.", show_alert=True)
+        return
+    await cb.answer("در حال ارسال…")
+    try:
+        if tgt[0] == "svc":
+            await shop.vpn.send_service(cb.from_user.id, tgt[1])
+        else:
+            await shop.vpn.agents.send_agent(cb.from_user.id, tgt[1])
+    except Exception as e:  # noqa: BLE001
+        await cb.message.answer(f"❌ ارسال نشد: {esc(str(e))[:200]}")
+
+
+@router.callback_query(F.data.startswith("adm:upx:"))
+async def cb_pdisc_cancel(cb: CallbackQuery, shop: Shop):
+    uid = int(cb.data.split(":")[2])
+    ok, msg = await shop.admin_set_personal_discount(uid, 0, f"tg:{cb.from_user.id}")
+    await cb.answer(("✅ تخفیف شخصی لغو شد." if ok else "❌ " + msg), show_alert=True)
+    card = await user_card(shop, uid, _USER_BACK.get((cb.message.chat.id, uid), "adm:users"))
+    if card:
+        await view(cb, card[0], card[1])
 
 
 @router.callback_query(F.data.startswith("adm:up:"))
@@ -722,23 +795,6 @@ async def got_pdisc(m: Message, shop: Shop, state: FSMContext):
     d = await state.get_data()
     await state.clear()
     ok, msg = await shop.admin_set_personal_discount(d["uid"], v, f"tg:{m.from_user.id}")
-    await m.answer(("✅ " if ok else "❌ ") + msg)
-    await show_user(m, shop, d["uid"])
-
-
-@router.callback_query(F.data.startswith("adm:ucd:"))
-async def cb_ucode(cb: CallbackQuery, state: FSMContext):
-    await state.set_state(Adm.user_code)
-    await state.update_data(uid=int(cb.data.split(":")[2]))
-    await cb.message.answer("نام یک کد تخفیف موجود را بفرستید تا برای این کاربر فعال شود (اگر کد برای کاربران مشخصی محدود است، به او هم دسترسی داده می‌شود):")
-    await cb.answer()
-
-
-@router.message(Adm.user_code, TXT)
-async def got_ucode(m: Message, shop: Shop, state: FSMContext):
-    d = await state.get_data()
-    await state.clear()
-    ok, msg = await shop.admin_grant_code(d["uid"], m.text.strip(), f"tg:{m.from_user.id}")
     await m.answer(("✅ " if ok else "❌ ") + msg)
     await show_user(m, shop, d["uid"])
 
