@@ -782,7 +782,7 @@ class VPN:
                     raise
                 left = await self.db.vpn_stock_free(panel["id"], plan_id)
                 await self._notify_admin(f"🛡 فروش VPN (از موجودی)\nسفارش #{o['id']} | {esc(plan['title'])} | پنل: {esc(panel['name'])}\n"
-                                         f"کاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان\n📦 موجودی باقی‌مانده: {left}" + (" ⚠️ کم است!" if left <= 3 else ""))
+                                         f"کاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان\n📦 موجودی باقی‌مانده: {left}" + (" ⚠️ کم است!" if left <= 3 else "") + await self._who(o["user_id"]))
                 return
             if not existing:
                 name = await self.make_name(panel["id"], o["user_id"], asked)
@@ -805,7 +805,7 @@ class VPN:
         sid = await self._store_new(o, plan, panel, name, user, meta)
         svc = await self.db.get_vpn_service(sid)
         await self.send_service(o["user_id"], svc, new=True)
-        await self._notify_admin(f"🛡 فروش VPN\nسفارش #{o['id']} | {esc(plan['title'])}\nپنل: {esc(panel['name'])} | نام: <code>{esc(name)}</code>\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان")
+        await self._notify_admin(f"🛡 فروش VPN\nسفارش #{o['id']} | {esc(plan['title'])}\nپنل: {esc(panel['name'])} | نام: <code>{esc(name)}</code>\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان" + await self._who(o["user_id"]))
         await shop.finish_order(o["id"], f"vpn #{sid}")
 
     async def _store_new(self, o, plan, panel, name, user, meta):
@@ -854,7 +854,7 @@ class VPN:
             await self._apply_user(svc, u, sub_url=u.sub_url or svc["sub_url"], plan_id=plan_id, title=plan["title"])
         svc = await self.db.get_vpn_service(sid)
         await self.shop.say(svc["user_id"], "🔄 سرویس <code>{name}</code> تمدید شد.\n{info}", name=esc(svc["name"]), info=await self.info_line(svc, svc["user_id"]))
-        await self._notify_admin(f"🔄 تمدید VPN\nسفارش #{o['id']} | سرویس {esc(svc['name'])} | {esc(plan['title'])}\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان")
+        await self._notify_admin(f"🔄 تمدید VPN\nسفارش #{o['id']} | سرویس {esc(svc['name'])} | {esc(plan['title'])}\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان" + await self._who(o["user_id"]))
         await self.shop.finish_order(o["id"], f"renew #{sid}")
 
     async def _fulfil_addon(self, o, sid, addon_id, custom=None):
@@ -883,8 +883,24 @@ class VPN:
                 await self._apply_user(svc, u)
         svc = await self.db.get_vpn_service(sid)
         await self.shop.say(svc["user_id"], "➕ بسته‌ی اضافه روی سرویس <code>{name}</code> اعمال شد.\n{info}", name=esc(svc["name"]), info=await self.info_line(svc, svc["user_id"]))
-        await self._notify_admin(f"➕ بسته‌ی افزودنی VPN\nسفارش #{o['id']} | سرویس {esc(svc['name'])} | {esc(ad['title'])}\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان")
+        await self._notify_admin(f"➕ بسته‌ی افزودنی VPN\nسفارش #{o['id']} | سرویس {esc(svc['name'])} | {esc(ad['title'])}\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان" + await self._who(o["user_id"]))
         await self.shop.finish_order(o["id"], f"addon #{sid}")
+
+    async def _who(self, uid) -> str:
+        """خط «آیدی/نام کاربر» برای اعلان‌های ادمین (آیدی تلگرام + نام)؛ اگر کاربر پیدا نشد خالی."""
+        try:
+            u = await self.db.get_user(uid)
+        except Exception:  # noqa: BLE001
+            u = None
+        if not u:
+            return ""
+        parts = []
+        if u.get("username"):
+            parts.append("@" + esc(u["username"]))
+        name = " ".join(x for x in (u.get("first_name"), u.get("last_name")) if x)
+        if name:
+            parts.append(esc(name))
+        return ("\n🆔 آیدی: " + " · ".join(parts)) if parts else ""
 
     async def _notify_admin(self, text):
         if self._flag("vpn_notify_admin", "1"):

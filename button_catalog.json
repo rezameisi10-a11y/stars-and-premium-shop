@@ -1368,6 +1368,12 @@
   "scope": "admin"
  },
  {
+  "key": "adm:vc:ex",
+  "text": "✖️ حذف آیکون پریمیوم",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:vc:l:agent",
   "text": "",
   "dyn": true,
@@ -2049,6 +2055,12 @@
   "key": "adm:vpn:pha",
   "text": "➕ مخفی کردن برای یک کاربر",
   "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:phall",
+  "text": "",
+  "dyn": true,
   "scope": "admin"
  },
  {

@@ -7,6 +7,7 @@ from aiogram.types import CallbackQuery, Message
 
 from admin_common import TXT, back_row, make_router, view
 from service import Shop
+from premium_text import split_title
 from ui import btn, esc, ikb
 
 router = make_router()
@@ -74,7 +75,7 @@ async def cb_new(cb: CallbackQuery, state: FSMContext):
     kind = cb.data.split(":")[3]
     await state.set_state(VC.title)
     await state.update_data(kind=kind, cid=0)
-    await cb.message.answer("نام دسته‌بندی را بفرستید (مثلاً «یک ماهه»). برای انصراف /start:")
+    await cb.message.answer("نام دسته‌بندی را بفرستید (مثلاً «یک ماهه»). اگر ایموجی پریمیوم بگذارید، آیکون جلوی دکمه می‌شود. برای انصراف /start:")
     await cb.answer()
 
 
@@ -87,25 +88,25 @@ async def cb_rename(cb: CallbackQuery, shop: Shop, state: FSMContext):
         return
     await state.set_state(VC.title)
     await state.update_data(kind=c["kind"], cid=cid)
-    await cb.message.answer(f"نام جدید دسته‌ی «{esc(c['title'])}» را بفرستید. برای انصراف /start:")
+    await cb.message.answer(f"نام جدید دسته‌ی «{esc(c['title'])}» را بفرستید (ایموجی پریمیوم هم می‌توانید بگذارید؛ آیکون دکمه می‌شود). برای انصراف /start:")
     await cb.answer()
 
 
 @router.message(VC.title, TXT)
 async def got_title(m: Message, shop: Shop, state: FSMContext):
     d = await state.get_data()
-    title = m.text.strip()
+    title, eid = split_title(m.text, m.entities)          # ایموجی پریمیوم نام ← آیکون جلوی دکمه‌ی دسته
     if not title or len(title) > 40:
         await m.answer("❌ نام باید بین ۱ تا ۴۰ حرف باشد.")
         return
     await state.clear()
     if d.get("cid"):
-        await shop.db.update_cat(d["cid"], title=title)
+        await shop.db.update_cat(d["cid"], title=title, **({"emoji": eid} if eid else {}))
         cid = d["cid"]
     else:
-        cid = await shop.db.add_cat(d["kind"], title)
+        cid = await shop.db.add_cat(d["kind"], title, emoji=eid)
     await shop.db.log(f"tg:{m.from_user.id}", "vpn_cat_save", f"#{cid}")
-    await m.answer(f"✅ ذخیره شد. حالا پلن‌های این دسته را انتخاب کنید.", reply_markup=ikb([[btn("📦 انتخاب پلن‌ها", f"adm:vc:pl:{cid}", role="confirm")], back_row(f"adm:vc:l:{d['kind']}")]))
+    await m.answer("✅ ذخیره شد." + (" 🌟 ایموجی پریمیوم آیکون دکمه‌ی دسته شد." if eid else "") + " حالا پلن‌های این دسته را انتخاب کنید.", reply_markup=ikb([[btn("📦 انتخاب پلن‌ها", f"adm:vc:pl:{cid}", role="confirm")], back_row(f"adm:vc:l:{d['kind']}")]))
 
 
 async def _detail(cb, shop: Shop, cid):
@@ -114,10 +115,11 @@ async def _detail(cb, shop: Shop, cid):
         await cb.answer("پیدا نشد", show_alert=True)
         return
     n = (await shop.db.cat_plan_counts(c["kind"])).get(cid, 0)
-    text = (f"📁 <b>{esc(c['title'])}</b> — {KIND_FA[c['kind']]}\nرنگ دکمه: {STYLE_FA[c['style']]}\nوضعیت: {'✅ فعال' if c['active'] else '⛔ غیرفعال'}\nتعداد پلن: {n}")
+    text = (f"📁 <b>{esc(c['title'])}</b>{' 🌟' if c.get('emoji') else ''} — {KIND_FA[c['kind']]}\nرنگ دکمه: {STYLE_FA[c['style']]}\nوضعیت: {'✅ فعال' if c['active'] else '⛔ غیرفعال'}\nتعداد پلن: {n}")
     rows = [[btn("✏️ تغییر نام", f"adm:vc:rn:{cid}", role="admin"), btn("🎨 رنگ: " + STYLE_FA[c["style"]], f"adm:vc:cl:{cid}", role="admin")],
             [btn("📦 انتخاب پلن‌ها", f"adm:vc:pl:{cid}", role="action"), btn("⛔ غیرفعال" if c["active"] else "✅ فعال", f"adm:vc:tg:{cid}", role="admin")],
-            [btn("🗑 حذف دسته", f"adm:vc:dl:{cid}", role="reject")], back_row(f"adm:vc:l:{c['kind']}")]
+            [btn("🗑 حذف دسته", f"adm:vc:dl:{cid}", role="reject")] + ([btn("✖️ حذف آیکون پریمیوم", f"adm:vc:ex:{cid}", role="reject")] if c.get("emoji") else []),
+            back_row(f"adm:vc:l:{c['kind']}")]
     await view(cb, text, ikb(rows))
 
 
@@ -203,3 +205,11 @@ async def cb_pick_toggle(cb: CallbackQuery, shop: Shop):
         await shop.db.set_plan_cat(c["kind"], pid, 0 if p.get("cat_id") == cid else cid)
     await _pick(cb, shop, cid)
     await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^adm:vc:ex:\d+$"))
+async def cb_cat_emoji_clear(cb: CallbackQuery, shop: Shop):
+    cid = int(cb.data.split(":")[3])
+    await shop.db.update_cat(cid, emoji="")
+    await _detail(cb, shop, cid)
+    await cb.answer("آیکون برداشته شد")

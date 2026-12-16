@@ -42,107 +42,107 @@
 "به فروشگاه خدمات مجازی تلگرام خوش آمدید 🌟\nیکی از گزینه‌های زیر را انتخاب کنید.": [
 "db.py:<module>",
 "msg",
-178
+179
 ],
 "📜 <b>قوانین</b>\n۱) سفارش پس از تحویل قابل بازگشت نیست.\n۲) یوزرنیم/گیرنده را با دقت وارد کنید.\n۳) در صورت مشکل با پشتیبانی در ارتباط باشید.": [
 "db.py:<module>",
 "msg",
-179
+180
 ],
 "🛠 ربات در حال بروزرسانی است. کمی بعد دوباره تلاش کنید.": [
 "db.py:<module>",
 "msg",
-181
+182
 ],
 "برای استفاده از ربات ابتدا در کانال ما عضو شوید و سپس «بررسی عضویت» را بزنید.": [
 "db.py:<module>",
 "msg",
-182
+183
 ],
 "ممنون از خرید شما 🌟": [
 "db.py:<module>",
 "btn",
-183
+184
 ],
 "⭐ خرید استارز": [
 "db.py:<module>",
 "btn",
-197
+198
 ],
 "👑 پریمیوم": [
 "db.py:<module>",
 "btn",
-198
+199
 ],
 "🎁 گیفت تلگرام": [
 "db.py:<module>",
 "btn",
-199
+200
 ],
 "🛡 خرید VPN": [
 "db.py:<module>",
 "btn",
-200
+201
 ],
 "👛 کیف پول + شارژ": [
 "db.py:<module>",
 "btn",
-201
+202
 ],
 "🧾 سفارش‌های من": [
 "db.py:<module>",
 "btn",
-202
+203
 ],
 "🎁 اکانت تست رایگان": [
 "db.py:<module>",
 "btn",
-203
+204
 ],
 "📡 سرویس‌های VPN من": [
 "db.py:<module>",
 "btn",
-204
+205
 ],
 "🧑‍💼 خرید پنل نمایندگی": [
 "db.py:<module>",
 "btn",
-205
+206
 ],
 "🗂 پنل‌های نمایندگی من": [
 "db.py:<module>",
 "btn",
-206
+207
 ],
 "🤝 زیرمجموعه‌گیری": [
 "db.py:<module>",
 "btn",
-207
+208
 ],
 "📜 قوانین": [
 "db.py:<module>",
 "btn",
-208
+209
 ],
 "🤖 پشتیبان هوشمند": [
 "db.py:<module>",
 "btn",
-209
+210
 ],
 "☎️ پشتیبانی": [
 "db.py:<module>",
 "btn",
-210
+211
 ],
 "🌐 زبان / Language": [
 "db.py:<module>",
 "btn",
-211
+212
 ],
 "⚙️ پنل مدیریت": [
 "db.py:<module>",
 "btn",
-212
+213
 ],
 "🧾 رسیدها": [
 "groupfeed.py:<module>",
@@ -2712,32 +2712,32 @@
 "🎁 دلتنگتان شدیم! برای تمدید سرویس <code>{name}</code> یک کد تخفیف <b>{p}٪</b> مخصوص شما ساخته شد:\n<code>{code}</code>\n(یک‌بار مصرف، تا {d} روز معتبر؛ هنگام پرداخت وارد کنید)": [
 "vpn_service.py:_winback",
 "msg",
-1227
+1243
 ],
 "در ربات ثبت شد؛ در پنل واقعی هم اعمال کنید.": [
 "vpn_service.py:_manual_action",
 "msg",
-1371
+1387
 ],
 "برای کاربر ارسال شد.": [
 "vpn_service.py:deliver_manual",
 "msg",
-1465
+1481
 ],
 "سرویس ساخته و برای کاربر ارسال شد.": [
 "vpn_service.py:admin_create",
 "msg",
-1495
+1511
 ],
 "نام کاربری: {n}": [
 "vpn_service.py:service_text",
 "msg",
-1510
+1526
 ],
 "وضعیت: {s}": [
 "vpn_service.py:service_text",
 "msg",
-1511
+1527
 ],
 "{n} دقیقه": [
 "vpn_service.py:left_text",
@@ -2827,62 +2827,62 @@
 "اکانت تست فعال نیست.": [
 "vpn_service.py:create_test",
 "msg",
-948
+964
 ],
 "این سرویس هنوز تحویل داده نشده است.": [
 "vpn_service.py:admin_action",
 "msg",
-1296
+1312
 ],
 "سرویس منتظر تحویل نیست.": [
 "vpn_service.py:deliver_manual",
 "msg",
-1451
+1467
 ],
 "لینک اشتراک یا کانفیگ را وارد کنید.": [
 "vpn_service.py:deliver_manual",
 "msg",
-1454
+1470
 ],
 "سرویس ساخته شد؛ کانفیگ را ثبت کنید.": [
 "vpn_service.py:admin_create",
 "msg",
-1483
+1499
 ],
 "سرویس شما پس از آماده‌سازی توسط پشتیبانی ارسال می‌شود.": [
 "vpn_service.py:service_text",
 "msg",
-1523
+1539
 ],
 "📝 یادداشت: {n}": [
 "vpn_service.py:service_text",
 "msg",
-1526
+1542
 ],
 "🟢 آخرین اتصال: {t}": [
 "vpn_service.py:service_text",
 "msg",
-1528
+1544
 ],
 "🔗 لینک اشتراک (انگشتتان را روی آن نگه دارید تا کپی شود):": [
 "vpn_service.py:service_text",
 "msg",
-1536
+1552
 ],
 "🔗 کانفیگ‌ها (روی هر کدام بزنید تا کپی شود):": [
 "vpn_service.py:service_text",
 "msg",
-1540
+1556
 ],
 "🔗 کانفیگ‌ها (انگشتتان را روی هر کدام نگه دارید تا کپی شود):": [
 "vpn_service.py:service_text",
 "msg",
-1540
+1556
 ],
 "✅ سرویس شما آماده است!": [
 "vpn_service.py:send_service",
 "msg",
-1654
+1670
 ],
 "{n} روز": [
 "vpn_service.py:left_text",
@@ -2912,77 +2912,77 @@
 "⚠️ تمدید خودکار سرویس <code>{name}</code> انجام نشد: پلن قبلی دیگر موجود نیست. لطفاً دستی تمدید کنید.": [
 "vpn_service.py:_auto_renew",
 "msg",
-1192
+1208
 ],
 "⚠️ تمدید خودکار سرویس <code>{name}</code> انجام نشد: موجودی کیف پول کافی نیست (نیاز: {p} تومان). کیف پول را شارژ کنید تا خودکار تمدید شود.": [
 "vpn_service.py:_auto_renew",
 "msg",
-1200
+1216
 ],
 "⏰ سرویس <code>{name}</code> منقضی شد. برای ادامه تمدید کنید.": [
 "vpn_service.py:_remind",
 "msg",
-1253
+1269
 ],
 "⏳ فقط <b>{d}</b> روز تا پایان سرویس <code>{name}</code> مانده است.": [
 "vpn_service.py:_remind",
 "msg",
-1257
+1273
 ],
 "📉 حجم سرویس <code>{name}</code> تمام شد. می‌توانید تمدید کنید یا حجم اضافه بخرید.": [
 "vpn_service.py:_remind",
 "msg",
-1262
+1278
 ],
 "📊 بیش از <b>{p}٪</b> حجم سرویس <code>{name}</code> مصرف شده است.": [
 "vpn_service.py:_remind",
 "msg",
-1266
+1282
 ],
 "حجم: {u}": [
 "vpn_service.py:info_line",
 "msg",
-1503
+1519
 ],
 "مصرف: {u}": [
 "vpn_service.py:service_text",
 "msg",
-1513
+1529
 ],
 "حجم باقی‌مانده: {r}": [
 "vpn_service.py:service_text",
 "msg",
-1516
+1532
 ],
 "📅 تاریخ پایان: {d} ({t})": [
 "vpn_service.py:service_text",
 "msg",
-1519
+1535
 ],
 "🌍 موقعیت: {p}": [
 "vpn_service.py:service_text",
 "msg",
-1521
+1537
 ],
 "🔄 آخرین آپدیت لینک اشتراک: {t}": [
 "vpn_service.py:service_text",
 "msg",
-1530
+1546
 ],
 "📱 کلاینت: {c}": [
 "vpn_service.py:service_text",
 "msg",
-1532
+1548
 ],
 "تعداد کانفیگ مستقیم: {n}": [
 "vpn_service.py:service_text",
 "msg",
-1544
+1560
 ],
 "🔙 سرویس‌های من": [
 "vpn_service.py:service_kb",
 "btn",
-1598
+1614
 ],
 "و": [
 "vpn_service.py:left_text",
@@ -2992,117 +2992,117 @@
 "شما قبلاً از اکانت تست این پنل استفاده کرده‌اید.": [
 "vpn_service.py:create_test",
 "msg",
-960
+976
 ],
 "شما قبلاً از اکانت تست استفاده کرده‌اید.": [
 "vpn_service.py:create_test",
 "msg",
-964
+980
 ],
 "🔗 لینک اشتراک": [
 "vpn_service.py:service_kb",
 "btn",
-1566
+1582
 ],
 "📥 دریافت کانفیگ": [
 "vpn_service.py:service_kb",
 "btn",
-1568
+1584
 ],
 "📲 QR کد": [
 "vpn_service.py:service_kb",
 "btn",
-1571
+1587
 ],
 "📝 تغییر یادداشت": [
 "vpn_service.py:service_kb",
 "btn",
-1579
+1595
 ],
 "💸 بازگشت وجه": [
 "vpn_service.py:service_kb",
 "btn",
-1586
+1602
 ],
 "⚠️ گزارش اختلال": [
 "vpn_service.py:service_kb",
 "btn",
-1591
+1607
 ],
 "🗑 حذف سرویس منقضی": [
 "vpn_service.py:service_kb",
 "btn",
-1595
+1611
 ],
 "📄 فایل {wg} سرویس {n}": [
 "vpn_service.py:send_wireguard",
 "msg",
-1723
+1739
 ],
 "ساخت اکانت تست با خطا روبه‌رو شد؛ بعداً دوباره تلاش کنید.": [
 "vpn_service.py:create_test",
 "msg",
-988
+1004
 ],
 "این سرویس تاریخ انقضا ندارد": [
 "vpn_service.py:_manual_action",
 "msg",
-1356
+1372
 ],
 "سرویس VPN": [
 "vpn_service.py:service_text",
 "msg",
-1509
+1525
 ],
 "🛒 خرید سرویس": [
 "vpn_service.py:service_kb",
 "btn",
-1552
+1568
 ],
 "♻️ بروزرسانی سرویس": [
 "vpn_service.py:service_kb",
 "btn",
-1572
+1588
 ],
 "🔑 لینک جدید": [
 "vpn_service.py:service_kb",
 "btn",
-1574
+1590
 ],
 "⏻ روشن کردن اکانت": [
 "vpn_service.py:service_kb",
 "btn",
-1577
+1593
 ],
 "⏻ خاموش کردن اکانت": [
 "vpn_service.py:service_kb",
 "btn",
-1577
+1593
 ],
 "QR کد برای اسکن داخل برنامه‌ی {wg}": [
 "vpn_service.py:send_wireguard",
 "msg",
-1727
+1743
 ],
 "حجم این سرویس نامحدود است": [
 "vpn_service.py:_manual_action",
 "msg",
-1360
+1376
 ],
 "⏳ خرید زمان اضافه": [
 "vpn_service.py:service_kb",
 "btn",
-1560
+1576
 ],
 "پنل دستی همگام نمی‌شود.": [
 "vpn_service.py:_manual_action",
 "msg",
-1367
+1383
 ],
 "این عملیات برای پنل دستی ممکن نیست.": [
 "vpn_service.py:_manual_action",
 "msg",
-1369
+1385
 ],
 "نمایندگی": [
 "web_reports.py:<module>",

@@ -193,7 +193,10 @@ def plan_btn_kw(p: dict, part: str) -> dict:
 def cat_btn_kw(c: dict) -> dict:
     """رنگ دکمه‌ی یک دسته‌بندی (primary/success/danger)؛ خالی = رنگ پیش‌فرض نقش."""
     st = c.get("style") or ""
-    return {"style": st} if st in ("primary", "success", "danger") else {}
+    kw = {"style": st} if st in ("primary", "success", "danger") else {}
+    if str(c.get("emoji") or "").isdigit():      # ایموجی پریمیوم دسته = آیکون جلوی دکمه
+        kw["emoji"] = str(c["emoji"])
+    return kw
 
 
 def ikb(rows):

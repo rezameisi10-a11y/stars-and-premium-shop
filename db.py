@@ -107,6 +107,7 @@ CREATE INDEX IF NOT EXISTS ix_rw_status ON referral_rewards(status, release_at);
 MIGRATIONS = [
     ("payments", "pay_amount", "INTEGER NOT NULL DEFAULT 0"),
     ("vpn_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
+    ("vpn_cats", "emoji", "TEXT NOT NULL DEFAULT ''"),
     ("vpn_agent_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
     ("users", "referrer_id", "INTEGER"),
     ("users", "last_seen", "INTEGER"),

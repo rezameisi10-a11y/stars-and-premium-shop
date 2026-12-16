@@ -948,16 +948,31 @@ async def cb_panel_flag(cb: CallbackQuery, shop: Shop):
 async def _hidden_view(cb: CallbackQuery, shop: Shop, pid: int):
     p = await shop.db.get_vpn_panel(pid)
     ids = pextra(p).get("hidden", [])
-    rows = [[btn(f"❌ {uid}", f"adm:vpn:phr:{pid}:{uid}", role="reject")] for uid in ids[:40]]
+    shown = pflag(p, "show")
+    rows = [[btn("🚫 مخفی کردن برای همه" if shown else "👁 نمایش دوباره برای همه", f"adm:vpn:phall:{pid}", role="reject" if shown else "confirm")]]
+    rows += [[btn(f"❌ {uid}", f"adm:vpn:phr:{pid}:{uid}", role="reject")] for uid in ids[:40]]
     rows.append([btn("➕ مخفی کردن برای یک کاربر", f"adm:vpn:pha:{pid}", role="confirm")])
     rows.append(back_row(f"adm:vpn:p:{pid}"))
-    await view(cb, f"🚫 <b>کاربرانی که این پنل را نمی‌بینند</b>\n{'برای برداشتن، روی آیدی بزنید.' if ids else 'هنوز کسی نیست.'}", ikb(rows))
+    await view(cb, ("🚫 <b>مخفی کردن پنل</b>\n" + ("⛔ الان این پنل برای <b>همه‌ی کاربران مخفی</b> است (خرید و تست ندارد).\n" if not shown else "✅ الان این پنل برای کاربران نمایش داده می‌شود.\n")
+                    + ("برای برداشتن مخفی‌سازی یک کاربر، روی آیدی بزنید." if ids else "کسی به‌صورت جداگانه مخفی نشده.")), ikb(rows))
 
 
 @router.callback_query(F.data.regexp(r"^adm:vpn:ph:\d+$"))
 async def cb_hidden(cb: CallbackQuery, shop: Shop):
     await _hidden_view(cb, shop, int(cb.data.split(":")[3]))
     await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:phall:\d+$"))
+async def cb_hidden_all(cb: CallbackQuery, shop: Shop):
+    pid = int(cb.data.split(":")[3])
+    p = await shop.db.get_vpn_panel(pid)
+    if not p:
+        await cb.answer("پیدا نشد", show_alert=True)
+        return
+    await _set_extra(shop, pid, show=0 if pflag(p, "show") else 1)     # همان گزینه‌ی «نمایش پنل به کاربران» در ویژگی‌های پنل
+    await _hidden_view(cb, shop, pid)
+    await cb.answer("انجام شد")
 
 
 @router.callback_query(F.data.startswith("adm:vpn:phr:"))
@@ -1275,7 +1290,7 @@ async def cb_plans(cb: CallbackQuery, shop: Shop, state: FSMContext = None):
 async def _plan_list(cb: CallbackQuery, shop: Shop, mode):
     plans = await shop.db.list_vpn_plans()
     pre = "adm:vpn:n:" if mode == "e" else "adm:vpn:ndel:"
-    rows = [[btn(f"{'🟢' if p['active'] else '⚫️'} {p['title']} · {p['panel_name']} · {fmt(p['price'])} · {p.get('utype') or 'f'}", f"{pre}{p['id']}", role="admin" if mode == "e" else "reject")] for p in plans[:40]]
+    rows = [[btn(f"{'🟢' if p['active'] else '⚫️'} {p['title']} · {p['panel_name']} · {fmt(p['price'])}'{(' · ' + p['utype']) if (p.get('utype') or 'f') != 'f' else ''}", f"{pre}{p['id']}", role="admin" if mode == "e" else "reject")] for p in plans[:40]]
     rows.append(back_row("adm:vpn:pn", "▶️ بازگشت به منوی قبل"))
     await view(cb, "✏️ کدام محصول را ویرایش می‌کنید؟" if mode == "e" else "❌ کدام محصول حذف شود؟" if plans else "هنوز محصولی ندارید.", ikb(rows))
     await cb.answer()
@@ -1309,13 +1324,13 @@ async def cb_plan(cb: CallbackQuery, shop: Shop):
         return
     txt = (f"📦 <b>{esc(p['title'])}</b> — {'✅ فعال' if p['active'] else '⚫️ غیرفعال'}\nپنل: {esc(p['panel_name'])}\n"
            f"مدت: {p['days'] or '∞'} روز | حجم: {p['gb']:g} GB {'(نامحدود)' if not p['gb'] else ''} | محدودیت IP: {p['ip_limit'] or '∞'}\n"
-           f"قیمت: {fmt(p['price'])} تومان\n"
-           f"نوع کاربر: <code>{p.get('utype') or 'f'}</code>" + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else ""))
+           f"قیمت: {fmt(p['price'])} تومان"
+           + (f"\nنوع کاربر: <code>{p['utype']}</code>" if (p.get("utype") or "f") != "f" else "") + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else ""))
     rows = [[btn("⏯ فعال/غیرفعال", f"adm:vpn:ntg:{pid}", role="action"), btn("🗑 حذف", f"adm:vpn:ndel:{pid}", role="reject")],
             [btn("✏️ قیمت", f"adm:vpn:ne:{pid}:price", role="admin")],
             [btn("✏️ روز", f"adm:vpn:ne:{pid}:days", role="admin"), btn("✏️ حجم", f"adm:vpn:ne:{pid}:gb", role="admin")],
             [btn("✏️ عنوان", f"adm:vpn:ne:{pid}:title", role="admin"), btn("✏️ محدودیت IP", f"adm:vpn:ne:{pid}:ip_limit", role="admin")],
-            [btn("✏️ نوع کاربر", f"adm:vpn:ne:{pid}:utype", role="admin"), btn("📝 یادداشت", f"adm:vpn:ne:{pid}:note", role="admin")],
+            [btn("📝 یادداشت", f"adm:vpn:ne:{pid}:note", role="admin")],
             [btn("🎨 رنگ و ایموجی دکمه‌ها", f"adm:vpn:pb:v:{pid}", role="admin")],
             back_row("adm:vpn:pne", "▶️ بازگشت به منوی قبل")]
     await view(cb, txt, ikb(rows))
@@ -1394,7 +1409,7 @@ NP_TEXT = {
     "price": "قیمت اشتراک را ارسال کنید.\nتوجه:\nمحصول براساس تومان است و قیمت را بدون هیچ کاراکتر اضافی ارسال نمایید.",
     "note": "📝 یادداشت را برای محصول ارسال کنید. این یادداشت در پیش فاکتور کاربر نشان داده می شود.",
 }
-NP_ORDER = ["title", "utype", "panel", "gb", "days", "price", "note"]
+NP_ORDER = ["title", "panel", "gb", "days", "price", "note"]
 
 
 def _np_kb(step, panels=()):
@@ -1479,7 +1494,7 @@ async def _np_step(m: Message, shop: Shop, state: FSMContext, d):
         return
     await state.clear()
     for pid in vals["panels"]:
-        await shop.db.add_vpn_plan(title=vals["title"], panel_id=pid, days=vals["days"], gb=vals["gb"], price=vals["price"], utype=vals["utype"], note=vals["note"], s_emoji=vals.get("s_emoji", ""))
+        await shop.db.add_vpn_plan(title=vals["title"], panel_id=pid, days=vals["days"], gb=vals["gb"], price=vals["price"], utype="f", note=vals["note"], s_emoji=vals.get("s_emoji", ""))
     await shop.db.log(f"tg:{m.from_user.id}", "vpn_plan_add", f"{vals['title']} x{len(vals['panels'])}")
     await m.answer("🎉😋 محصول با موفقیت ذخیره شد", reply_markup=ReplyKeyboardRemove())
     await ans(m, "🛍 یک گزینه را انتخاب کنید.", ikb([[btn("🛍 اضافه کردن محصول", "adm:vpn:pna", role="confirm")], back_row("adm:vpn:pn", "🔙 بازگشت به منوی محصولات")]))

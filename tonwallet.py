@@ -7,6 +7,8 @@
 - امنیت: عبارت بازیابی (mnemonic) فقط از تنظیمات (ستون secret) خوانده و هرگز لاگ یا نمایش داده نمی‌شود.
   برای این کار یک کیف پول داغ جدا با موجودی کم بسازید، نه کیف پول اصلی.
 """
+from __future__ import annotations
+
 import asyncio
 import base64
 import logging

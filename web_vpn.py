@@ -235,7 +235,6 @@ def plan_inputs(p=None) -> str:
             f"<label class='mini'>{T('حجم (GB، ۰=نامحدود)')}{inp('gb', gb_txt(p.get('gb', 50)), '', 's', 'text')}</label> "
             f"<label class='mini'>{T('قیمت (ت)')}{inp('price', p.get('price', ''), '', 'm', 'number')}</label> "
             f"<label class='mini'>{T('محدودیت IP')}{inp('ip_limit', p.get('ip_limit', 0), '', 's', 'number')}</label> "
-            f"<label class='mini'>{T('نوع کاربر')}{sel('utype', [('f', 'f — ' + _('کاربر عادی')), ('n', 'n — ' + _('نماینده نوع ۲')), ('n2', 'n2 — ' + _('نماینده نوع ۳'))], p.get('utype', 'f'))}</label> "
             f"<label class='mini'>{T('یادداشت (در پیش‌فاکتور)')}{inp('note', p.get('note', ''), '', 'm', 'text')}</label> "
             f"<label class='mini'>{T('ترتیب')}{inp('sort', p.get('sort', 100), '', 's', 'number')}</label>")
 
@@ -244,7 +243,7 @@ def _read_plan(d) -> dict:
     return {"title": str(d.get("title", "")).strip()[:80], "days": max(to_int(d.get("days"), 0) or 0, 0), "gb": max(to_float(d.get("gb"), 0) or 0, 0),
             "price": max(to_int(d.get("price"), 0) or 0, 0),
             "ip_limit": max(to_int(d.get("ip_limit"), 0) or 0, 0), "sort": to_int(d.get("sort"), 100) or 100,
-            "utype": d.get("utype") if d.get("utype") in ("f", "n", "n2") else "f", "note": str(d.get("note", "")).strip()[:300]}
+            "note": str(d.get("note", "")).strip()[:300]} | ({"utype": d["utype"]} if d.get("utype") in ("f", "n", "n2") else {})
 
 
 @get("/vpn/plans", "vpn")

@@ -283,9 +283,9 @@ class Pricing:
             if c is not None:
                 return c
             mode = "ton_fixed" if D(s.get("star_ton_price")) > 0 else "manual"
-        if mode == "ton_fixed" and D(s.get("star_ton_price")) <= 0:
-            mode = "manual"
-        if mode == "usd" and D(s.get("star_usd_price")) <= 0:
+        if mode == "ton_fixed" and (D(s.get("star_ton_price")) <= 0 or self.ton_toman() <= 0):
+            mode = "manual"                     # نرخ تون ثبت نشده: به‌جای هزینه‌ی صفر (فروش با حداقل قیمت) به روش دستی برگرد
+        if mode == "usd" and (D(s.get("star_usd_price")) <= 0 or self.usd_toman() <= 0):
             mode = "manual"
         return n * self._star_unit_cost(mode)
 
@@ -303,9 +303,9 @@ class Pricing:
     def premium_cost(self, months: int) -> Decimal:
         s = self.s
         mode = s.get("price_mode_premium", "stars")
-        if mode == "usd" and D(s.get(f"premium_usd_{months}")) > 0:
+        if mode == "usd" and D(s.get(f"premium_usd_{months}")) > 0 and self.usd_toman() > 0:
             return D(s[f"premium_usd_{months}"]) * self.usd_toman()
-        if mode == "ton_fixed" and D(s.get(f"premium_ton_{months}")) > 0:
+        if mode == "ton_fixed" and D(s.get(f"premium_ton_{months}")) > 0 and self.ton_toman() > 0:
             return D(s[f"premium_ton_{months}"]) * self.ton_toman()
         if mode in API_MODES:
             c = self._api_cost("premium", months)

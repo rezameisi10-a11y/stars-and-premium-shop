@@ -356,10 +356,10 @@ class VpnDB:
     # ---------- دسته‌بندی پلن‌ها (kind: vpn | agent)
     CAT_STYLES = ("", "primary", "success", "danger")
 
-    async def add_cat(self, kind, title, style="") -> int:
+    async def add_cat(self, kind, title, style="", emoji="") -> int:
         pos = ((await self.one("SELECT MAX(pos) m FROM vpn_cats WHERE kind=?", (kind,))) or {}).get("m") or 0
-        cur = await self.run("INSERT INTO vpn_cats(kind,title,style,pos) VALUES(?,?,?,?)",
-                             (kind, title.strip()[:40], style if style in self.CAT_STYLES else "", pos + 10))
+        cur = await self.run("INSERT INTO vpn_cats(kind,title,style,pos,emoji) VALUES(?,?,?,?,?)",
+                             (kind, title.strip()[:40], style if style in self.CAT_STYLES else "", pos + 10, str(emoji) if str(emoji).isdigit() else ""))
         return cur.lastrowid
 
     async def get_cat(self, cid):
@@ -369,7 +369,9 @@ class VpnDB:
         return await self.all("SELECT * FROM vpn_cats WHERE kind=?" + (" AND active=1" if active_only else "") + " ORDER BY pos, id", (kind,))
 
     async def update_cat(self, cid, **f):
-        f = {k: v for k, v in f.items() if k in ("title", "style", "pos", "active")}
+        f = {k: v for k, v in f.items() if k in ("title", "style", "pos", "active", "emoji")}
+        if "emoji" in f and not str(f["emoji"]).isdigit():
+            f["emoji"] = ""
         if "style" in f and f["style"] not in self.CAT_STYLES:
             f["style"] = ""
         if "title" in f:
