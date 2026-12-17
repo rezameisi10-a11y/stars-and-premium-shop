@@ -153,10 +153,10 @@ def fmt(n) -> str:
         return str(n)
 
 
-def btn(text, data=None, url=None, role=None, style=None, emoji=None, webapp=None, ovr=True):
+def btn(text, data=None, url=None, role=None, style=None, emoji=None, webapp=None, ovr=True, okey=None):
     """ساخت دکمه inline. style/emoji صریح اولویت دارند؛ وگرنه از رنگ/ایموجی نقش (role) خوانده می‌شود.
     emoji = شناسه‌ی عددی ایموجی پریمیوم که قبل از متن دکمه نمایش داده می‌شود (icon_custom_emoji_id، Bot API 9.4)."""
-    ov = ovr_lookup(bkey(data)) if (OVR and data and ovr) else None    # ovr=False: دکمه‌ی منوی اصلی؛ شخصی‌سازی‌اش فقط از کارت خودش است
+    ov = ovr_lookup(okey or bkey(data)) if (OVR and data and ovr) else None    # okey: کلید شخصی‌سازیِ جدا وقتی چند دکمه‌ی با متن متفاوت callback مشترک دارند    # ovr=False: دکمه‌ی منوی اصلی؛ شخصی‌سازی‌اش فقط از کارت خودش است
     st = style if style is not None else (STYLES.get(role, "") if role else "")
     em = emoji if emoji is not None else (EMOJIS.get(role, "") if role else "")
     if ov:                      # شخصی‌سازی اختصاصی همین دکمه از همه‌ی موارد بالاتر است

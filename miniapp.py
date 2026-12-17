@@ -488,7 +488,7 @@ async def a_vpn_plans(ctx: Ctx, d: dict) -> dict:
     ids = {c["id"] for c in cats}
     for p in plans:                                         # پلن در دسته‌ی غیرفعال/خالی = «سایر»
         p["cat_id"] = p.get("cat_id") if p.get("cat_id") in ids else 0
-    return {"plans": [_plan_dict(ctx, p) for p in plans], "cats": _cats_out(cats), "other": other, "test": False, "ask_name": (shop.s.get("vpn_name_mode") or "random") == "ask",
+    return {"plans": [_plan_dict(ctx, p) for p in plans], "cats": _cats_out(cats), "other": other, "test": False, "ask_name": shop.vpn.ask_name(),
             "discount": (u or {}).get("personal_discount") or 0}
 
 

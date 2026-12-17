@@ -58,7 +58,7 @@ async def _notify_admins(shop: Shop, tid: int, who: str, text: str, m: Message |
 def support_kb(shop: Shop, tr):
     rows = []
     if shop.s.get("tickets_on", "1") == "1":
-        rows.append([btn(tr("➕ تیکت جدید"), "tk:n", role="action"), btn(tr("🎫 تیکت‌های من"), "tk:l", role="admin")])
+        rows.append([btn(tr("➕ تیکت جدید"), "tk:n", role="action"), btn(tr("🎫 تیکت‌های من"), "tk:l", role="admin", okey="tk:l:mine")])
     rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
     return ikb(rows)
 
@@ -111,7 +111,7 @@ async def tk_new(cb: CallbackQuery, shop: Shop, tr, state: FSMContext):
         return
     await state.set_state(TkSt.new)
     await cb.message.answer(tr("✍️ مشکل یا سؤال‌تان را بنویسید (می‌توانید عکس یا فایل هم بفرستید). خط اول، عنوان تیکت می‌شود. برای انصراف /start"),
-                            reply_markup=ikb([[btn(tr("❌ انصراف"), "support", role="reject")]]))
+                            reply_markup=ikb([[btn(tr("❌ انصراف"), "support", role="reject", okey="support:cancel")]]))
     await cb.answer()
 
 

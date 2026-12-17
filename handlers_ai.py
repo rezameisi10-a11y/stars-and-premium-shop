@@ -26,7 +26,7 @@ def _kb(tr, human=False, fb=False, pick=False, extra=None):
     if fb:
         rows.append([btn(tr("✅ مشکلم حل شد"), "ai:ok", role="confirm"), btn(tr("❌ حل نشد؛ وصلم کن به پشتیبانی"), "ai:human", role="action")])
     elif human:
-        rows.append([btn(tr("👤 صحبت با پشتیبان انسانی"), "ai:human", role="action")])
+        rows.append([btn(tr("👤 صحبت با پشتیبان انسانی"), "ai:human", role="action", okey="ai:human:human")])
     if pick:
         rows.append([btn(tr("🔁 انتخاب سرویس دیگر"), "ai:pick", role="admin")])
     rows.append([btn(tr("✅ پایان گفتگو"), "ai:end", role="back")])

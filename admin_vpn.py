@@ -13,7 +13,7 @@ from admin_common import TXT, back_row, make_router, view
 from service import Shop
 from premium_text import check_html, safe_html, split_title, to_html
 from ui import btn, esc, fmt, ikb, rtl_fix
-from vpn_service import PANEL_FLAG_TITLES, PANEL_FLAGS, STATUS_FA, bar, days_left, fmt_gb, hidden_for, parse_stock_text, pextra, pflag, plimit
+from vpn_service import _ids, plan_only, PANEL_FLAG_TITLES, PANEL_FLAGS, STATUS_FA, bar, days_left, fmt_gb, hidden_for, parse_stock_text, pextra, pflag, plimit
 
 router = make_router()
 PER = 8
@@ -838,13 +838,17 @@ async def cb_panels(cb: CallbackQuery, shop: Shop):
 
 def panel_card(p, shop) -> str:
     ex = pextra(p)
+    manual = p["type"] == "manual"
+    only, hid = _ids(ex.get("only")), _ids(ex.get("hidden"))
     return (f"🖧 <b>{esc(p['name'])}</b> — {'✅ فعال' if p['enabled'] else '⚫️ غیرفعال'}\n"
             f"نوع: {esc(TYPE_LABEL.get(p['type'], p['type']))}\n"
-            f"آدرس: <code>{esc(p['url'] or '-')}</code>\nکاربر: <code>{esc(p['username'] or '-')}</code>\n"
-            f"اینباند/گروه: <code>{esc(p['inbound_ids'] or '-')}</code>\nآدرس اشتراک: <code>{esc(p['sub_url'] or '-')}</code>\n"
-            f"ظرفیت: {p['capacity'] or 'نامحدود'} | سرویس‌ها: {p.get('n_services', 0)}\n"
+            + ("" if manual else f"آدرس: <code>{esc(p['url'] or '-')}</code>\nکاربر: <code>{esc(p['username'] or '-')}</code>\n"
+                                f"اینباند/گروه: <code>{esc(p['inbound_ids'] or '-')}</code>\nآدرس اشتراک: <code>{esc(p['sub_url'] or '-')}</code>\n")
+            + f"ظرفیت: {p['capacity'] or 'نامحدود'} | سرویس‌ها: {p.get('n_services', 0)}\n"
             f"🎁 تست: {'روشن' if shop.vpn.test_on(p) else 'خاموش'} | {shop.vpn.test_params(p)[0]} روز / {shop.vpn.test_params(p)[1]:g} گیگ / {shop.vpn.test_params(p)[2]} بار برای هر کاربر"
-            + (f"\n🚫 مخفی برای {len(ex.get('hidden', []))} کاربر" if ex.get("hidden") else ""))
+            + ("\n⛔ برای همه مخفی است" if not pflag(p, "show") else "")
+            + (f"\n✅ فقط برای {len(only)} کاربر مشخص نمایش داده می‌شود" if only else "")
+            + (f"\n🚫 مخفی برای {len(hid)} کاربر" if hid else ""))
 
 
 async def _show_panel(cb: CallbackQuery, shop: Shop, pid: int, fresh=False):
@@ -852,13 +856,18 @@ async def _show_panel(cb: CallbackQuery, shop: Shop, pid: int, fresh=False):
     if not p:
         await cb.answer("پیدا نشد", show_alert=True)
         return
-    rows = [[btn("🔌 تست اتصال", f"adm:vpn:pt:{pid}", role="action"), btn("📈 وضعیت پنل", f"adm:vpn:ps:{pid}", role="action")],
-            [btn("⏯ فعال/غیرفعال", f"adm:vpn:ptg:{pid}", role="action"), btn("🧩 قابلیت‌های پنل", f"adm:vpn:pf:{pid}", role="admin")],
-            [btn("✏️ نام", f"adm:vpn:pe:{pid}:name", role="admin"), btn("🔗 آدرس", f"adm:vpn:pe:{pid}:url", role="admin")],
-            [btn("👤 نام کاربری", f"adm:vpn:pe:{pid}:username", role="admin"), btn("🔑 رمز", f"adm:vpn:pe:{pid}:password", role="admin")],
-            [btn("🗝 توکن", f"adm:vpn:pe:{pid}:token", role="admin"), btn("🌐 آدرس اشتراک", f"adm:vpn:pe:{pid}:sub_url", role="admin")],
-            [btn("🔀 اینباند/گروه", f"adm:vpn:pe:{pid}:inbound_ids", role="admin"), btn("📊 ظرفیت", f"adm:vpn:pe:{pid}:capacity", role="admin")],
-            [btn("🚫 مخفی کردن برای کاربر", f"adm:vpn:ph:{pid}", role="admin")]]
+    if p["type"] == "manual":              # فروش دستی: اتصالی به پنل نیست؛ آدرس/نام کاربری/رمز/توکن/اینباند معنی ندارد
+        rows = [[btn("⏯ فعال/غیرفعال", f"adm:vpn:ptg:{pid}", role="action"), btn("🧩 قابلیت‌های پنل", f"adm:vpn:pf:{pid}", role="admin")],
+                [btn("✏️ نام", f"adm:vpn:pe:{pid}:name", role="admin"), btn("📊 ظرفیت", f"adm:vpn:pe:{pid}:capacity", role="admin")],
+                [btn("👁 نمایش / مخفی کردن", f"adm:vpn:ph:{pid}", role="admin")]]
+    else:
+        rows = [[btn("🔌 تست اتصال", f"adm:vpn:pt:{pid}", role="action"), btn("📈 وضعیت پنل", f"adm:vpn:ps:{pid}", role="action")],
+                [btn("⏯ فعال/غیرفعال", f"adm:vpn:ptg:{pid}", role="action"), btn("🧩 قابلیت‌های پنل", f"adm:vpn:pf:{pid}", role="admin")],
+                [btn("✏️ نام", f"adm:vpn:pe:{pid}:name", role="admin"), btn("🔗 آدرس", f"adm:vpn:pe:{pid}:url", role="admin")],
+                [btn("👤 نام کاربری", f"adm:vpn:pe:{pid}:username", role="admin"), btn("🔑 رمز", f"adm:vpn:pe:{pid}:password", role="admin")],
+                [btn("🗝 توکن", f"adm:vpn:pe:{pid}:token", role="admin"), btn("🌐 آدرس اشتراک", f"adm:vpn:pe:{pid}:sub_url", role="admin")],
+                [btn("🔀 اینباند/گروه", f"adm:vpn:pe:{pid}:inbound_ids", role="admin"), btn("📊 ظرفیت", f"adm:vpn:pe:{pid}:capacity", role="admin")],
+                [btn("👁 نمایش / مخفی کردن", f"adm:vpn:ph:{pid}", role="admin")]]
     if p["type"] == "manual":
         rows += [[btn("➕ اضافه کردن کانفیگ", f"adm:vpn:cfa:{pid}", role="confirm"), btn("📦 موجودی کانفیگ", f"adm:vpn:cfs:{pid}", role="action")],
                  [btn("🗑 حذف کانفیگ", f"adm:vpn:cfd:{pid}", role="reject"), btn("✏️ ویرایش کانفیگ", f"adm:vpn:cfe:{pid}", role="admin")]]
@@ -944,17 +953,52 @@ async def cb_panel_flag(cb: CallbackQuery, shop: Shop):
     await cb.answer("انجام شد")
 
 
-# ---- مخفی کردن پنل برای کاربر
+async def _parse_users(shop: Shop, text: str):
+    """آیدی‌های عددی و @یوزرنیم‌های داخل متن ← ([آیدی‌ها]، [مواردی که پیدا نشد])."""
+    t = (text or "").translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
+    found, miss = [], []
+    for tok in re.split(r"[\s,;،]+", t):
+        tok = tok.strip()
+        if not tok:
+            continue
+        if tok.lstrip("-").isdigit():
+            uid = int(tok)
+        elif tok.startswith("@") and len(tok) > 2:
+            u = await shop.db.get_user_by_username(tok[1:])
+            uid = u["id"] if u else None
+        else:
+            uid = None
+        if uid is None:
+            miss.append(tok)
+        elif uid not in found:
+            found.append(uid)
+    return found, miss
+
+
+# ---- نمایش/مخفی کردن پنل (برای همه، یک یا چند کاربر، یا فقط برای کاربران مشخص)
 async def _hidden_view(cb: CallbackQuery, shop: Shop, pid: int):
     p = await shop.db.get_vpn_panel(pid)
-    ids = pextra(p).get("hidden", [])
+    ex = pextra(p)
+    hid, only = _ids(ex.get("hidden")), _ids(ex.get("only"))
     shown = pflag(p, "show")
-    rows = [[btn("🚫 مخفی کردن برای همه" if shown else "👁 نمایش دوباره برای همه", f"adm:vpn:phall:{pid}", role="reject" if shown else "confirm")]]
-    rows += [[btn(f"❌ {uid}", f"adm:vpn:phr:{pid}:{uid}", role="reject")] for uid in ids[:40]]
-    rows.append([btn("➕ مخفی کردن برای یک کاربر", f"adm:vpn:pha:{pid}", role="confirm")])
+    rows = [[btn("🚫 مخفی کردن برای همه" if shown else "👁 نمایش دوباره برای همه", f"adm:vpn:phall:{pid}", role="reject" if shown else "confirm")],
+            [btn("🚫 مخفی کردن برای یک یا چند کاربر", f"adm:vpn:pha:{pid}", role="admin")],
+            [btn("✅ نمایش فقط برای یک یا چند کاربر", f"adm:vpn:pho:{pid}", role="admin")]]
+    if hid:
+        rows += [[btn(f"❌ مخفی: {u}", f"adm:vpn:phr:{pid}:{u}", role="reject")] for u in hid[:30]]
+        rows.append([btn("🧹 پاک کردن همه‌ی مخفی‌ها", f"adm:vpn:phx:{pid}:h", role="reject")])
+    if only:
+        rows += [[btn(f"❌ مجاز: {u}", f"adm:vpn:phor:{pid}:{u}", role="reject")] for u in only[:30]]
+        rows.append([btn("🧹 برداشتن «فقط برای این کاربران»", f"adm:vpn:phx:{pid}:o", role="reject")])
     rows.append(back_row(f"adm:vpn:p:{pid}"))
-    await view(cb, ("🚫 <b>مخفی کردن پنل</b>\n" + ("⛔ الان این پنل برای <b>همه‌ی کاربران مخفی</b> است (خرید و تست ندارد).\n" if not shown else "✅ الان این پنل برای کاربران نمایش داده می‌شود.\n")
-                    + ("برای برداشتن مخفی‌سازی یک کاربر، روی آیدی بزنید." if ids else "کسی به‌صورت جداگانه مخفی نشده.")), ikb(rows))
+    lines = ["👁 <b>نمایش پنل به کاربران</b>",
+             ("⛔ الان برای <b>همه مخفی</b> است (پلن‌هایش هم دیده نمی‌شوند)." if not shown else "✅ الان برای کاربران نمایش داده می‌شود.")]
+    if only:
+        lines.append(f"✅ فقط برای <b>{len(only)}</b> کاربر مشخص نمایش داده می‌شود؛ بقیه آن را (و پلن‌هایش را) نمی‌بینند.")
+    if hid:
+        lines.append(f"🚫 برای <b>{len(hid)}</b> کاربر مخفی است.")
+    lines.append("برای برداشتن هر مورد روی همان دکمه‌اش بزنید.")
+    await view(cb, "\n".join(lines), ikb(rows))
 
 
 @router.callback_query(F.data.regexp(r"^adm:vpn:ph:\d+$"))
@@ -979,19 +1023,87 @@ async def cb_hidden_all(cb: CallbackQuery, shop: Shop):
 async def cb_hidden_remove(cb: CallbackQuery, shop: Shop):
     _, _, _, pid, uid = cb.data.split(":")
     p = await shop.db.get_vpn_panel(int(pid))
-    ids = [x for x in pextra(p).get("hidden", []) if str(x) != uid]
+    ids = [x for x in _ids(pextra(p).get("hidden")) if str(x) != uid]
     await _set_extra(shop, int(pid), hidden=ids or None)
     await _hidden_view(cb, shop, int(pid))
     await cb.answer("برداشته شد")
 
 
-@router.callback_query(F.data.startswith("adm:vpn:pha:"))
+@router.callback_query(F.data.startswith("adm:vpn:phor:"))
+async def cb_only_remove(cb: CallbackQuery, shop: Shop):
+    _, _, _, pid, uid = cb.data.split(":")
+    p = await shop.db.get_vpn_panel(int(pid))
+    ids = [x for x in _ids(pextra(p).get("only")) if str(x) != uid]
+    await _set_extra(shop, int(pid), only=ids or None)
+    await _hidden_view(cb, shop, int(pid))
+    await cb.answer("برداشته شد")
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:phx:\d+:[ho]$"))
+async def cb_hidden_clear(cb: CallbackQuery, shop: Shop):
+    _, _, _, pid, which = cb.data.split(":")
+    await _set_extra(shop, int(pid), **({"hidden": None} if which == "h" else {"only": None}))
+    await _hidden_view(cb, shop, int(pid))
+    await cb.answer("پاک شد")
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:ph[ao]:\d+$"))
 async def cb_hidden_add(cb: CallbackQuery, state: FSMContext):
     pid = int(cb.data.split(":")[3])
+    only = cb.data.split(":")[2] == "pho"
     await state.set_state(AV.wiz)
-    await state.update_data(flow="hide", pid=pid)
-    await ans(cb.message, "آیدی عددی کاربر را بفرستید:", _ask_kb(f"adm:vpn:ph:{pid}"))
+    await state.update_data(flow="only" if only else "hide", pid=pid)
+    await ans(cb.message, ("✅ <b>نمایش فقط برای کاربران مشخص</b>\nفقط همین کاربران این پنل و پلن‌هایش را می‌بینند." if only
+                           else "🚫 <b>مخفی کردن برای کاربران</b>\nاین کاربران این پنل و پلن‌هایش را نمی‌بینند.")
+              + "\n\nآیدی عددی یک یا چند کاربر را بفرستید (هرکدام در یک خط یا با فاصله/ویرگول جدا). یوزرنیم مثل @name هم قبول است اگر کاربر در ربات باشد:",
+              _ask_kb(f"adm:vpn:ph:{pid}"))
     await cb.answer()
+
+
+# ---- نمایش یک محصول فقط برای کاربران مشخص
+async def _plan_only_view(cb: CallbackQuery, shop: Shop, pid: int):
+    p = await shop.db.get_vpn_plan(pid)
+    ids = plan_only(p)
+    rows = [[btn("➕ افزودن کاربر (یک یا چند)", f"adm:vpn:poa:{pid}", role="confirm")]]
+    rows += [[btn(f"❌ {u}", f"adm:vpn:pour:{pid}:{u}", role="reject")] for u in ids[:40]]
+    if ids:
+        rows.append([btn("🧹 برداشتن محدودیت (نمایش برای همه)", f"adm:vpn:pouc:{pid}", role="reject")])
+    rows.append(back_row(f"adm:vpn:n:{pid}"))
+    await view(cb, f"👁 <b>نمایش محصول «{esc(p['title'])}»</b>\n" + (f"فقط این {len(ids)} کاربر آن را می‌بینند و می‌خرند. برای برداشتن هرکدام روی آیدی بزنید."
+               if ids else "الان برای همه‌ی کاربرانِ مجاز نمایش داده می‌شود. با «افزودن کاربر» آن را فقط برای چند نفر مشخص کنید."), ikb(rows))
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:pou:\d+$"))
+async def cb_plan_only(cb: CallbackQuery, shop: Shop):
+    await _plan_only_view(cb, shop, int(cb.data.split(":")[3]))
+    await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:poa:\d+$"))
+async def cb_plan_only_add(cb: CallbackQuery, state: FSMContext):
+    pid = int(cb.data.split(":")[3])
+    await state.set_state(AV.wiz)
+    await state.update_data(flow="ponly", pid=pid)
+    await ans(cb.message, "آیدی عددی یک یا چند کاربر را بفرستید (با فاصله، ویرگول یا خط جدید جدا کنید؛ @یوزرنیمِ کاربرِ ربات هم قبول است):", _ask_kb(f"adm:vpn:pou:{pid}"))
+    await cb.answer()
+
+
+@router.callback_query(F.data.startswith("adm:vpn:pour:"))
+async def cb_plan_only_remove(cb: CallbackQuery, shop: Shop):
+    _, _, _, pid, uid = cb.data.split(":")
+    p = await shop.db.get_vpn_plan(int(pid))
+    ids = [x for x in plan_only(p) if str(x) != uid]
+    await shop.db.update_vpn_plan(int(pid), only_users=",".join(map(str, ids)))
+    await _plan_only_view(cb, shop, int(pid))
+    await cb.answer("برداشته شد")
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:pouc:\d+$"))
+async def cb_plan_only_clear(cb: CallbackQuery, shop: Shop):
+    pid = int(cb.data.split(":")[3])
+    await shop.db.update_vpn_plan(pid, only_users="")
+    await _plan_only_view(cb, shop, pid)
+    await cb.answer("برای همه نمایش داده می‌شود")
 
 
 # ---- وضعیت پنل
@@ -1231,18 +1343,34 @@ async def wiz_text(m: Message, shop: Shop, state: FSMContext):
         back, _ = await _back_of(d["origin"])
         await ans(m, "✅ ذخیره شد.", ikb([back_row(back)]))
         return
-    if flow == "hide":
-        t = m.text.strip().translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))
-        if not t.isdigit():
-            await ans(m, "❌ فقط آیدی عددی بفرستید.")
+    if flow == "ponly":
+        found, miss = await _parse_users(shop, m.text)
+        if not found:
+            await ans(m, "❌ آیدی عددی (یا @یوزرنیمِ کاربرِ ربات) را بفرستید.")
+            return
+        await state.clear()
+        p = await shop.db.get_vpn_plan(d["pid"])
+        ids = plan_only(p)
+        ids += [x for x in found if x not in ids]
+        await shop.db.update_vpn_plan(d["pid"], only_users=",".join(map(str, ids)))
+        await ans(m, f"✅ {len(found)} کاربر اضافه شد؛ حالا این محصول فقط برای {len(ids)} کاربر مشخص نمایش داده می‌شود." + (("\n⚠️ پیدا نشد: " + esc(" ".join(miss[:10]))) if miss else ""),
+                  ikb([back_row(f"adm:vpn:pou:{d['pid']}")]))
+        return
+    if flow in ("hide", "only"):
+        found, miss = await _parse_users(shop, m.text)
+        if not found:
+            await ans(m, "❌ آیدی عددی (یا @یوزرنیمِ کاربرِ ربات) را بفرستید؛ چند مورد را با فاصله، ویرگول یا خط جدید جدا کنید.")
             return
         await state.clear()
         p = await shop.db.get_vpn_panel(d["pid"])
-        ids = list(pextra(p).get("hidden", []))
-        if int(t) not in ids:
-            ids.append(int(t))
-        await _set_extra(shop, d["pid"], hidden=ids)
-        await ans(m, "✅ از حالا این پنل برای او نمایش داده نمی‌شود.", ikb([back_row(f"adm:vpn:ph:{d['pid']}")]))
+        key = "only" if flow == "only" else "hidden"
+        ids = _ids(pextra(p).get(key))
+        ids += [x for x in found if x not in ids]
+        await _set_extra(shop, d["pid"], **{key: ids})
+        msg = (f"✅ {len(found)} کاربر اضافه شد. " + ("حالا فقط این کاربران پنل را می‌بینند." if flow == "only" else "از حالا این پنل برای آن‌ها نمایش داده نمی‌شود."))
+        if miss:
+            msg += "\n⚠️ پیدا نشد: " + esc(" ".join(miss[:10]))
+        await ans(m, msg, ikb([back_row(f"adm:vpn:ph:{d['pid']}")]))
         return
     if flow in ("plan", "addon", "pedit2"):
         await _wiz_money(m, shop, state, d)
@@ -1325,12 +1453,13 @@ async def cb_plan(cb: CallbackQuery, shop: Shop):
     txt = (f"📦 <b>{esc(p['title'])}</b> — {'✅ فعال' if p['active'] else '⚫️ غیرفعال'}\nپنل: {esc(p['panel_name'])}\n"
            f"مدت: {p['days'] or '∞'} روز | حجم: {p['gb']:g} GB {'(نامحدود)' if not p['gb'] else ''} | محدودیت IP: {p['ip_limit'] or '∞'}\n"
            f"قیمت: {fmt(p['price'])} تومان"
-           + (f"\nنوع کاربر: <code>{p['utype']}</code>" if (p.get("utype") or "f") != "f" else "") + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else ""))
+           + (f"\nنوع کاربر: <code>{p['utype']}</code>" if (p.get("utype") or "f") != "f" else "") + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else "")
+           + (f"\n👁 فقط برای {len(plan_only(p))} کاربر مشخص نمایش داده می‌شود" if plan_only(p) else ""))
     rows = [[btn("⏯ فعال/غیرفعال", f"adm:vpn:ntg:{pid}", role="action"), btn("🗑 حذف", f"adm:vpn:ndel:{pid}", role="reject")],
             [btn("✏️ قیمت", f"adm:vpn:ne:{pid}:price", role="admin")],
             [btn("✏️ روز", f"adm:vpn:ne:{pid}:days", role="admin"), btn("✏️ حجم", f"adm:vpn:ne:{pid}:gb", role="admin")],
             [btn("✏️ عنوان", f"adm:vpn:ne:{pid}:title", role="admin"), btn("✏️ محدودیت IP", f"adm:vpn:ne:{pid}:ip_limit", role="admin")],
-            [btn("📝 یادداشت", f"adm:vpn:ne:{pid}:note", role="admin")],
+            [btn("📝 یادداشت", f"adm:vpn:ne:{pid}:note", role="admin"), btn("👁 نمایش برای کاربران خاص", f"adm:vpn:pou:{pid}", role="admin")],
             [btn("🎨 رنگ و ایموجی دکمه‌ها", f"adm:vpn:pb:v:{pid}", role="admin")],
             back_row("adm:vpn:pne", "▶️ بازگشت به منوی قبل")]
     await view(cb, txt, ikb(rows))

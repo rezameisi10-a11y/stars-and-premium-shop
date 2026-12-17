@@ -57,6 +57,9 @@ def scan():
             if not dpre:
                 continue
             key = bkey(dpre if dstatic else dpre)
+            ok_kw = next((k.value.value for k in n.keywords if k.arg == "okey" and isinstance(k.value, ast.Constant) and isinstance(k.value.value, str)), None)
+            if ok_kw:
+                key = ok_kw                      # کلید شخصی‌سازیِ جدا (btn(..., okey="..."))
             if not key or len(key) < 2:
                 continue
             text, tstatic = literal_prefix(n.args[0])

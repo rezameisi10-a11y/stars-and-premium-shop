@@ -18,6 +18,12 @@
   "scope": "user"
  },
  {
+  "key": "ai:human:human",
+  "text": "👤 صحبت با پشتیبان انسانی",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "ai:ok",
   "text": "✅ مشکلم حل شد",
   "dyn": false,
@@ -54,6 +60,12 @@
   "scope": "user"
  },
  {
+  "key": "cat:next",
+  "text": "بعدی ▶️",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "chk",
   "text": "🔄 بررسی پرداخت",
   "dyn": false,
@@ -74,6 +86,12 @@
  {
   "key": "menu",
   "text": "🔙 منوی اصلی",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "menu:umenu",
+  "text": "🔙 منوی کاربر",
   "dyn": false,
   "scope": "user"
  },
@@ -138,6 +156,12 @@
   "scope": "user"
  },
  {
+  "key": "support:cancel",
+  "text": "❌ انصراف",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "tk:c",
   "text": "🔒 بستن تیکت",
   "dyn": false,
@@ -146,6 +170,12 @@
  {
   "key": "tk:l",
   "text": "🔙 تیکت‌های من",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "tk:l:mine",
+  "text": "🎫 تیکت‌های من",
   "dyn": false,
   "scope": "user"
  },
@@ -192,6 +222,12 @@
   "scope": "user"
  },
  {
+  "key": "vpn:ad:addtime",
+  "text": "⏳ خرید زمان اضافه",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:adb",
   "text": "🔙 بازگشت",
   "dyn": false,
@@ -213,6 +249,12 @@
   "key": "vpn:ag",
   "text": "🔙 بازگشت",
   "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:ag:cancel",
+  "text": "❌ انصراف",
+  "dyn": false,
   "scope": "user"
  },
  {
@@ -248,6 +290,12 @@
  {
   "key": "vpn:agh",
   "text": "🛒 خرید پنل نمایندگی",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:agh:back",
+  "text": "🔙 بازگشت",
   "dyn": false,
   "scope": "user"
  },
@@ -336,6 +384,12 @@
   "scope": "user"
  },
  {
+  "key": "vpn:buy",
+  "text": "🛒 خرید سرویس",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:cf",
   "text": "📥 دریافت کانفیگ",
   "dyn": false,
@@ -356,6 +410,12 @@
  {
   "key": "vpn:mv",
   "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:mv:move",
+  "text": "📍 تغییر لوکیشن",
   "dyn": false,
   "scope": "user"
  },
@@ -396,6 +456,12 @@
   "scope": "user"
  },
  {
+  "key": "vpn:pg:next",
+  "text": "▶️",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:pn",
   "text": "",
   "dyn": true,
@@ -416,6 +482,12 @@
  {
   "key": "vpn:rf",
   "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:rf:cancel",
+  "text": "❌ انصراف",
   "dyn": false,
   "scope": "user"
  },
@@ -462,6 +534,18 @@
   "scope": "user"
  },
  {
+  "key": "vpn:s:cancel",
+  "text": "❌ انصراف",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:s:renew",
+  "text": "🔄 تمدید / مشاهده",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:sl",
   "text": "🔗 لینک اشتراک",
   "dyn": false,
@@ -474,6 +558,18 @@
   "scope": "user"
  },
  {
+  "key": "vpn:testc",
+  "text": "📁",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:tests",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:tf",
   "text": "🚚 انتقال به کاربر دیگر",
   "dyn": false,
@@ -483,6 +579,36 @@
   "key": "vpn:tg",
   "text": "",
   "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:yes_del",
+  "text": "✅ بله، حذف",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:yes_link",
+  "text": "✅ بله، لینک جدید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:yes_move",
+  "text": "✅ بله، منتقل کن",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:yes_pw",
+  "text": "✅ بله، رمز جدید",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:yes_refund",
+  "text": "✅ بله، بازگشت وجه",
+  "dyn": false,
   "scope": "user"
  },
  {
@@ -1380,6 +1506,12 @@
   "scope": "admin"
  },
  {
+  "key": "adm:vc:l:test",
+  "text": "",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
   "key": "adm:vc:l:vpn",
   "text": "",
   "dyn": true,
@@ -2047,13 +2179,13 @@
  },
  {
   "key": "adm:vpn:ph",
-  "text": "🚫 مخفی کردن برای کاربر",
+  "text": "👁 نمایش / مخفی کردن",
   "dyn": false,
   "scope": "admin"
  },
  {
   "key": "adm:vpn:pha",
-  "text": "➕ مخفی کردن برای یک کاربر",
+  "text": "🚫 مخفی کردن برای یک یا چند کاربر",
   "dyn": false,
   "scope": "admin"
  },
@@ -2064,9 +2196,27 @@
   "scope": "admin"
  },
  {
-  "key": "adm:vpn:phr",
-  "text": "❌",
+  "key": "adm:vpn:pho",
+  "text": "✅ نمایش فقط برای یک یا چند کاربر",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:phor",
+  "text": "❌ مجاز:",
   "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:phr",
+  "text": "❌ مخفی:",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:phx",
+  "text": "🧹 پاک کردن همه‌ی مخفی‌ها",
+  "dyn": false,
   "scope": "admin"
  },
  {
@@ -2097,6 +2247,30 @@
   "key": "adm:vpn:pne",
   "text": "✏️ ویرایش محصول",
   "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:poa",
+  "text": "➕ افزودن کاربر (یک یا چند)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pou",
+  "text": "👁 نمایش برای کاربران خاص",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pouc",
+  "text": "🧹 برداشتن محدودیت (نمایش برای همه)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:pour",
+  "text": "❌",
+  "dyn": true,
   "scope": "admin"
  },
  {

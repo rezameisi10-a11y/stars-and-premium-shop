@@ -206,7 +206,7 @@ async def catalog(cb: CallbackQuery, shop: Shop, lang: str, tr):
     if page > 0:
         nav.append(btn(tr("◀️ قبلی"), f"cat:{kind}:{page - 1}", role="nav"))
     if (page + 1) * PER_PAGE < len(prods):
-        nav.append(btn(tr("بعدی ▶️"), f"cat:{kind}:{page + 1}", role="nav"))
+        nav.append(btn(tr("بعدی ▶️"), f"cat:{kind}:{page + 1}", role="nav", okey="cat:next"))
     if nav:
         rows.append(nav)
     rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])

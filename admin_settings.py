@@ -933,9 +933,9 @@ KEY_HINT = {"vpn:agnoop:vh": "VPN", "vpn:agnoop:vs": "VPN", "vpn:agnoop:vp": "VP
 KEY_NAME = {"vpn:agcp": "💲 قیمت حجم دلخواه"}
 
 
-def _bk_label(c) -> str:
+def _bk_label(c, dup=False) -> str:
     name = c["text"] or KEY_NAME.get(c["key"]) or c["key"]
-    h = KEY_HINT.get(c["key"])
+    h = KEY_HINT.get(c["key"]) or (c["key"].split(":", 1)[1] if dup and ":" in c["key"] else (c["key"] if dup else ""))
     return f"{name} · {h}" if h else name
 
 
@@ -952,9 +952,11 @@ async def all_buttons_view(shop: Shop, scope: str, page: int):
     pages = max(1, (len(items) + BAPAGE - 1) // BAPAGE)
     page = max(0, min(page, pages - 1))
     kb = []
+    from collections import Counter
+    texts = Counter(x["text"] for _, x in items if x["text"])
     for i, c in items[page * BAPAGE:(page + 1) * BAPAGE]:
         mark = _bk_mark(shop, c["key"])
-        kb.append([btn(f"{mark + ' ' if mark else ''}{short(_bk_label(c), 30)}", f"adm:bk:{i}", style="")])
+        kb.append([btn(f"{mark + ' ' if mark else ''}{short(_bk_label(c, texts.get(c['text'], 0) > 1), 34)}", f"adm:bk:{i}", style="")])
     nav = []
     if page > 0:
         nav.append(btn("◀️", f"adm:ba:{scope}:{page - 1}", role="nav"))

@@ -108,6 +108,8 @@ MIGRATIONS = [
     ("payments", "pay_amount", "INTEGER NOT NULL DEFAULT 0"),
     ("vpn_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
     ("vpn_cats", "emoji", "TEXT NOT NULL DEFAULT ''"),
+    ("vpn_plans", "only_users", "TEXT NOT NULL DEFAULT ''"),
+    ("users", "phone", "TEXT NOT NULL DEFAULT ''"),
     ("vpn_agent_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
     ("users", "referrer_id", "INTEGER"),
     ("users", "last_seen", "INTEGER"),
@@ -412,6 +414,13 @@ class DB(VpnDB, TicketDB):
 
     async def get_user_by_username(self, username):
         return await self.one("SELECT * FROM users WHERE LOWER(username)=LOWER(?)", (username.lstrip("@"),))
+
+    async def set_user_phone(self, uid, phone):
+        await self.run("UPDATE users SET phone=? WHERE id=?", (phone, uid))
+
+    async def phone_owner(self, phone):
+        r = await self.one("SELECT id FROM users WHERE phone=? AND phone!=''", (phone,))
+        return r["id"] if r else None
 
     async def set_user_lang(self, uid, lang):
         await self.run("UPDATE users SET lang=? WHERE id=?", (lang, uid))

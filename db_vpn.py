@@ -64,7 +64,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_vpns_name ON vpn_services(panel_id, name) W
 """
 
 PANEL_FIELDS = {"name", "type", "url", "username", "password", "token", "sub_url", "inbound_ids", "extra", "capacity", "enabled", "sort", "note"}
-PLAN_FIELDS = {"title", "panel_id", "days", "gb", "price", "cost", "ip_limit", "active", "sort", "note", "utype", "s_style", "s_emoji", "p_style", "p_emoji", "cat_id"}
+PLAN_FIELDS = {"title", "panel_id", "days", "gb", "price", "cost", "ip_limit", "active", "sort", "note", "utype", "s_style", "s_emoji", "p_style", "p_emoji", "cat_id", "only_users"}
 ADDON_FIELDS = {"title", "gb", "days", "price", "cost", "active", "sort"}
 SERVICE_FIELDS = {"panel_id", "plan_id", "name", "status", "expires_at", "total_bytes", "used_bytes", "sub_url", "links", "meta", "title",
                   "notified", "note", "last_sync", "user_id", "is_test"}

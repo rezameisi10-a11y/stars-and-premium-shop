@@ -189,8 +189,27 @@ def plimit(panel, key) -> int:
         return 0
 
 
+def _ids(lst) -> list:
+    return [int(x) for x in (lst or []) if str(x).lstrip("-").isdigit()]
+
+
+def plan_only(plan) -> list:
+    """آیدی کاربرانی که فقط آن‌ها این پلن را می‌بینند (خالی = همه)."""
+    return [int(x) for x in re.split(r"[,\s]+", (plan or {}).get("only_users") or "") if x.lstrip("-").isdigit()]
+
+
+def plan_visible_to(plan, uid) -> bool:
+    only = plan_only(plan)
+    return not only or uid in only
+
+
 def hidden_for(panel, uid) -> bool:
-    return uid in [int(x) for x in pextra(panel).get("hidden", []) if str(x).lstrip("-").isdigit()]
+    """پنل (و پلن‌هایش) برای این کاربر پنهان است؟ ۱) اگر «فقط برای این کاربران» تنظیم شده، بقیه نمی‌بینند؛ ۲) کاربرانِ مخفی‌شده نمی‌بینند."""
+    ex = pextra(panel)
+    only = _ids(ex.get("only"))
+    if only and uid not in only:
+        return True
+    return uid in _ids(ex.get("hidden"))
 
 
 def parse_ref(ref: str) -> list[str]:
@@ -418,6 +437,8 @@ class VPN:
             pn = panels.get(p["panel_id"])
             if (p.get("utype") or "f") != level:
                 continue
+            if not plan_visible_to(p, uid):
+                continue
             if pn and (not pflag(pn, "show") or (uid and hidden_for(pn, uid)) or self.is_down(pn["id"])):
                 continue
             p = dict(p)
@@ -431,21 +452,51 @@ class VPN:
         cap = panel.get("capacity") or 0
         return not cap or await self.db.panel_load(panel["id"]) < cap
 
+    ASK_MODES = ("ask", "id_ask", "ask_random")          # حالت‌هایی که از کاربر اسم می‌پرسند
+
+    def ask_name(self) -> bool:
+        return (self.s.get("vpn_name_mode") or "random") in self.ASK_MODES
+
+    def name_limit(self) -> int:
+        """حداکثر طول اسمی که کاربر تایپ می‌کند (در حالت‌های ترکیبی چیزی به انتهایش اضافه می‌شود)."""
+        return {"id_ask": 12, "ask_random": 17}.get(self.s.get("vpn_name_mode") or "random", 24)
+
+    async def _name_taken(self, panel_id: int, n: str) -> bool:
+        return bool(await self.db.one("SELECT 1 x FROM vpn_services WHERE panel_id=? AND name=? AND status!='deleted'", (panel_id, n)))
+
     async def make_name(self, panel_id: int, user_id: int, asked: str | None = None) -> str:
+        """نام کاربری سرویس طبق تنظیم «نحوه‌ی انتخاب نام»:
+        random: پیشوند_تصادفی · id: پیشوند+آیدی عددی · seq: پیشوند+شماره‌ی ترتیبی ·
+        ask: خود کاربر (۳ تا ۲۴ حرف) · id_ask: نام کاربر_آیدی عددی · ask_random: نام کاربر_کد تصادفی"""
         prefix = re.sub(r"[^a-z0-9_]", "", (self.s.get("vpn_prefix") or "vpn").lower())[:10] or "vpn"
         mode = self.s.get("vpn_name_mode") or "random"
         if asked:
             n = asked.strip().lower()
-            if not valid_name(n):
+            if not valid_name(n) or len(n) > self.name_limit():
+                if mode == "id_ask":
+                    raise VpnError(N_("نام نامعتبر است (۳ تا ۱۲ حرف کوچک انگلیسی، عدد یا _)."))
+                if mode == "ask_random":
+                    raise VpnError(N_("نام نامعتبر است (۳ تا ۱۷ حرف کوچک انگلیسی، عدد یا _)."))
                 raise VpnError(N_("نام کاربری نامعتبر است (۳ تا ۲۴ حرف کوچک انگلیسی، عدد یا _)."))
-            if await self.db.one("SELECT 1 x FROM vpn_services WHERE panel_id=? AND name=? AND status!='deleted'", (panel_id, n)):
-                raise VpnError(N_("این نام کاربری قبلاً استفاده شده است."))
-            return n
-        base = f"{prefix}{user_id}" if mode == "id" else f"{prefix}_{secrets.token_hex(3)}"
+            if mode == "ask":
+                if await self._name_taken(panel_id, n):
+                    raise VpnError(N_("این نام کاربری قبلاً استفاده شده است."))
+                return n
+            base = f"{n}_{user_id}" if mode == "id_ask" else f"{n}_{secrets.token_hex(2)}"
+            m = mode
+        else:
+            m = mode if mode in ("id", "seq") else "random"
+            if m == "id":
+                base = f"{prefix}{user_id}"
+            elif m == "seq":
+                cnt = (await self.db.one("SELECT COUNT(*) c FROM vpn_services WHERE panel_id=?", (panel_id,)))["c"]
+                base = f"{prefix}{1000 + cnt}"
+            else:
+                base = f"{prefix}_{secrets.token_hex(3)}"
         n, k = base, 1
-        while await self.db.one("SELECT 1 x FROM vpn_services WHERE panel_id=? AND name=? AND status!='deleted'", (panel_id, n)):
+        while await self._name_taken(panel_id, n):
             k += 1
-            n = f"{base}_{k}" if mode == "id" else f"{prefix}_{secrets.token_hex(3)}"
+            n = f"{base}_{k}" if m in ("id", "seq", "id_ask") else (f"{prefix}_{secrets.token_hex(3)}" if m == "random" else f"{base.rsplit('_', 1)[0]}_{secrets.token_hex(2)}")
         return n
 
     # ------------------------------------------------------------------ ساخت سفارش (قبل از پرداخت)
@@ -620,6 +671,8 @@ class VPN:
             raise VpnError(N_("این پلن دیگر در دسترس نیست."))
         if (plan.get("utype") or "f") != ((await self.db.get_user(user_id)) or {}).get("vpn_level", "f"):
             raise VpnError(N_("این پلن دیگر در دسترس نیست."))
+        if not plan_visible_to(plan, user_id):
+            raise VpnError(N_("این پلن دیگر در دسترس نیست."))
         if not await self._capacity_ok(panel):
             raise VpnError(N_("ظرفیت این سرور تکمیل است؛ پلن دیگری انتخاب کنید."))
         if panel["type"] == "manual" and await self.db.vpn_stock_mode(panel["id"]) and not await self.db.vpn_stock_free(panel["id"], plan_id):
@@ -781,8 +834,10 @@ class VPN:
                     await self.db.release_vpn_stock(st["id"], None)              # برگرداندن کانفیگ به موجودی
                     raise
                 left = await self.db.vpn_stock_free(panel["id"], plan_id)
-                await self._notify_admin(f"🛡 فروش VPN (از موجودی)\nسفارش #{o['id']} | {esc(plan['title'])} | پنل: {esc(panel['name'])}\n"
-                                         f"کاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان\n📦 موجودی باقی‌مانده: {left}" + (" ⚠️ کم است!" if left <= 3 else "") + await self._who(o["user_id"]))
+                await self._notify_admin(await self._card("🛡 فروش VPN (از موجودی)", o["user_id"], [
+                    ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("📦", "محصول", esc(plan["title"])), ("🌐", "پنل", esc(panel["name"])),
+                    ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان"),
+                    ("📦", "موجودی باقی‌مانده", f"<b>{left}</b>" + (" ⚠️ کم است!" if left <= 3 else ""))]))
                 return
             if not existing:
                 name = await self.make_name(panel["id"], o["user_id"], asked)
@@ -805,7 +860,9 @@ class VPN:
         sid = await self._store_new(o, plan, panel, name, user, meta)
         svc = await self.db.get_vpn_service(sid)
         await self.send_service(o["user_id"], svc, new=True)
-        await self._notify_admin(f"🛡 فروش VPN\nسفارش #{o['id']} | {esc(plan['title'])}\nپنل: {esc(panel['name'])} | نام: <code>{esc(name)}</code>\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان" + await self._who(o["user_id"]))
+        await self._notify_admin(await self._card("🛡 فروش جدید VPN", o["user_id"], [
+            ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("📦", "محصول", esc(plan["title"])), ("🌐", "پنل", esc(panel["name"])),
+            ("🏷", "نام سرویس", f"<code>{esc(name)}</code>"), ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
         await shop.finish_order(o["id"], f"vpn #{sid}")
 
     async def _store_new(self, o, plan, panel, name, user, meta):
@@ -854,7 +911,9 @@ class VPN:
             await self._apply_user(svc, u, sub_url=u.sub_url or svc["sub_url"], plan_id=plan_id, title=plan["title"])
         svc = await self.db.get_vpn_service(sid)
         await self.shop.say(svc["user_id"], "🔄 سرویس <code>{name}</code> تمدید شد.\n{info}", name=esc(svc["name"]), info=await self.info_line(svc, svc["user_id"]))
-        await self._notify_admin(f"🔄 تمدید VPN\nسفارش #{o['id']} | سرویس {esc(svc['name'])} | {esc(plan['title'])}\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان" + await self._who(o["user_id"]))
+        await self._notify_admin(await self._card("🔄 تمدید VPN", o["user_id"], [
+            ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("🏷", "سرویس", f"<code>{esc(svc['name'])}</code>"), ("📦", "محصول", esc(plan["title"])),
+            ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
         await self.shop.finish_order(o["id"], f"renew #{sid}")
 
     async def _fulfil_addon(self, o, sid, addon_id, custom=None):
@@ -883,24 +942,26 @@ class VPN:
                 await self._apply_user(svc, u)
         svc = await self.db.get_vpn_service(sid)
         await self.shop.say(svc["user_id"], "➕ بسته‌ی اضافه روی سرویس <code>{name}</code> اعمال شد.\n{info}", name=esc(svc["name"]), info=await self.info_line(svc, svc["user_id"]))
-        await self._notify_admin(f"➕ بسته‌ی افزودنی VPN\nسفارش #{o['id']} | سرویس {esc(svc['name'])} | {esc(ad['title'])}\nکاربر: <code>{o['user_id']}</code> | مبلغ: {fmt(o['amount'])} تومان" + await self._who(o["user_id"]))
+        await self._notify_admin(await self._card("➕ بسته‌ی افزودنی VPN", o["user_id"], [
+            ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("🏷", "سرویس", f"<code>{esc(svc['name'])}</code>"), ("📦", "بسته", esc(ad["title"])),
+            ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
         await self.shop.finish_order(o["id"], f"addon #{sid}")
 
-    async def _who(self, uid) -> str:
-        """خط «آیدی/نام کاربر» برای اعلان‌های ادمین (آیدی تلگرام + نام)؛ اگر کاربر پیدا نشد خالی."""
+    async def _card(self, title: str, uid, rows: list) -> str:
+        """اعلان مرتب برای ادمین: عنوان، چند سطر «برچسب: مقدار» و در انتها مشخصات کاربر (نام قابل‌کلیک، آیدی عددی قابل‌کپی، یوزرنیم).
+        یوزرنیم با علامت چپ‌به‌راست (LRM) می‌آید تا @ در متن راست‌به‌چپ جابه‌جا نشود."""
+        line = "┄┄┄┄┄┄┄┄┄┄┄┄┄┄"
+        out = [f"<b>{title}</b>", line] + [f"{e} {lab}: {val}" for e, lab, val in rows] + [line]
         try:
             u = await self.db.get_user(uid)
         except Exception:  # noqa: BLE001
             u = None
-        if not u:
-            return ""
-        parts = []
-        if u.get("username"):
-            parts.append("@" + esc(u["username"]))
-        name = " ".join(x for x in (u.get("first_name"), u.get("last_name")) if x)
-        if name:
-            parts.append(esc(name))
-        return ("\n🆔 آیدی: " + " · ".join(parts)) if parts else ""
+        name = " ".join(x for x in ((u or {}).get("first_name"), (u or {}).get("last_name")) if x) or "کاربر"
+        out.append(f'👤 کاربر: <a href="tg://user?id={uid}">{esc(name)}</a>')
+        out.append(f"🆔 آیدی عددی: <code>{uid}</code>")
+        if (u or {}).get("username"):
+            out.append(f"✈️ یوزرنیم: \u200e@{esc(u['username'])}\u200e")
+        return "\n".join(out)
 
     async def _notify_admin(self, text):
         if self._flag("vpn_notify_admin", "1"):
@@ -1188,7 +1249,7 @@ class VPN:
         if plan and plan["active"] and plan["panel_id"] == svc["panel_id"] and pflag(svc, "renew") and not svc["is_test"]:
             user = await self.db.get_user(svc["user_id"])
             rows.append([btn(f"{tr('⚡ تمدید همین پلن')} | {fmt(self.shop._personal(plan['price'], user))} {tr('ت')}", f"vpn:qk:{svc['id']}", role="action")])
-        rows.append([btn(tr("🔄 تمدید / مشاهده"), f"vpn:s:{svc['id']}", role="action")])
+        rows.append([btn(tr("🔄 تمدید / مشاهده"), f"vpn:s:{svc['id']}", role="action", okey="vpn:s:renew")])
         return ikb(rows)
 
     async def _auto_renew(self, svc, notified: set) -> bool:
@@ -1565,7 +1626,7 @@ class VPN:
         rows = []
         if svc["status"] != "pending_manual":
             if svc["is_test"]:
-                rows.append([btn(tr("🛒 خرید سرویس"), "vpn", role="action")])
+                rows.append([btn(tr("🛒 خرید سرویس"), "vpn", role="action", okey="vpn:buy")])
             else:
                 row = []
                 if pflag(svc, "renew"):
@@ -1573,7 +1634,7 @@ class VPN:
                 if row:
                     rows.append(row)
                 if self._flag("vpn_allow_addon", "1") and pflag(svc, "addon"):
-                    rows.append([btn(tr("➕ خرید حجم اضافه"), f"vpn:ad:{sid}:gb", role="action"), btn(tr("⏳ خرید زمان اضافه"), f"vpn:ad:{sid}:days", role="action")])
+                    rows.append([btn(tr("➕ خرید حجم اضافه"), f"vpn:ad:{sid}:gb", role="action"), btn(tr("⏳ خرید زمان اضافه"), f"vpn:ad:{sid}:days", role="action", okey="vpn:ad:addtime")])
                 if self._can_auto(svc):
                     on = bool(json.loads(svc["meta"] or "{}").get("auto"))
                     rows.append([btn(tr("🔁 تمدید خودکار: روشن ✅") if on else tr("🔁 تمدید خودکار: خاموش"), f"vpn:au:{sid}", role="action")])
@@ -1606,7 +1667,7 @@ class VPN:
             if pflag(svc, "report"):
                 row.append(btn(tr("⚠️ گزارش اختلال"), f"vpn:rp:{sid}", role="action"))
             if self.ops.show_button(svc):
-                row.append(btn(tr("📍 تغییر لوکیشن"), f"vpn:mv:{sid}", role="action"))
+                row.append(btn(tr("📍 تغییر لوکیشن"), f"vpn:mv:{sid}", role="action", okey="vpn:mv:move"))
             if pflag(svc, "udelete") and (svc["status"] == "expired" or (svc["expires_at"] and svc["expires_at"] < time.time())):
                 row.append(btn(tr("🗑 حذف سرویس منقضی"), f"vpn:dl:{sid}", role="reject"))
             if row:

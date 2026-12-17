@@ -1,11 +1,13 @@
 """بخش VPN در ربات برای کاربر: خرید، سرویس‌های من، تمدید، حجم/زمان اضافه، QR، لینک جدید و اکانت تست."""
 import json
+import re
 import time
 
 from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import CallbackQuery, CopyTextButton, InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import (CallbackQuery, CopyTextButton, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, Message, ReplyKeyboardMarkup,
+                           ReplyKeyboardRemove)
 
 from handlers_user import order_text
 from i18n import N_
@@ -16,7 +18,7 @@ from ui import cat_btn_kw
 from ui import plan_btn_kw, btn, esc, fmt, ikb
 from vpn_ops import MoveError
 from vpn_panels import PanelError
-from vpn_service import STATUS_FA, VpnError, ltr, pflag
+from vpn_service import STATUS_FA, VpnError, ltr, pextra, pflag
 
 router = Router()
 router.message.filter(F.chat.type == "private")
@@ -173,13 +175,20 @@ async def vpn_panel(cb: CallbackQuery, shop: Shop, tr):
 async def vpn_pick(cb: CallbackQuery, shop: Shop, state: FSMContext, tr):
     plan_id = int(cb.data.split(":")[2])
     try:
-        if (shop.s.get("vpn_name_mode") or "random") == "ask":
+        if shop.vpn.ask_name():
             plan = await shop.db.get_vpn_plan(plan_id)
             if not plan or not plan["active"]:
                 raise VpnError(N_("این پلن دیگر در دسترس نیست."))
             await state.set_state(VpnSt.name)
             await state.update_data(plan_id=plan_id)
-            await cb.message.answer(tr("نام کاربری دلخواه برای سرویس را بفرستید (۳ تا ۲۴ حرف کوچک انگلیسی، عدد یا _). برای انصراف /start:"))
+            mode = shop.s.get("vpn_name_mode")
+            if mode == "id_ask":
+                ask = tr("یک نام دلخواه برای سرویس بفرستید (۳ تا ۱۲ حرف کوچک انگلیسی یا عدد). آیدی عددی شما خودکار به انتهای آن اضافه می‌شود. برای انصراف /start:")
+            elif mode == "ask_random":
+                ask = tr("یک نام دلخواه برای سرویس بفرستید (۳ تا ۱۷ حرف کوچک انگلیسی یا عدد). یک کد تصادفی کوتاه به انتهای آن اضافه می‌شود. برای انصراف /start:")
+            else:
+                ask = tr("نام کاربری دلخواه برای سرویس را بفرستید (۳ تا ۲۴ حرف کوچک انگلیسی، عدد یا _). برای انصراف /start:")
+            await cb.message.answer(ask)
             await cb.answer()
             return
         oid = await shop.vpn.create_order(cb.from_user.id, plan_id)
@@ -203,7 +212,28 @@ async def vpn_name(m: Message, shop: Shop, state: FSMContext, tr):
 
 
 # ---------- اکانت تست ----------
+_PHONE_WAIT: dict[int, int | None] = {}        # کاربری که منتظر ارسال شماره است ← پنلی که تست می‌خواهد
+
+
+def _norm_phone(raw: str) -> str:
+    d = re.sub(r"\D", "", raw or "")
+    if d.startswith("00"):
+        d = d[2:]
+    if d.startswith("09") and len(d) == 11:
+        d = "98" + d[1:]
+    return d
+
+
 async def _give_test(cb: CallbackQuery, shop: Shop, tr, panel_id=None):
+    mode = shop.s.get("vpn_test_phone") or "off"
+    if mode != "off":                          # ضدتقلب چندحسابی: شماره‌ی خودِ کاربر (فقط یک‌بار گرفته می‌شود)
+        u = await shop.db.get_user(cb.from_user.id)
+        if not (u or {}).get("phone"):
+            _PHONE_WAIT[cb.from_user.id] = panel_id
+            kb = ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text=tr("📱 ارسال شماره‌ی من"), request_contact=True)]], resize_keyboard=True, one_time_keyboard=True)
+            await cb.message.answer(tr("برای دریافت اکانت تست، شماره‌ی تلفن خودتان را با دکمه‌ی زیر بفرستید (فقط برای جلوگیری از سوءاستفاده؛ شماره هیچ‌جا نمایش داده نمی‌شود)."), reply_markup=kb)
+            await cb.answer()
+            return
     try:
         sid = await shop.vpn.create_test(cb.from_user.id, panel_id)
     except VpnError as e:
@@ -212,6 +242,29 @@ async def _give_test(cb: CallbackQuery, shop: Shop, tr, panel_id=None):
     svc = await shop.db.get_vpn_service(sid)
     await shop.vpn.send_service(cb.from_user.id, svc, new=True)
     await cb.answer()
+
+
+@router.message(F.contact)
+async def vpn_test_contact(m: Message, shop: Shop, tr):
+    uid = m.from_user.id
+    if uid not in _PHONE_WAIT:
+        return
+    panel_id = _PHONE_WAIT.pop(uid)
+    c = m.contact
+    if c.user_id != uid:                       # شماره‌ی شخص دیگر پذیرفته نمی‌شود
+        await m.answer(tr("فقط شماره‌ی خودتان را با دکمه‌ی «ارسال شماره» بفرستید."), reply_markup=ReplyKeyboardRemove())
+        return
+    phone = _norm_phone(c.phone_number)
+    if (shop.s.get("vpn_test_phone") or "off") == "iran" and not (phone.startswith("98") and len(phone) == 12):
+        await m.answer(tr("فقط شماره‌های ایران (+98) پذیرفته می‌شود."), reply_markup=ReplyKeyboardRemove())
+        return
+    owner = await shop.db.phone_owner(phone)
+    if owner and owner != uid:
+        await m.answer(tr("این شماره قبلاً برای حساب دیگری ثبت شده است."), reply_markup=ReplyKeyboardRemove())
+        return
+    await shop.db.set_user_phone(uid, phone)
+    await m.answer(tr("✅ شماره‌ی شما ثبت شد."), reply_markup=ReplyKeyboardRemove())
+    await _give_test(MsgAsCb(m), shop, tr, panel_id)
 
 
 class MsgAsCb:
@@ -225,20 +278,49 @@ class MsgAsCb:
             await self.message.answer(text)
 
 
+def _panel_rows(panels, tr):
+    return [[btn(("✅ " if used else "🎁 ") + p["name"] + (" — " + tr("استفاده شده") if used else ""), f"vpn:test:{p['id']}", role="action")] for p, used in panels[:30]]
+
+
 @router.callback_query(F.data.in_({"vpn:test", "vpn:tests"}))
 async def vpn_tests(cb: CallbackQuery, shop: Shop, tr):
-    """دکمه‌ی جدای «اکانت تست رایگان»: همیشه دیده می‌شود. اگر چند پنل تست روشن است ابتدا انتخاب پنل؛ اگر کاربر سهمش را گرفته باشد پیام «استفاده کردید»."""
+    """دکمه‌ی جدای «اکانت تست رایگان»: همیشه دیده می‌شود. اگر ادمین پنل‌ها را در «دسته‌های اکانت تست» گروه‌بندی کرده باشد ابتدا دسته‌ها نشان
+    داده می‌شوند و داخل هر دسته پنل‌هایش؛ وگرنه اگر چند پنل تست روشن باشد انتخاب پنل؛ اگر کاربر سهمش را گرفته باشد پیام «استفاده کردید»."""
     panels = await shop.vpn.test_panels(cb.from_user.id)
     if not panels:
         await cb.answer(tr("اکانت تست در حال حاضر در دسترس نیست."), show_alert=True)
         return
+    cats = [c for c in await shop.db.list_cats("test", active_only=True)
+            if any(int(pextra(p).get("test_cat") or 0) == c["id"] for p, _ in panels)]
+    if cats:
+        cat_ids = {c["id"] for c in cats}
+        rows = [[btn(f"📁 {c['title']}", f"vpn:testc:{c['id']}", role="action", **cat_btn_kw(c))] for c in cats]
+        rows += _panel_rows([(p, u) for p, u in panels if int(pextra(p).get("test_cat") or 0) not in cat_ids], tr)    # پنل‌های بدون دسته
+        rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
+        await cb.message.answer(tr("🎁 <b>اکانت تست رایگان</b>\nیک دسته را انتخاب کنید:"), reply_markup=ikb(rows))
+        await cb.answer()
+        return
     if len(panels) > 1:
-        rows = [[btn(("✅ " if used else "🎁 ") + p["name"] + (" — " + tr("استفاده شده") if used else ""), f"vpn:test:{p['id']}", role="action")] for p, used in panels[:30]]
+        rows = _panel_rows(panels, tr)
         rows.append([btn(tr("🔙 منوی اصلی"), "menu", role="back")])
         await cb.message.answer(tr("🎁 <b>اکانت تست رایگان</b>\nپنل (لوکیشن) مورد نظر را انتخاب کنید:"), reply_markup=ikb(rows))
         await cb.answer()
         return
     await _give_test(cb, shop, tr, panels[0][0]["id"])
+
+
+@router.callback_query(F.data.regexp(r"^vpn:testc:\d+$"))
+async def vpn_test_cat(cb: CallbackQuery, shop: Shop, tr):
+    cid = int(cb.data.split(":")[2])
+    panels = [(p, u) for p, u in await shop.vpn.test_panels(cb.from_user.id) if int(pextra(p).get("test_cat") or 0) == cid]
+    c = await shop.db.get_cat(cid)
+    if not panels or not c or not c["active"]:
+        await cb.answer(tr("اکانت تست در حال حاضر در دسترس نیست."), show_alert=True)
+        return
+    rows = _panel_rows(panels, tr)
+    rows.append([btn(tr("🔙 بازگشت"), "vpn:tests", role="back")])
+    await cb.message.answer(tr("🎁 <b>اکانت تست رایگان — {t}</b>\nپنل (لوکیشن) مورد نظر را انتخاب کنید:", t=esc(c["title"])), reply_markup=ikb(rows))
+    await cb.answer()
 
 
 @router.callback_query(F.data.regexp(r"^vpn:test:\d+$"))
@@ -262,7 +344,7 @@ async def _list(cb: CallbackQuery, shop: Shop, tr, page=0):
     if page > 0:
         nav.append(btn("◀️", f"vpn:pg:{page - 1}", role="back"))
     if (page + 1) * PER_PAGE < total:
-        nav.append(btn("▶️", f"vpn:pg:{page + 1}", role="action"))
+        nav.append(btn("▶️", f"vpn:pg:{page + 1}", role="action", okey="vpn:pg:next"))
     if nav:
         rows.append(nav)
     rows.append([btn(tr("🛒 خرید سرویس جدید"), "vpn", role="action"), btn(tr("🔙 منوی اصلی"), "menu", role="back")])
@@ -337,7 +419,7 @@ async def vpn_revoke_ask(cb: CallbackQuery, shop: Shop, tr):
         await cb.answer(tr("این قابلیت غیرفعال است."), show_alert=True)
         return
     await cb.message.answer(tr("⚠️ با ساخت لینک جدید، لینک فعلی دیگر کار نمی‌کند. ادامه می‌دهید؟"),
-                            reply_markup=ikb([[btn(tr("✅ بله، لینک جدید"), f"vpn:rv2:{svc['id']}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="reject")]]))
+                            reply_markup=ikb([[btn(tr("✅ بله، لینک جدید"), f"vpn:rv2:{svc['id']}", role="confirm", okey="vpn:yes_link"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="reject", okey="vpn:s:cancel")]]))
     await cb.answer()
 
 
@@ -620,7 +702,7 @@ async def vpn_transfer_target(m: Message, shop: Shop, state: FSMContext, tr):
         await m.answer(tr("کاربر مقصد پیدا نشد (او باید قبلاً ربات را استارت کرده باشد)."))
         return
     await m.answer(tr("⚠️ سرویس {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.", n=f"<code>{esc(svc['name'])}</code>", u=f"<code>{t}</code>"),
-                   reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:tf2:{svc['id']}:{t}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="reject")]]))
+                   reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:tf2:{svc['id']}:{t}", role="confirm", okey="vpn:yes_move"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="reject", okey="vpn:s:cancel")]]))
 
 
 @router.callback_query(F.data.startswith("vpn:tf2:"))
@@ -646,7 +728,7 @@ async def vpn_refund_ask(cb: CallbackQuery, shop: Shop, tr):
         await cb.answer(tr(why), show_alert=True)
         return
     await cb.message.answer(tr("💸 با بازگشت وجه، سرویس حذف و مبلغ سفارش به کیف پول شما برمی‌گردد. ادامه می‌دهید؟"),
-                            reply_markup=ikb([[btn(tr("✅ بله، بازگشت وجه"), f"vpn:rfd2:{svc['id']}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="reject")]]))
+                            reply_markup=ikb([[btn(tr("✅ بله، بازگشت وجه"), f"vpn:rfd2:{svc['id']}", role="confirm", okey="vpn:yes_refund"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="reject", okey="vpn:s:cancel")]]))
     await cb.answer()
 
 
@@ -665,7 +747,7 @@ async def vpn_delete_ask(cb: CallbackQuery, shop: Shop, tr):
     if not svc:
         return
     await cb.message.answer(tr("🗑 این سرویس منقضی برای همیشه حذف شود؟"),
-                            reply_markup=ikb([[btn(tr("✅ بله، حذف"), f"vpn:dl2:{svc['id']}", role="reject"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="back")]]))
+                            reply_markup=ikb([[btn(tr("✅ بله، حذف"), f"vpn:dl2:{svc['id']}", role="reject", okey="vpn:yes_del"), btn(tr("❌ انصراف"), f"vpn:s:{svc['id']}", role="back", okey="vpn:s:cancel")]]))
     await cb.answer()
 
 
@@ -714,7 +796,7 @@ async def vpn_move_confirm(cb: CallbackQuery, shop: Shop, tr):
     tm = tr("نامحدود") if not days else tr("{d} روز", d=days)
     await cb.message.answer(tr("📍 انتقال به «{p}»", p=esc(dst["name"])) + "\n" + tr("حجم باقی‌مانده: {v}", v=vol) + "\n" + tr("زمان باقی‌مانده: {t}", t=tm)
                             + "\n\n" + tr("لینک اشتراک قبلی بعد از انتقال کار نمی‌کند و لینک جدید برای شما ارسال می‌شود. ادامه می‌دهید؟"),
-                            reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:mvg:{sid}:{pid}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:rf:{sid}", role="reject")],
+                            reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:mvg:{sid}:{pid}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:rf:{sid}", role="reject", okey="vpn:rf:cancel")],
                                                   [btn(tr("🔙 بازگشت"), f"vpn:mv:{sid}", role="back")]]))
     await cb.answer()
 
@@ -832,7 +914,7 @@ async def agent_cv_start(cb: CallbackQuery, shop: Shop, state: FSMContext, tr):
     await state.set_state(VpnSt.agent_cv)
     await cb.message.answer(tr("➕ <b>خرید پنل نمایندگی با حجم دلخواه</b>\nحداقل حجم: {a} گیگابایت\nحداکثر حجم: {b} گیگابایت\nقیمت هر گیگابایت: {p} تومان\n\nحجم دلخواه را (فقط عدد، به گیگابایت) بفرستید.",
                                 a=f"{cv['min']:g}", b=f"{cv['max']:g}", p=fmt(shop._personal(cv["price"], u))),
-                            reply_markup=ikb([[btn(tr("🔙 بازگشت"), "vpn:agh", role="back")]]))
+                            reply_markup=ikb([[btn(tr("🔙 بازگشت"), "vpn:agh", role="back", okey="vpn:agh:back")]]))
     await cb.answer()
 
 
@@ -978,7 +1060,7 @@ async def agent_transfer_target(m: Message, shop: Shop, state: FSMContext, tr):
         await m.answer(tr("کاربر مقصد پیدا نشد (او باید قبلاً ربات را استارت کرده باشد)."))
         return
     await m.answer(tr("⚠️ پنل نمایندگی {n} به کاربر {u} منتقل شود؟ پس از انتقال دیگر مال شما نیست.", n=f"<code>{esc(ag['username'])}</code>", u=f"<code>{t}</code>"),
-                   reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:agx2:{ag['id']}:{t}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:ag:{ag['id']}", role="reject")]]))
+                   reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:agx2:{ag['id']}:{t}", role="confirm", okey="vpn:yes_move"), btn(tr("❌ انصراف"), f"vpn:ag:{ag['id']}", role="reject", okey="vpn:ag:cancel")]]))
 
 
 @router.callback_query(F.data.regexp(r"^vpn:agx2:\d+:\d+$"))
@@ -1022,7 +1104,7 @@ async def agent_move_confirm(cb: CallbackQuery, shop: Shop, tr):
         await cb.answer(tr("این لوکیشن در دسترس نیست."), show_alert=True)
         return
     await cb.message.answer(tr("📍 انتقال به «{p}»", p=esc(dst["name"])) + "\n\n" + tr("آدرس و رمز پنل نمایندگی شما عوض می‌شود. کاربرانی که قبلاً داخل پنل قبلی ساخته‌اید خودکار منتقل نمی‌شوند و باید برای آن‌ها با پشتیبانی هماهنگ کنید. ادامه می‌دهید؟"),
-                            reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:agmg:{aid}:{pid}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:ag:{aid}", role="reject")],
+                            reply_markup=ikb([[btn(tr("✅ بله، منتقل کن"), f"vpn:agmg:{aid}:{pid}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:ag:{aid}", role="reject", okey="vpn:ag:cancel")],
                                                   [btn(tr("🔙 بازگشت"), f"vpn:agm:{aid}", role="back")]]))
     await cb.answer()
 
@@ -1087,7 +1169,7 @@ async def agent_pw_ask(cb: CallbackQuery, shop: Shop, tr):
     if not ag:
         return
     await cb.message.answer(tr("⚠️ رمز فعلی پنل تغییر می‌کند و رمز جدید برای شما ارسال می‌شود. ادامه می‌دهید؟"),
-                            reply_markup=ikb([[btn(tr("✅ بله، رمز جدید"), f"vpn:agw2:{ag['id']}", role="confirm"), btn(tr("❌ انصراف"), f"vpn:ag:{ag['id']}", role="reject")]]))
+                            reply_markup=ikb([[btn(tr("✅ بله، رمز جدید"), f"vpn:agw2:{ag['id']}", role="confirm", okey="vpn:yes_pw"), btn(tr("❌ انصراف"), f"vpn:ag:{ag['id']}", role="reject", okey="vpn:ag:cancel")]]))
     await cb.answer()
 
 
