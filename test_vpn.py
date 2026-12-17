@@ -153,15 +153,17 @@ async def run(tmp):
     ok("جدول‌های «عنوان | وضعیت» و لیست کاربران")
     # ویزارد «افزودن محصول» مثل میرزا
     await feed(dp, bot, callback_query=cbq(1, "adm:vpn:pna"))
-    for t in ("30 روزه 50 گیگ", "n", "/all", "50", "30", "150000", "یادداشت تست"):
+    for t in ("30 روزه 50 گیگ", "/all", "50", "30", "150000", "یادداشت تست"):      # سؤال «نوع کاربر» از ویزارد برداشته شد؛ پلن جدید برای کاربر عادی (f) است
         await feed(dp, bot, message=msg(1, t))
     plans = [p for p in await db.list_vpn_plans() if p["title"].startswith("30 روزه")]
-    assert len(plans) == 2 and all(p["utype"] == "n" and p["note"] == "یادداشت تست" and p["price"] == 150000 for p in plans), plans
+    assert len(plans) == 2 and all(p["utype"] == "f" and p["note"] == "یادداشت تست" and p["price"] == 150000 for p in plans), plans
+    for p in plans:                                  # نمایش بر اساس سطح کاربر هنوز در منطق هست؛ فقط از ویزارد برداشته شده
+        await db.update_vpn_plan(p["id"], utype="n")
     assert not [p for p in await shop.vpn.plans_for(await db.get_user(5)) if p["utype"] == "n"]
     await db.set_vpn_level(5, "n")
     assert [p for p in await shop.vpn.plans_for(await db.get_user(5)) if p["utype"] == "n"]
     await db.set_vpn_level(5, "f")
-    ok("ویزارد محصول: نوع کاربر، همه موقعیت‌ها، یادداشت؛ نمایش فقط برای همان نوع")
+    ok("ویزارد محصول: همه موقعیت‌ها، یادداشت (بدون سؤال نوع کاربر)؛ نمایش فقط برای همان نوع")
 
     # کارت کاربر و عملیات
     for a_, expect in (("bp", None), ):
@@ -199,6 +201,8 @@ async def run(tmp):
     ok("مانیتورینگ سرور")
     assert "نودها" in txt and "DE-1" in txt and "NL-2" in txt and "🟢 متصل" in txt and "🔴 خطا" in txt and "connection refused" in txt and "1/2" in txt, txt
     ok("وضعیت هر نود جداگانه")
+    assert "37.5%" in txt and "سرعت لحظه‌ای" in txt and "2.00" in txt and "پردازنده" in txt and "رم" in txt, txt
+    ok("CPU/RAM/سرعت لحظه‌ای هر نود")
     await db.close()
     await srv.close()
 

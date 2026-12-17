@@ -138,7 +138,7 @@ async def run(tmp):
         p = await db.get_payment(pid)
         amts.append(p["pay_amount"])
         ok(p["amount"] == 50000 and 50001 <= p["pay_amount"] <= 50999, "مبلغ یکتا در بازه: " + str(p["pay_amount"]))
-        ok(f"<code>{p['pay_amount']}</code>" in text and kb and any(b.copy_text and b.copy_text.text == str(p["pay_amount"]) for r in kb.inline_keyboard for b in r), "مبلغ قابل کپی")
+        ok(f"<code>{p['pay_amount']}</code>" in text and f"\n<code>{p['pay_amount']}</code>" not in text and kb and any(b.copy_text and b.copy_text.text == str(p["pay_amount"]) for r in kb.inline_keyboard for b in r), "مبلغ قابل کپی")
     ok(len(set(amts)) == len(amts), "مبلغ‌ها یکتا")
     # پیامک با مبلغ یکتا فقط همان پرداخت را تأیید می‌کند
     tgt = await db.get_payment(pid)

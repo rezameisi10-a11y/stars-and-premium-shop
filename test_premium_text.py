@@ -2,7 +2,7 @@
 import os, sys
 from types import SimpleNamespace as NS
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from premium_text import (bare, check_html, has_premium, kind_of, looks_like_label, norm, placeholders_missing, section_of, strip_tg_emoji, to_html)
+from premium_text import (bare, check_html, has_premium, kind_of, looks_like_label, norm, placeholders_missing, plain_note, section_of, split_title, strip_tg_emoji, to_html)
 
 
 def ok(c, n):
@@ -78,4 +78,13 @@ cur = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspat
 ok(cur == extract_sections.build(), "locales/_sections.json با کد هم‌خوان است (python3 tools/extract_sections.py)")
 import text_index
 ok(text_index.SOURCES == srcs and text_index.SECTIONS == cur, "text_index.py با کد و locales هم‌خوان است")
+# عنوان پلن با ایموجی پریمیوم ← آیکون دکمه
+ok(split_title("🔥 ۱۰ گیگ یک ماهه", [ce(0, 2, "111")]) == ("۱۰ گیگ یک ماهه", "111"), "ایموجی اول عنوان")
+mid = "۱۰ گیگ 🔥 یک ماهه"; off = len("۱۰ گیگ ".encode("utf-16-le")) // 2
+ok(split_title(mid, [ce(off, 2, "222")]) == ("۱۰ گیگ یک ماهه", "222"), "ایموجی وسط عنوان (فاصله‌ی دوتایی جمع می‌شود)")
+two = "🔥 ۱۰ گیگ 💎"; off2 = len("🔥 ۱۰ گیگ ".encode("utf-16-le")) // 2
+ok(split_title(two, [ce(off2, 2, "9"), ce(0, 2, "1")]) == ("۱۰ گیگ 💎", "1"), "فقط اولین ایموجی آیکون می‌شود")
+ok(split_title("  ۱۰ گیگ ", None) == ("۱۰ گیگ", ""), "بدون ایموجی پریمیوم")
+ok(plain_note('<tg-emoji emoji-id="1">🇺🇸</tg-emoji> مولتی <b>لوکیشن</b>') == "🇺🇸 مولتی لوکیشن", "یادداشت برای مینی‌اپ")
+ok(plain_note(None) == "" and plain_note("ساده") == "ساده", "یادداشت خالی/ساده")
 print("PREMIUM TEXT DONE")
