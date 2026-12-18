@@ -77,9 +77,12 @@ class AgentSales:
         return self.enabled() and bool(await self.db.list_agent_plans(active_only=True))
 
     async def plans_for(self, user):
+        from vpn_service import plan_visible_to
         out = []
         for p in await self.db.list_agent_plans(active_only=True):
             p = dict(p)
+            if not plan_visible_to(p, (user or {}).get("id") or 0):      # «نمایش فقط برای کاربران مشخص»
+                continue
             p["user_price"] = self.shop._personal(p["price"], user)
             out.append(p)
         return out
@@ -191,6 +194,9 @@ class AgentSales:
         plan = await self.db.get_agent_plan(plan_id)
         panel = await self.db.get_vpn_panel(plan["panel_id"]) if plan else None
         await self._check_plan(plan, panel)
+        from vpn_service import plan_visible_to
+        if not plan_visible_to(plan, user_id):
+            raise VpnError(N_("این پلن دیگر در دسترس نیست."))
         if name:
             name = await self.make_name(panel["id"], user_id, name)
         user = await self.db.get_user(user_id)

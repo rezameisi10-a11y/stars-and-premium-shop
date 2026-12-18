@@ -143,7 +143,8 @@ async def _detail(cb, shop: Shop, cid):
         await cb.answer("پیدا نشد", show_alert=True)
         return
     n = (await _cat_counts(shop, c["kind"])).get(cid, 0)
-    text = (f"📁 <b>{esc(c['title'])}</b>{' 🌟' if c.get('emoji') else ''} — {KIND_FA[c['kind']]}\nرنگ دکمه: {STYLE_FA[c['style']]}\nوضعیت: {'✅ فعال' if c['active'] else '⛔ غیرفعال'}\n{"تعداد پنل" if c["kind"] == "test" else "تعداد پلن"}: {n}")
+    count_label = "تعداد پنل" if c["kind"] == "test" else "تعداد پلن"
+    text = (f"📁 <b>{esc(c['title'])}</b>{' 🌟' if c.get('emoji') else ''} — {KIND_FA[c['kind']]}\nرنگ دکمه: {STYLE_FA[c['style']]}\nوضعیت: {'✅ فعال' if c['active'] else '⛔ غیرفعال'}\n{count_label}: {n}")
     rows = [[btn("✏️ تغییر نام", f"adm:vc:rn:{cid}", role="admin"), btn("🎨 رنگ: " + STYLE_FA[c["style"]], f"adm:vc:cl:{cid}", role="admin")],
             [btn("🖧 انتخاب پنل‌ها" if c["kind"] == "test" else "📦 انتخاب پلن‌ها", f"adm:vc:pl:{cid}", role="action"), btn("⛔ غیرفعال" if c["active"] else "✅ فعال", f"adm:vc:tg:{cid}", role="admin")],
             [btn("🗑 حذف دسته", f"adm:vc:dl:{cid}", role="reject")] + ([btn("✖️ حذف آیکون پریمیوم", f"adm:vc:ex:{cid}", role="reject")] if c.get("emoji") else []),

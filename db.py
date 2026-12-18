@@ -111,6 +111,7 @@ MIGRATIONS = [
     ("vpn_plans", "only_users", "TEXT NOT NULL DEFAULT ''"),
     ("users", "phone", "TEXT NOT NULL DEFAULT ''"),
     ("vpn_agent_plans", "cat_id", "INTEGER NOT NULL DEFAULT 0"),
+    ("vpn_agent_plans", "only_users", "TEXT NOT NULL DEFAULT ''"),
     ("users", "referrer_id", "INTEGER"),
     ("users", "last_seen", "INTEGER"),
     ("users", "lang", "TEXT"),

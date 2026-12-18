@@ -8,7 +8,8 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import CallbackQuery, Message
 
 from admin_common import TXT, back_row, make_router, view
-from admin_vpn import _num, _ask_kb
+from admin_vpn import _num, _ask_kb, _parse_users
+from vpn_service import plan_only
 from service import Shop
 from premium_text import check_html, safe_html, split_title, to_html
 from ui import btn, esc, fmt, ikb
@@ -68,7 +69,8 @@ def plan_card(p) -> str:
     return (f"🧑‍💼 <b>{esc(p['title'])}</b> — {'✅ فعال' if p['active'] else '⚫️ غیرفعال'}\nپنل: {esc(p['panel_name'])} ({p['panel_type']})\n"
             f"مدت: {p['days'] or '∞'} روز" + ("\n" + " | ".join(extra) if extra else "") +
             f"\nقیمت: {fmt(p['price'])} تومان\nحجم/زمان اضافه: {'✅ روشن' if p.get('addon_on', 1) else '⛔ خاموش'}"
-            + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else ""))
+            + (f"\n📝 {safe_html(p['note'])}" if p.get("note") else "")
+            + (f"\n👁 فقط برای {len(plan_only(p))} کاربر مشخص نمایش داده می‌شود" if plan_only(p) else ""))
 
 
 # ============================================================ پلن‌ها
@@ -92,6 +94,7 @@ async def cb_plan(cb: CallbackQuery, shop: Shop):
     rows = [[btn("⏯ فعال/غیرفعال", f"adm:vpn:agpt:{pid}", role="action"), btn("🗑 حذف", f"adm:vpn:agpd:{pid}", role="reject")],
             [btn("➕ حجم/زمان اضافه: " + ("روشن ✅" if p.get("addon_on", 1) else "خاموش ⛔"), f"adm:vpn:agpo:{pid}", role="action"),
              btn("📦 بسته‌های افزودنی", f"adm:vpn:agao:{pid}", role="admin")],
+            [btn("👁 نمایش برای کاربران خاص", f"adm:vpn:agou:{pid}", role="admin")],
             [btn("✏️ حجم/زمان دلخواه", f"adm:vpn:agco:{pid}", role="admin"), btn("🎨 رنگ و ایموجی دکمه‌ها", f"adm:vpn:pb:a:{pid}", role="admin")]]
     fields = [f for f in EDITABLE if f in ("title", "days", "price", "note") or (f in ("traffic_gb", "max_users") and p["panel_type"] == "pasarguard")]
     lab = {"title": "عنوان", "days": "روز", "price": "قیمت", "note": "یادداشت", "traffic_gb": "حجم", "max_users": "سقف کاربر"}
@@ -100,6 +103,52 @@ async def cb_plan(cb: CallbackQuery, shop: Shop):
     rows.append(back_row("adm:vpn:agp"))
     await view(cb, plan_card(p), ikb(rows))
     await cb.answer()
+
+
+async def _only_view(cb: CallbackQuery, shop: Shop, pid: int):
+    p = await shop.db.get_agent_plan(pid)
+    ids = plan_only(p)
+    rows = [[btn("➕ افزودن کاربر (یک یا چند)", f"adm:vpn:agoa:{pid}", role="confirm")]]
+    rows += [[btn(f"❌ {u}", f"adm:vpn:agor:{pid}:{u}", role="reject")] for u in ids[:40]]
+    if ids:
+        rows.append([btn("🧹 برداشتن محدودیت (نمایش برای همه)", f"adm:vpn:agoc:{pid}", role="reject")])
+    rows.append(back_row(f"adm:vpn:agpv:{pid}"))
+    await view(cb, f"👁 <b>نمایش پلن «{esc(p['title'])}»</b>\n" + (f"فقط این {len(ids)} کاربر آن را می‌بینند و می‌خرند. برای برداشتن هرکدام روی آیدی بزنید."
+               if ids else "الان برای همه نمایش داده می‌شود. با «افزودن کاربر» آن را فقط برای چند نفر مشخص کنید."), ikb(rows))
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:agou:\d+$"))
+async def cb_only(cb: CallbackQuery, shop: Shop):
+    await _only_view(cb, shop, int(cb.data.split(":")[3]))
+    await cb.answer()
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:agoa:\d+$"))
+async def cb_only_add(cb: CallbackQuery, state: FSMContext):
+    pid = int(cb.data.split(":")[3])
+    await state.set_state(AG.wiz)
+    await state.update_data(flow="aponly", pid=pid)
+    await cb.message.answer("آیدی عددی یک یا چند کاربر را بفرستید (با فاصله، ویرگول یا خط جدید جدا کنید؛ @یوزرنیمِ کاربرِ ربات هم قبول است):",
+                            reply_markup=_ask_kb(f"adm:vpn:agou:{pid}"))
+    await cb.answer()
+
+
+@router.callback_query(F.data.startswith("adm:vpn:agor:"))
+async def cb_only_remove(cb: CallbackQuery, shop: Shop):
+    _, _, _, pid, uid = cb.data.split(":")
+    p = await shop.db.get_agent_plan(int(pid))
+    ids = [x for x in plan_only(p) if str(x) != uid]
+    await shop.db.update_agent_plan(int(pid), only_users=",".join(map(str, ids)))
+    await _only_view(cb, shop, int(pid))
+    await cb.answer("برداشته شد")
+
+
+@router.callback_query(F.data.regexp(r"^adm:vpn:agoc:\d+$"))
+async def cb_only_clear(cb: CallbackQuery, shop: Shop):
+    pid = int(cb.data.split(":")[3])
+    await shop.db.update_agent_plan(pid, only_users="")
+    await _only_view(cb, shop, pid)
+    await cb.answer("برای همه نمایش داده می‌شود")
 
 
 @router.callback_query(F.data.startswith("adm:vpn:agpo:"))
@@ -315,6 +364,19 @@ def _val(key, text):
 async def wiz_text(m: Message, shop: Shop, state: FSMContext):
     d = await state.get_data()
     flow = d.get("flow")
+    if flow == "aponly":
+        found, miss = await _parse_users(shop, m.text)
+        if not found:
+            await m.answer("❌ آیدی عددی (یا @یوزرنیمِ کاربرِ ربات) را بفرستید.")
+            return
+        await state.clear()
+        p = await shop.db.get_agent_plan(d["pid"])
+        ids = plan_only(p)
+        ids += [x for x in found if x not in ids]
+        await shop.db.update_agent_plan(d["pid"], only_users=",".join(map(str, ids)))
+        await m.answer(f"✅ {len(found)} کاربر اضافه شد؛ حالا این پلن فقط برای {len(ids)} کاربر مشخص نمایش داده می‌شود." + (("\n⚠️ پیدا نشد: " + esc(" ".join(miss[:10]))) if miss else ""),
+                       reply_markup=ikb([back_row(f"adm:vpn:agou:{d['pid']}")]))
+        return
     if flow == "pedit":
         eid = ""
         try:

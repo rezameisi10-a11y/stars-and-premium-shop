@@ -1758,6 +1758,30 @@
   "scope": "admin"
  },
  {
+  "key": "adm:vpn:agoa",
+  "text": "➕ افزودن کاربر (یک یا چند)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agoc",
+  "text": "🧹 برداشتن محدودیت (نمایش برای همه)",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agor",
+  "text": "❌",
+  "dyn": true,
+  "scope": "admin"
+ },
+ {
+  "key": "adm:vpn:agou",
+  "text": "👁 نمایش برای کاربران خاص",
+  "dyn": false,
+  "scope": "admin"
+ },
+ {
   "key": "adm:vpn:agp",
   "text": "🧑‍💼 پلن‌های نمایندگی",
   "dyn": false,
