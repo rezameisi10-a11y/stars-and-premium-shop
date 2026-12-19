@@ -116,6 +116,7 @@ async def hub(shop: Shop):
             [btn("🔎 جستجو", "adm:vpn:find", role="admin"), btn("🆕 ساخت سرویس دستی", "adm:vpn:new", role="admin")],
             [btn("🧑‍💼 پلن‌های نمایندگی", "adm:vpn:agp", role="admin"), btn("🗂 نماینده‌ها", "adm:vpn:agl:all:0", role="admin")],
             [btn("📁 دسته‌بندی پلن‌ها", "adm:vc", role="admin")],
+            [btn("📈 آمار کلی", "adm:vpn:stats", role="admin")],
             [btn("📊 وضعیت قابلیت‌ها", "adm:vpn:ft", role="admin"), btn("🩺 سلامت پنل‌ها", "adm:vpn:hl", role="admin")],
             [btn("🧰 عملیات گروهی", "adm:vpn:bk", role="admin"), btn("⚙️ تنظیمات", "adm:vpn:st", role="admin")]]
     if pend:
@@ -129,6 +130,17 @@ async def cb_hub(cb: CallbackQuery, shop: Shop, state: FSMContext):
     await state.clear()
     text, kb = await hub(shop)
     await view(cb, text, kb)
+    await cb.answer()
+
+
+@router.callback_query(F.data == "adm:vpn:stats")
+async def cb_stats(cb: CallbackQuery, shop: Shop):
+    """آمار کلی فروش VPN؛ همان متن در تاپیک «گزارش» گروه هم فرستاده می‌شود (اگر گروه وصل و روشن باشد)."""
+    import vpn_stats
+    text = await vpn_stats.stats_text(shop)
+    sent = await shop.group.post("reports", text)
+    note = "\n\n✅ در تاپیک «گزارش» گروه هم ارسال شد." if sent else ("\n\nℹ️ گروه گزارش وصل/روشن نیست، فقط اینجا نمایش داده شد." if not shop.group.enabled() else "\n\n⚠️ ارسال به گروه انجام نشد.")
+    await view(cb, text + note, ikb([[btn("🔄 بروزرسانی", "adm:vpn:stats", role="action")], back_row("adm:vpn")]))
     await cb.answer()
 
 
