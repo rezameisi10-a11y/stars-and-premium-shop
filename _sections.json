@@ -2197,27 +2197,27 @@
 "حذف شد.": [
 "vpn_agent.py:admin_delete",
 "msg",
-992
+997
 ],
 "⏰ پنل نمایندگی <code>{n}</code> منقضی و غیرفعال شد. برای فعال‌سازی دوباره تمدید کنید.": [
 "vpn_agent.py:_expire",
 "msg",
-577
+582
 ],
 "↩️ پنل نمایندگی شما به لوکیشن قبلی برگشت. آدرس و مشخصات ورود:": [
 "vpn_agent.py:notify_moved",
 "msg",
-896
+901
 ],
 "📍 پنل نمایندگی شما به لوکیشن جدید منتقل شد؛ حجم و زمان باقی‌مانده حفظ شد. آدرس و مشخصات ورود جدید:": [
 "vpn_agent.py:notify_moved",
 "msg",
-897
+902
 ],
 "نماینده ساخته و برای کاربر ارسال شد.": [
 "vpn_agent.py:admin_create",
 "msg",
-1027
+1032
 ],
 "مقدار خارج از بازه‌ی مجاز است.": [
 "vpn_agent.py:cv_quote",
@@ -2247,47 +2247,47 @@
 "ثبت شد.": [
 "vpn_agent.py:admin_action",
 "msg",
-712
+717
 ],
 "حجم این پنل نمایندگی تمام شده است؛ ابتدا حجم اضافه بخرید یا تمدید کنید.": [
 "vpn_agent.py:move",
 "msg",
-822
+827
 ],
 "زمان این پنل نمایندگی تمام شده است؛ ابتدا تمدید کنید.": [
 "vpn_agent.py:move",
 "msg",
-824
+829
 ],
 "این انتقال قبلاً برگردانده شده یا پیدا نشد.": [
 "vpn_agent.py:revert_move",
 "msg",
-867
+872
 ],
 "این نماینده بعد از آن انتقال تغییر کرده است؛ از صفحه‌ی خودش اقدام کنید.": [
 "vpn_agent.py:revert_move",
 "msg",
-872
+877
 ],
 "حذف شد و مبلغ به کیف پول برگشت.": [
 "vpn_agent.py:admin_delete",
 "msg",
-998
+1003
 ],
 "پلن پیدا نشد.": [
 "vpn_agent.py:admin_create",
 "msg",
-1007
+1012
 ],
 "کاربر پیدا نشد.": [
 "vpn_agent.py:admin_create",
 "msg",
-1009
+1014
 ],
 "این پنل از ساخت نماینده پشتیبانی نمی‌کند.": [
 "vpn_agent.py:admin_create",
 "msg",
-1012
+1017
 ],
 "نام کاربری نامعتبر است (انگلیسی، حداقل ۴ و حداکثر ۴۰ حرف کوچک، عدد یا _).": [
 "vpn_agent.py:make_name",
@@ -2302,92 +2302,92 @@
 "📉 حجم پنل نمایندگی <code>{n}</code> تمام شد و غیرفعال شد. برای ادامه تمدید کنید.": [
 "vpn_agent.py:sync",
 "msg",
-541
+546
 ],
 "🔄 تمدید / مشاهده": [
 "vpn_agent.py:quick_kb",
 "btn",
-632
+637
 ],
 "⚠️ تمدید خودکار پنل نمایندگی <code>{n}</code> انجام نشد: پلن قبلی دیگر موجود نیست. لطفاً دستی تمدید کنید.": [
 "vpn_agent.py:_auto_renew",
 "msg",
-649
+654
 ],
 "⚠️ تمدید خودکار پنل نمایندگی <code>{n}</code> انجام نشد: موجودی کیف پول کافی نیست (نیاز: {p} تومان). کیف پول را شارژ کنید تا خودکار تمدید شود.": [
 "vpn_agent.py:_auto_renew",
 "msg",
-656
+661
 ],
 "⏳ فقط <b>{d}</b> روز تا پایان پنل نمایندگی <code>{n}</code> مانده است.": [
 "vpn_agent.py:_remind",
 "msg",
-682
+687
 ],
 "📉 مصرف پنل نمایندگی <code>{n}</code> به {p}٪ رسید ({u}). برای جلوگیری از قطع شدن، تمدید کنید.": [
 "vpn_agent.py:_remind",
 "msg",
-686
+691
 ],
 "همگام شد.": [
 "vpn_agent.py:admin_action",
 "msg",
-719
+724
 ],
 "ارتباط با پنل فعلی ممکن نشد؛ کمی بعد دوباره تلاش کنید.": [
 "vpn_agent.py:move",
 "msg",
-819
+824
 ],
 "ثبت انتقال ناموفق بود؛ سرویس قبلی دست‌نخورده ماند.": [
 "vpn_agent.py:move",
 "msg",
-853
+858
 ],
 "مدیریت سرویس": [
 "vpn_agent.py:agent_text",
 "msg",
-1052
+1057
 ],
 "عنوان": [
 "vpn_agent.py:agent_text",
 "msg",
-1053
+1058
 ],
 "سقف ترافیک": [
 "vpn_agent.py:agent_text",
 "msg",
-1056
+1061
 ],
 "مصرف": [
 "vpn_agent.py:agent_text",
 "msg",
-1057
+1062
 ],
 "وضعیت": [
 "vpn_agent.py:agent_text",
 "msg",
-1074
+1079
 ],
 "♻️ بروزرسانی": [
 "vpn_agent.py:agent_kb",
 "btn",
-1085
+1090
 ],
 "🔑 رمز جدید": [
 "vpn_agent.py:agent_kb",
 "btn",
-1093
+1098
 ],
 "🔙 پنل‌های نمایندگی من": [
 "vpn_agent.py:agent_kb",
 "btn",
-1100
+1105
 ],
 "✅ پنل نمایندگی شما آماده است!": [
 "vpn_agent.py:send_agent",
 "msg",
-1105
+1110
 ],
 "پنل نمایندگی": [
 "vpn_agent.py:cv_plan",
@@ -2417,132 +2417,132 @@
 "🔄 پنل نمایندگی <code>{n}</code> تمدید شد.": [
 "vpn_agent.py:_fulfil_renew",
 "msg",
-475
+478
 ],
 "این نماینده تاریخ انقضا ندارد.": [
 "vpn_agent.py:admin_action",
 "msg",
-722
+727
 ],
 "ترافیک باقی‌مانده": [
 "vpn_agent.py:agent_text",
 "msg",
-1059
+1064
 ],
 "کل کاربران": [
 "vpn_agent.py:agent_text",
 "msg",
-1066
+1071
 ],
 "کاربران فعال": [
 "vpn_agent.py:agent_text",
 "msg",
-1069
+1074
 ],
 "کاربران آنلاین": [
 "vpn_agent.py:agent_text",
 "msg",
-1069
+1074
 ],
 "کاربران محدود": [
 "vpn_agent.py:agent_text",
 "msg",
-1070
+1075
 ],
 "کاربران منقضی": [
 "vpn_agent.py:agent_text",
 "msg",
-1070
+1075
 ],
 "زمان باقی‌مانده": [
 "vpn_agent.py:agent_text",
 "msg",
-1075
+1080
 ],
 "🔁 تمدید خودکار: {s}": [
 "vpn_agent.py:agent_text",
 "msg",
-1077
+1082
 ],
 "🌐 ورود به پنل": [
 "vpn_agent.py:agent_kb",
 "btn",
-1084
+1089
 ],
 "➕ بسته‌ی حجم/زمان اضافه": [
 "vpn_agent.py:agent_kb",
 "btn",
-1087
+1092
 ],
 "📍 تغییر لوکیشن": [
 "vpn_agent.py:agent_kb",
 "btn",
-1095
+1100
 ],
 "🚚 انتقال به کاربر دیگر": [
 "vpn_agent.py:agent_kb",
 "btn",
-1097
+1102
 ],
 "خطای پنل": [
 "vpn_agent.py:admin_action",
 "msg",
-755
+760
 ],
 "ساخت روی پنل جدید ناموفق بود": [
 "vpn_agent.py:move",
 "msg",
-840
+845
 ],
 "آمار کاربران از پنل دریافت نشد": [
 "vpn_agent.py:agent_text",
 "msg",
-1072
+1077
 ],
 "🔁 تمدید خودکار: روشن ✅": [
 "vpn_agent.py:agent_kb",
 "btn",
-1099
+1104
 ],
 "🔁 تمدید خودکار: خاموش": [
 "vpn_agent.py:agent_kb",
 "btn",
-1099
+1104
 ],
 "حجم نامحدود است.": [
 "vpn_agent.py:admin_action",
 "msg",
-733
+738
 ],
 "⚡ تمدید همین حجم": [
 "vpn_agent.py:quick_kb",
 "btn",
-628
+633
 ],
 "⚡ تمدید همین پلن": [
 "vpn_agent.py:quick_kb",
 "btn",
-631
+636
 ],
 "روشن": [
 "vpn_agent.py:agent_text",
 "msg",
-1077
+1082
 ],
 "خاموش": [
 "vpn_agent.py:agent_text",
 "msg",
-1077
+1082
 ],
 "عملیات نامعتبر.": [
 "vpn_agent.py:admin_action",
 "msg",
-753
+758
 ],
 "ارسال نشد": [
 "vpn_agent.py:bulk_run",
 "msg",
-962
+967
 ],
 "↩️ سرویس <code>{n}</code> به لوکیشن قبلی برگشت؛ حجم و زمان باقی‌مانده‌ی شما حفظ شده است. لینک اشتراک جدید:": [
 "vpn_ops.py:notify_moved",

@@ -868,7 +868,7 @@ async def got_xt_search(m: Message, shop: Shop, state: FSMContext):
         await m.answer("حداقل دو حرف بفرستید.")
         return
     await state.set_state(None)
-    await state.update_data(xt_q=q)
+    await state.update_data(xt_q=q, xt_back="adm:xt:p:0")     # از نتیجه‌ی جستجو → «متن‌های همین صفحه» → بازگشت به همان فهرست نتایج
     await ans(m, await xt_list_card(shop, q, 0))
 
 
@@ -894,7 +894,7 @@ def xt_plain(s: str, n: int = 150) -> str:
     return short(re.sub(r"<[^>]*>", "", strip_tg_emoji(s)).replace("\n", " ").strip(), n)
 
 
-async def xt_section_card(shop: Shop, idx: int, page: int):
+async def xt_section_card(shop: Shop, idx: int, page: int, back: str = "adm:btn"):
     mem = xt_members(idx)
     pages = max(1, (len(mem) + XS_PAGE - 1) // XS_PAGE)
     page = max(0, min(page, pages - 1))
@@ -914,7 +914,7 @@ async def xt_section_card(shop: Shop, idx: int, page: int):
     if nav:
         kb.append(nav)
     kb.append([btn("🔎 جستجوی دیگر", "adm:xt:s", role="action")])
-    kb.append(back_row("adm:btn"))
+    kb.append(back_row(back))
     return (f"📂 <b>متن‌های این صفحه</b> — {len(mem)} بخش، به ترتیب نمایش در ربات\n"
             "شماره‌ی هر بخش را بزنید تا متنش را ببینید و ویرایش کنید (ایموجی پریمیوم هم همان‌جا).\n"
             "💎 = ایموجی پریمیوم دارد | 🏷 متن دکمه | 🔔 هشدار کوچک (فقط متن ساده) | {n} و مانند آن در ربات عدد/اسم می‌شود.\n\n"
@@ -928,7 +928,8 @@ async def cb_xt_section(cb: CallbackQuery, shop: Shop, state: FSMContext):
         await cb.answer("پیدا نشد", show_alert=True)
         return
     await state.set_state(None)
-    await ans(cb.message, await xt_section_card(shop, int(idx), int(page)))
+    back = (await state.get_data()).get("xt_back") or "adm:btn"           # برگشت به همان جایی که از آن آمده‌اید (کارت دکمه یا فهرست جستجو)
+    await ans(cb.message, await xt_section_card(shop, int(idx), int(page), back))
     await cb.answer()
 
 
@@ -943,11 +944,12 @@ def xt_title_idx(label: str):
     return None
 
 
-async def xt_open_for_label(cb: CallbackQuery, shop: Shop, state: FSMContext, label: str):
+async def xt_open_for_label(cb: CallbackQuery, shop: Shop, state: FSMContext, label: str, back: str = "adm:btn"):
     idx = xt_title_idx(label)
     if idx is not None:
         await state.set_state(None)
-        await ans(cb.message, await xt_section_card(shop, idx, 0))
+        await state.update_data(xt_back=back)
+        await ans(cb.message, await xt_section_card(shop, idx, 0, back))
     else:                                       # عنوان هم‌نام پیدا نشد: جستجوی عادی با نام دکمه
         q = re.sub(r"^[\W_]+", "", strip_tg_emoji(label)).strip() or label
         await state.set_state(None)
@@ -962,7 +964,7 @@ async def cb_xt_menu_texts(cb: CallbackQuery, shop: Shop, state: FSMContext):
     if not it:
         await cb.answer("پیدا نشد", show_alert=True)
         return
-    await xt_open_for_label(cb, shop, state, it["label"])
+    await xt_open_for_label(cb, shop, state, it["label"], f"adm:bt:{it['id']}")
 
 
 @router.callback_query(F.data.regexp(r"^adm:xt:kb:\d+$"))
@@ -972,7 +974,7 @@ async def cb_xt_cat_texts(cb: CallbackQuery, shop: Shop, state: FSMContext):
     if i >= len(cat):
         await cb.answer("پیدا نشد", show_alert=True)
         return
-    await xt_open_for_label(cb, shop, state, cat[i]["text"] or cat[i]["key"])
+    await xt_open_for_label(cb, shop, state, cat[i]["text"] or cat[i]["key"], f"adm:bk:{i}")
 
 
 @router.callback_query(F.data.regexp(r"^adm:xt:p:\d+$"))

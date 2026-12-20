@@ -2030,7 +2030,7 @@ async def _newuser_step(m: Message, shop: Shop, state: FSMContext, d):
     await state.clear()
     plans = await shop.db.list_vpn_plans()
     rows = [[btn(f"{p['title']} · {p['panel_name']}", f"adm:vpn:cp:{t}:{p['id']}", role="admin")] for p in plans[:40]]
-    rows.append(back_row())
+    rows.append(back_row("adm:vpn"))                       # مرحله‌ی قبل: منوی فروش VPN (نه منوی اصلی)
     await ans(m, "پلن را انتخاب کنید:", ikb(rows))
 
 

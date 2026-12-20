@@ -1214,11 +1214,13 @@ class DB(VpnDB, TicketDB):
         return {"kinds": kinds, "pays": pays, "topup": topup, "new_users": new_users}
 
     async def export_orders(self, since: int) -> list[dict]:
-        return await self.all("SELECT id, created_at, updated_at, user_id, kind, title, qty, amount, cost, "
-                              "CASE WHEN cost>0 THEN amount-cost ELSE 0 END AS profit, status, discount_code FROM orders WHERE created_at>=? ORDER BY id", (since,))
+        return await self.all("SELECT o.id, o.created_at, o.updated_at, o.user_id, u.username, u.first_name, o.kind, o.title, o.qty, o.amount, o.cost, "
+                              "CASE WHEN o.cost>0 THEN o.amount-o.cost ELSE 0 END AS profit, o.status, o.discount_code "
+                              "FROM orders o LEFT JOIN users u ON u.id=o.user_id WHERE o.created_at>=? ORDER BY o.id", (since,))
 
     async def export_payments(self, since: int) -> list[dict]:
-        return await self.all("SELECT id, created_at, user_id, order_id, method, amount, status, ref FROM payments WHERE created_at>=? ORDER BY id", (since,))
+        return await self.all("SELECT p.id, p.created_at, p.user_id, u.username, u.first_name, p.order_id, p.method, p.amount, p.status, p.ref "
+                              "FROM payments p LEFT JOIN users u ON u.id=p.user_id WHERE p.created_at>=? ORDER BY p.id", (since,))
 
     async def stats(self):
         now = datetime.now(TEHRAN)

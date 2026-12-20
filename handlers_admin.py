@@ -183,20 +183,15 @@ async def cb_report(cb: CallbackQuery, shop: Shop):
 
 @router.callback_query(F.data.regexp(r"^adm:repx:(today|7|30|90|all):[op]$"))
 async def cb_report_csv(cb: CallbackQuery, shop: Shop):
-    import csv
     _, _, p, what = cb.data.split(":")
     since = _rep_since(p)
     rows = await (shop.db.export_orders(since) if what == "o" else shop.db.export_payments(since))
     if not rows:
         await cb.answer("داده‌ای در این بازه نیست.", show_alert=True)
         return
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    cols = list(rows[0].keys())
-    w.writerow(cols + ["jdate"])
-    for r in rows:
-        w.writerow([("" if r[c] is None else str(r[c]).replace("\n", " ")[:200]) for c in cols] + [jdate(r["created_at"])])
-    data = ("\ufeff" + buf.getvalue()).encode("utf-8")                       # BOM تا اکسل فارسی را درست باز کند
+    import report_csv
+    data = (report_csv.orders_csv(rows, KIND_FA, STATUS_FA) if what == "o"
+            else report_csv.payments_csv(rows, METHOD_FA, PAY_STATUS_FA))             # ستون‌های فارسی مرتب + جمع انتها (UTF-8 با BOM)
     name = f"{'orders' if what == 'o' else 'payments'}_{p}_{datetime.now().strftime('%Y%m%d')}.csv"
     await cb.message.answer_document(BufferedInputFile(data, name), caption=f"📥 {len(rows)} ردیف")
     await cb.answer()
