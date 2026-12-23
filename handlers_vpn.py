@@ -18,7 +18,7 @@ from ui import cat_btn_kw
 from ui import plan_btn_kw, btn, esc, fmt, ikb
 from vpn_ops import MoveError
 from vpn_panels import PanelError
-from vpn_service import STATUS_FA, VpnError, ltr, pextra, pflag
+from vpn_service import STATUS_FA, VpnError, cfg_page, config_name, ltr, pextra, pflag
 
 router = Router()
 router.message.filter(F.chat.type == "private")
@@ -589,27 +589,85 @@ async def vpn_sub_link(cb: CallbackQuery, shop: Shop, tr):
     await cb.answer()
 
 
+def _cfg_list_view(sid, links, page, tr):
+    """«اطلاعات کانفیگ»: هر ردیف = [دریافت کانفیگ | نام کانفیگ]؛ نام از خود لینک (اینباند/گروه/سرویس پنل) خوانده می‌شود."""
+    a, b, page, pages = cfg_page(links, page)
+    rows = [[btn(tr("⚙️ کانفیگ"), f"vpn:cfn:{sid}", okey="vpn:cfn:h1"), btn(tr("✏️ نام کانفیگ"), f"vpn:cfn:{sid}", okey="vpn:cfn:h2")]]
+    for i in range(a, b):
+        rows.append([btn(tr("دریافت کانفیگ"), f"vpn:cg:{sid}:{i}", role="action"),
+                     btn(config_name(links[i], i)[:40], f"vpn:cg:{sid}:{i}", role="action", okey="vpn:cg:name")])
+    if pages > 1:
+        nav = []
+        if page > 0:
+            nav.append(btn("◀️", f"vpn:cf:{sid}:{page - 1}", role="nav", okey="vpn:cf:prev"))
+        nav.append(btn(f"{page + 1}/{pages}", f"vpn:cfn:{sid}", okey="vpn:cfn:page"))
+        if page < pages - 1:
+            nav.append(btn("▶️", f"vpn:cf:{sid}:{page + 1}", role="nav", okey="vpn:cf:next"))
+        rows.append(nav)
+    rows.append([btn(tr("⚙️ دریافت همه کانفیگ‌ها"), f"vpn:cga:{sid}", role="action")])
+    rows.append([btn(tr("🔙 بازگشت"), f"vpn:s:{sid}", role="back", okey="vpn:cf:back")])
+    return tr("📌 از لیست زیر یک کانفیگ را انتخاب نمایید."), ikb(rows)
+
+
 @router.callback_query(F.data.startswith("vpn:cf:"))
 async def vpn_get_configs(cb: CallbackQuery, shop: Shop, tr):
-    svc = await _own(cb, shop, tr, cb.data.split(":")[2])
+    parts = cb.data.split(":")
+    svc = await _own(cb, shop, tr, parts[2])
     if not svc:
         return
-    if not pflag(svc, "config"):
-        await cb.answer(tr("ارسال کانفیگ برای این سرویس غیرفعال است."), show_alert=True)
-        return
-    try:
-        await shop.vpn.refresh_links(svc)
-    except Exception:  # noqa: BLE001
-        pass
-    svc = await shop.db.get_vpn_service(svc["id"])
-    links = json.loads(svc["links"] or "[]")
+    links = await shop.vpn.get_links(svc)
     if not links:
         await cb.answer(tr("کانفیگ مستقیمی موجود نیست؛ از لینک اشتراک استفاده کنید."), show_alert=True)
         return
-    tap = pflag(svc, "copy_cfg")
-    for i in range(0, min(len(links), 100), 10):
-        await cb.message.answer("\n\n".join((f"<code>{esc(x)}</code>" if tap else esc(x)) for x in links[i:i + 10]), disable_web_page_preview=True)
+    text, kb = _cfg_list_view(svc["id"], links, int(parts[3]) if len(parts) > 3 and parts[3].isdigit() else 0, tr)
+    if len(parts) > 3:                      # جابه‌جایی بین صفحه‌ها: همان پیام ویرایش می‌شود
+        try:
+            await cb.message.edit_text(text, reply_markup=kb)
+        except Exception:  # noqa: BLE001
+            await cb.message.answer(text, reply_markup=kb)
+    else:
+        await cb.message.answer(text, reply_markup=kb)
     await cb.answer()
+
+
+@router.callback_query(F.data.startswith("vpn:cfn:"))
+async def vpn_cfg_noop(cb: CallbackQuery):
+    await cb.answer()
+
+
+@router.callback_query(F.data.startswith("vpn:cg:"))
+async def vpn_cfg_one(cb: CallbackQuery, shop: Shop, tr):
+    _, _, sid, idx = cb.data.split(":")
+    svc = await _own(cb, shop, tr, sid)
+    if not svc:
+        return
+    links = json.loads(svc["links"] or "[]")
+    if not idx.isdigit() or int(idx) >= len(links):
+        links = await shop.vpn.get_links(svc)
+    if not idx.isdigit() or int(idx) >= len(links):
+        await cb.answer(tr("این کانفیگ دیگر وجود ندارد؛ لیست را دوباره باز کنید."), show_alert=True)
+        return
+    i = int(idx)
+    tap = pflag(svc, "copy_cfg")
+    hint = tr("(روی کانفیگ بزنید تا کپی شود)") if tap else tr("(انگشتتان را روی کانفیگ نگه دارید تا کپی شود)")
+    await cb.message.answer(f"⚙️ <b>{esc(config_name(links[i], i))}</b>\n{hint}\n" + (f"<code>{esc(links[i])}</code>" if tap else esc(links[i])), disable_web_page_preview=True)
+    await cb.answer()
+
+
+@router.callback_query(F.data.startswith("vpn:cga:"))
+async def vpn_cfg_all(cb: CallbackQuery, shop: Shop, tr):
+    svc = await _own(cb, shop, tr, cb.data.split(":")[2])
+    if not svc:
+        return
+    links = await shop.vpn.get_links(svc)
+    if not links:
+        await cb.answer(tr("کانفیگ مستقیمی موجود نیست؛ از لینک اشتراک استفاده کنید."), show_alert=True)
+        return
+    await cb.answer()
+    tap = pflag(svc, "copy_cfg")
+    await cb.message.answer(tr("🔗 همه‌ی کانفیگ‌ها ({n} عدد):", n=len(links)) + "\n" + (tr("(روی متن بزنید تا همه کپی شوند)") if tap else tr("(انگشتتان را روی متن نگه دارید تا کپی شود)")))
+    for chunk in shop.vpn._split_text("\n".join(links), 3500):
+        await cb.message.answer(f"<pre>{esc(chunk)}</pre>" if tap else esc(chunk), disable_web_page_preview=True)
 
 
 @router.callback_query(F.data.startswith("vpn:adb:"))

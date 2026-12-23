@@ -89,6 +89,33 @@ def parse_sub_body(raw: bytes) -> list[str]:
             seen.add(x)
             res.append(x)
     return res[:100]
+def config_name(link: str, i: int = 0) -> str:
+    """نام نمایشی یک کانفیگ برای لیست «دریافت کانفیگ»: بخش #نام لینک (که پنل از اینباند/گروه/سرویس می‌سازد)؛ در vmess از فیلد ps."""
+    import base64
+    from urllib.parse import unquote, urlsplit
+    link = (link or "").strip()
+    name = ""
+    try:
+        if link.lower().startswith("vmess://"):
+            body = link[8:].split("#")[0]
+            name = str(json.loads(base64.b64decode(body + "=" * (-len(body) % 4)).decode("utf-8", "ignore")).get("ps") or "")
+        if not name:
+            name = unquote(urlsplit(link).fragment)
+    except Exception:  # noqa: BLE001
+        name = ""
+    name = re.sub(r"\s+", " ", name).strip()
+    return name or f"{(link.split('://')[0] or 'config').upper()} #{i + 1}"
+
+
+CFG_PER_PAGE = 15
+
+
+def cfg_page(links: list, page: int, per: int = CFG_PER_PAGE):
+    """(شروع, پایان, صفحه‌ی اصلاح‌شده, تعداد صفحه) برای صفحه‌بندی لیست کانفیگ‌ها."""
+    pages = max(1, -(-len(links) // per))
+    page = max(0, min(page, pages - 1))
+    return page * per, min(len(links), (page + 1) * per), page, pages
+
 STATUS_FA = {"active": N_("🟢 فعال"), "disabled": N_("⚫️ غیرفعال"), "limited": N_("🟠 حجم تمام شده"), "expired": N_("🔴 منقضی"),
              "on_hold": N_("⏸ در انتظار شروع"), "pending_manual": N_("🕓 در انتظار تحویل"), "deleted": N_("🗑 حذف شده")}
 LIVE_OK = ("active", "on_hold")
@@ -155,10 +182,10 @@ def valid_name(n: str) -> bool:
 
 
 # تنظیمات هر پنل (داخل ستون extra؛ مثل «قابلیت‌های پنل» در میرزا). مقدار 1 = روشن
-PANEL_FLAGS = {"show": 1, "test": 1, "renew": 1, "addon": 1, "sub": 1, "config": 1, "qr": 1, "copy_sub": 1, "copy_cfg": 1,
+PANEL_FLAGS = {"show": 1, "test": 1, "renew": 1, "addon": 1, "sub": 1, "config": 1, "cfgbtn": 1, "qr": 1, "copy_sub": 1, "copy_cfg": 1,
                "revoke": 1, "toggle": 1, "transfer": 1, "unote": 1, "refund": 0, "udelete": 1, "report": 1, "move": 1, "move_to": 0, "amove_to": 0}
 PANEL_FLAG_TITLES = {"show": N_("نمایش پنل به کاربران"), "test": N_("اکانت تست"), "renew": N_("تمدید"), "addon": N_("حجم/زمان اضافه"),
-                     "sub": N_("ارسال لینک اشتراک"), "config": N_("ارسال کانفیگ مستقیم"), "qr": N_("دکمه‌ی QR کد"),
+                     "sub": N_("ارسال لینک اشتراک"), "config": N_("ارسال کانفیگ مستقیم"), "cfgbtn": N_("دکمه‌ی «دریافت کانفیگ» (لیست کانفیگ‌ها با نام)"), "qr": N_("دکمه‌ی QR کد"),
                      "revoke": N_("دکمه‌ی تغییر لینک"), "toggle": N_("دکمه‌ی خاموش/روشن کردن اکانت"), "transfer": N_("دکمه‌ی انتقال سرویس به کاربر دیگر"),
                      "unote": N_("دکمه‌ی تغییر یادداشت"), "refund": N_("دکمه‌ی بازگشت وجه (با محدودیت‌های تنظیمات)"),
                      "udelete": N_("دکمه‌ی حذف سرویس منقضی توسط کاربر"), "report": N_("دکمه‌ی گزارش اختلال سرویس"),
@@ -1641,7 +1668,7 @@ class VPN:
             row = []
             if pflag(svc, "sub") and svc["sub_url"]:
                 row.append(btn(tr("🔗 لینک اشتراک"), f"vpn:sl:{sid}", role="action"))
-            if pflag(svc, "config"):
+            if pflag(svc, "cfgbtn") and (svc["sub_url"] or json.loads(svc["links"] or "[]")):
                 row.append(btn(tr("📥 دریافت کانفیگ"), f"vpn:cf:{sid}", role="action"))
             if row:
                 rows.append(row)
@@ -1697,6 +1724,18 @@ class VPN:
             log.warning("sub fetch failed: %s", e)
             return []
         return parse_sub_body(raw)
+
+    async def get_links(self, svc) -> list[str]:
+        """کانفیگ‌های سرویس برای دکمه‌ی «دریافت کانفیگ» کاربر. مستقل از تنظیم پنل «ارسال کانفیگ مستقیم» (config) است:
+        آن تنظیم فقط می‌گوید در پیام تحویل/اطلاعات سرویس چه چیزی (کانفیگ، لینک اشتراک یا هردو) بیاید."""
+        stored = json.loads(svc["links"] or "[]")
+        if svc["sub_url"] and svc["status"] != "pending_manual":
+            links = await self.fetch_sub_configs(svc["sub_url"])
+            if links:
+                if links != stored:
+                    await self.db.update_vpn_service(svc["id"], links=links)
+                return links
+        return stored
 
     async def refresh_links(self, svc):
         """اگر «ارسال کانفیگ مستقیم» روشن و ساب موجود باشد، کانفیگ‌های داخل ساب را تازه می‌خواند و ذخیره می‌کند."""

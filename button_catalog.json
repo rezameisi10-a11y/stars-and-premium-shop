@@ -396,6 +396,60 @@
   "scope": "user"
  },
  {
+  "key": "vpn:cf:back",
+  "text": "🔙 بازگشت",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cf:next",
+  "text": "▶️",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cf:prev",
+  "text": "◀️",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cfn:h1",
+  "text": "⚙️ کانفیگ",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cfn:h2",
+  "text": "✏️ نام کانفیگ",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cfn:page",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cg",
+  "text": "دریافت کانفیگ",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cg:name",
+  "text": "",
+  "dyn": true,
+  "scope": "user"
+ },
+ {
+  "key": "vpn:cga",
+  "text": "⚙️ دریافت همه کانفیگ‌ها",
+  "dyn": false,
+  "scope": "user"
+ },
+ {
   "key": "vpn:ct",
   "text": "",
   "dyn": true,
