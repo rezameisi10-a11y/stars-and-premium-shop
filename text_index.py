@@ -30,7 +30,13 @@ SOURCES = [
 "🌐 زبان / Language",
 "⚙️ پنل مدیریت",
 "🧾 رسیدها",
-"🛒 فروش",
+"⭐ فروش استارز",
+"👑 فروش پریمیوم",
+"🎁 فروش گیفت",
+"🛡 فروش وی‌پی‌ان",
+"🧑‍💼 فروش پنل نمایندگی",
+"👛 شارژ کیف پول",
+"🛒 سایر فروش‌ها",
 "👤 کاربران جدید",
 "⚠️ هشدارها و خطاها",
 "📊 گزارش شبانه",
@@ -807,30 +813,60 @@ SECTIONS = {
 "btn",
 22
 ],
-"🛒 فروش": [
+"⭐ فروش استارز": [
 "groupfeed.py:<module>",
 "btn",
 23
 ],
-"👤 کاربران جدید": [
+"👑 فروش پریمیوم": [
 "groupfeed.py:<module>",
 "btn",
 24
 ],
-"⚠️ هشدارها و خطاها": [
+"🎁 فروش گیفت": [
 "groupfeed.py:<module>",
 "btn",
 25
 ],
-"📊 گزارش شبانه": [
+"🛡 فروش وی‌پی‌ان": [
 "groupfeed.py:<module>",
 "btn",
 26
 ],
-"💾 بکاپ": [
+"🧑‍💼 فروش پنل نمایندگی": [
 "groupfeed.py:<module>",
 "btn",
 27
+],
+"👛 شارژ کیف پول": [
+"groupfeed.py:<module>",
+"btn",
+28
+],
+"🛒 سایر فروش‌ها": [
+"groupfeed.py:<module>",
+"btn",
+29
+],
+"👤 کاربران جدید": [
+"groupfeed.py:<module>",
+"btn",
+30
+],
+"⚠️ هشدارها و خطاها": [
+"groupfeed.py:<module>",
+"btn",
+31
+],
+"📊 گزارش شبانه": [
+"groupfeed.py:<module>",
+"btn",
+32
+],
+"💾 بکاپ": [
+"groupfeed.py:<module>",
+"btn",
+33
 ],
 "✅ سرویس «{n}» هنوز {v} حجم و {d} زمان باقی‌مانده دارد؛ پس مشکل از تمام شدن حجم یا زمان نیست. لطفاً مشکل خود را بیان کنید یا عکس خطا را بفرستید.": [
 "handlers_ai.py:_state_msg",
@@ -2300,582 +2336,582 @@ SECTIONS = {
 "⏳ در انتظار پرداخت": [
 "service.py:<module>",
 "btn",
-35
+36
 ],
 "💳 پرداخت شده": [
 "service.py:<module>",
 "btn",
-36
+37
 ],
 "🚚 در حال تحویل": [
 "service.py:<module>",
 "btn",
-37
+38
 ],
 "🕓 در صف تحویل": [
 "service.py:<module>",
 "btn",
-38
+39
 ],
 "⚠️ خطا در تحویل": [
 "service.py:<module>",
 "btn",
-39
+40
 ],
 "✅ تحویل شد": [
 "service.py:<module>",
 "btn",
-40
+41
 ],
 "↩️ بازگشت وجه": [
 "service.py:<module>",
 "btn",
-41
+42
 ],
 "❌ لغو شد": [
 "service.py:<module>",
 "btn",
-42
+43
 ],
 "⏳ منتظر پرداخت": [
 "service.py:<module>",
 "btn",
-44
+45
 ],
 "🧾 منتظر تأیید ادمین": [
 "service.py:<module>",
 "btn",
-44
+45
 ],
 "✅ تأیید شد": [
 "service.py:<module>",
 "btn",
-44
+45
 ],
 "❌ رد شد": [
 "service.py:<module>",
 "btn",
-45
+46
 ],
 "🚫 لغو شد": [
 "service.py:<module>",
 "btn",
-45
+46
 ],
 "⌛ منقضی": [
 "service.py:<module>",
 "btn",
-45
+46
 ],
 "⚠️ ناموفق": [
 "service.py:<module>",
 "btn",
-45
+46
 ],
 "کارت به کارت": [
 "service.py:<module>",
 "btn",
-46
+47
 ],
 "درگاه بانکی": [
 "service.py:<module>",
 "btn",
-46
+47
 ],
 "تون (TON)": [
 "service.py:<module>",
 "btn",
-47
+48
 ],
 "تتر (USDT TRC20)": [
 "service.py:<module>",
 "btn",
-47
+48
 ],
 "ستاره تلگرام": [
 "service.py:<module>",
 "btn",
-47
+48
 ],
 "رسید جعلی/ساختگی بود": [
 "service.py:<module>",
 "btn",
-48
+49
 ],
 "مبلغ واریزی کافی نبود": [
 "service.py:<module>",
 "btn",
-48
+49
 ],
 "رسید ناخوانا یا ناقص بود": [
 "service.py:<module>",
 "btn",
-48
+49
 ],
 "واریزی در حساب پیدا نشد": [
 "service.py:<module>",
 "btn",
-49
+50
 ],
 "این رسید قبلاً استفاده شده بود": [
 "service.py:<module>",
 "btn",
-49
+50
 ],
 "استارز": [
 "service.py:<module>",
 "btn",
-50
+51
 ],
 "پریمیوم": [
 "service.py:<module>",
 "btn",
-50
+51
 ],
 "گیفت": [
 "service.py:<module>",
 "btn",
-50
+51
 ],
 "VPN": [
 "service.py:<module>",
 "btn",
-50
+51
 ],
 "کد تخفیف نامعتبر است.": [
 "service.py:<module>",
 "btn",
-53
+54
 ],
 "این کد تخفیف هنوز فعال نشده است.": [
 "service.py:<module>",
 "btn",
-54
+55
 ],
 "مهلت این کد تخفیف تمام شده است.": [
 "service.py:<module>",
 "btn",
-55
+56
 ],
 "ظرفیت استفاده از این کد تخفیف تمام شده است.": [
 "service.py:<module>",
 "msg",
-56
+57
 ],
 "این کد تخفیف برای حساب شما فعال نیست.": [
 "service.py:<module>",
 "btn",
-57
+58
 ],
 "شما قبلاً از این کد استفاده کرده‌اید.": [
 "service.py:<module>",
 "btn",
-58
+59
 ],
 "این کد برای این نوع محصول قابل استفاده نیست.": [
 "service.py:<module>",
 "msg",
-59
+60
 ],
 "مبلغ سفارش برای استفاده از این کد کمتر از حداقل مجاز است.": [
 "service.py:<module>",
 "msg",
-60
+61
 ],
 "این کد فقط برای اولین خرید است.": [
 "service.py:<module>",
 "btn",
-61
+62
 ],
 "این کد برای این محصول قابل استفاده نیست.": [
 "service.py:<module>",
 "btn",
-62
+63
 ],
 "این کد برای این سفارش قابل استفاده نیست.": [
 "service.py:<module>",
 "btn",
-63
+64
 ],
 "⭐ {n} استارز": [
 "service.py:<module>",
 "btn",
-146
+147
 ],
 "👑 پریمیوم {n} ماهه": [
 "service.py:<module>",
 "btn",
-146
+147
 ],
 "🎁 گیفت {n} ستاره‌ای": [
 "service.py:<module>",
 "btn",
-146
+147
 ],
 "🛍 فروشگاه": [
 "service.py:<module>",
 "btn",
-654
+655
 ],
 "{e} گیفت {n} ستاره‌ای": [
 "service.py:product_title",
 "msg",
-454
+455
 ],
 "🎉 یک کاربر جدید با لینک دعوت شما وارد ربات شد و عضویتش تأیید شد.": [
 "service.py:_activate_referral",
 "msg",
-854
+855
 ],
 "✅ کد تخفیف اعمال شد: {d} تومان کسر شد.": [
 "service.py:apply_discount",
 "msg",
-1016
+1017
 ],
 "روش پرداخت نامعتبر است.": [
 "service.py:create_payment",
 "msg",
-1145
+1146
 ],
 "🕓 سفارش #{oid} پرداخت شد و در صف تحویل است. به‌محض ارسال، خبر می‌دهیم.": [
 "service.py:_to_manual",
 "msg",
-1324
+1326
 ],
 "پرداخت با موفقیت انجام شد ✅": [
 "service.py:zarinpal_callback",
 "msg",
-1915
+1925
 ],
 "پرداخت ناموفق بود یا لغو شد ❌": [
 "service.py:zarinpal_callback",
 "msg",
-1915
+1925
 ],
 "🎁 به ازای {n} دعوت موفق، یک سرویس هدیه برایتان ساخته شد!": [
 "service.py:_config_reward",
 "msg",
-882
+883
 ],
 "🎉 پورسانت زیرمجموعه‌گیری: <b>{amount}</b> تومان به کیف پول شما اضافه شد.": [
 "service.py:_pay_reward",
 "msg",
-919
+920
 ],
 "کد تخفیف دیگر معتبر نیست؛ قیمت اصلی اعمال شد. دوباره روش پرداخت را انتخاب کنید.": [
 "service.py:create_payment",
 "msg",
-1053
+1054
 ],
 "کد پیگیری: {code}": [
 "service.py:create_payment",
 "msg",
-1079
+1080
 ],
 "🏦 برای پرداخت <b>{amount}</b> تومان روی دکمه زیر بزنید. بعد از پرداخت، نتیجه خودکار اعلام می‌شود.": [
 "service.py:create_payment",
 "msg",
-1090
+1091
 ],
 "⭐ فاکتور {n} ستاره بالا ارسال شد؛ دکمه‌ی پرداخت زیر آن را بزنید.": [
 "service.py:create_payment",
 "msg",
-1102
+1103
 ],
 "پس از تأیید شبکه، خودکار ثبت می‌شود.": [
 "service.py:create_payment",
 "msg",
-1122
+1123
 ],
 "⚠️ مقدار باید با همین اعشار ارسال شود تا پرداخت شما شناسایی شود.": [
 "service.py:create_payment",
 "msg",
-1142
+1143
 ],
 "✅ پرداخت تأیید شد و <b>{amount}</b> تومان به کیف پول شما اضافه شد.": [
 "service.py:confirm_payment",
 "msg",
-1258
+1259
 ],
 "✅ پرداخت سفارش #{oid} تأیید شد؛ در حال تحویل...": [
 "service.py:confirm_payment",
 "msg",
-1263
+1264
 ],
 "ℹ️ سفارش #{oid} قبلاً پردازش شده بود؛ مبلغ پرداختی ({amount} تومان) به کیف پول شما اضافه شد.": [
 "service.py:confirm_payment",
 "msg",
-1268
+1269
 ],
 "✅ مسدودی حساب شما برداشته شد.": [
 "service.py:admin_set_ban",
 "msg",
-1713
+1723
 ],
 "🎁 یک تخفیف اختصاصی <b>{p}٪</b> برای همه‌ی خریدهای شما فعال شد.": [
 "service.py:admin_set_personal_discount",
 "msg",
-1722
+1732
 ],
 "🏷 یک کد تخفیف اختصاصی برای شما فعال شد:\n<code>{code}</code>\nمقدار: {v}٪\nهنگام پرداخت «کد تخفیف دارم» را بزنید.": [
 "service.py:_say_code",
 "msg",
-1728
+1738
 ],
 "🏷 یک کد تخفیف اختصاصی برای شما فعال شد:\n<code>{code}</code>\nمقدار: {v} تومان\nهنگام پرداخت «کد تخفیف دارم» را بزنید.": [
 "service.py:_say_code",
 "msg",
-1731
+1741
 ],
 "📢 عضویت در کانال": [
 "service.py:join_buttons",
 "msg",
-790
+791
 ],
 "✅ بررسی عضویت": [
 "service.py:join_kb",
 "btn",
-796
+797
 ],
 "شماره کارت هنوز تنظیم نشده است.": [
 "service.py:create_payment",
 "msg",
-1057
+1058
 ],
 "💳 مبلغ <b>{amount}</b> تومان را <b>دقیقاً با همین رقم</b> به کارت زیر واریز کنید:": [
 "service.py:create_payment",
 "msg",
-1068
+1069
 ],
 "💳 مبلغ <b>{amount}</b> تومان را به کارت زیر واریز کنید:": [
 "service.py:create_payment",
 "msg",
-1074
+1075
 ],
 "اتصال به درگاه برقرار نشد، لطفا دوباره تلاش کنید یا روش دیگری انتخاب کنید.": [
 "service.py:create_payment",
 "msg",
-1087
+1088
 ],
 "پرداخت با استارز برای این سفارش فعال نیست.": [
 "service.py:create_payment",
 "msg",
-1095
+1096
 ],
 "پرداخت با تون فعال نیست.": [
 "service.py:create_payment",
 "msg",
-1107
+1108
 ],
 "ترافیک زیاد است، چند دقیقه بعد دوباره تلاش کنید.": [
 "service.py:create_payment",
 "msg",
-1117
+1118
 ],
 "پرداخت با تتر فعال نیست.": [
 "service.py:create_payment",
 "msg",
-1128
+1129
 ],
 "💵 دقیقاً مقدار <b>{usdt}</b> USDT را روی شبکه <b>TRC20</b> به آدرس زیر بفرستید:": [
 "service.py:create_payment",
 "msg",
-1140
+1141
 ],
 "⚠️ در تحویل سفارش #{oid} مشکلی پیش آمد. پشتیبانی بررسی می‌کند و نتیجه اعلام می‌شود.": [
 "service.py:_settle",
 "msg",
-1410
+1412
 ],
 "↩️ مبلغ سفارش #{oid} ({amount} تومان) به کیف پول شما برگشت.": [
 "service.py:admin_order_action",
 "msg",
-1632
+1642
 ],
 "❌ پرداخت شما (کد P{pid}) تأیید نشد.\n📝 دلیل: {why}\nدر صورت اشتباه با پشتیبانی تماس بگیرید.": [
 "service.py:admin_payment_action",
 "msg",
-1658
+1668
 ],
 "❌ پرداخت شما (کد P{pid}) تأیید نشد. در صورت اشتباه با پشتیبانی تماس بگیرید.": [
 "service.py:admin_payment_action",
 "msg",
-1660
+1670
 ],
 "➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.\n📝 دلیل: {r}": [
 "service.py:admin_adjust_balance",
 "msg",
-1675
+1685
 ],
 "➕ مبلغ <b>{amount}</b> تومان توسط مدیریت به کیف پول شما اضافه شد.": [
 "service.py:admin_adjust_balance",
 "msg",
-1677
+1687
 ],
 "⛔ حساب شما مسدود شد.": [
 "service.py:admin_set_ban",
 "msg",
-1710
+1720
 ],
 "⛔ حساب شما مسدود شد.\nدلیل: {r}": [
 "service.py:admin_set_ban",
 "msg",
-1711
+1721
 ],
 "بازگشت به ربات": [
 "service.py:zarinpal_callback",
 "msg",
-1919
+1929
 ],
 "ریال": [
 "service.py:money",
 "msg",
-522
+523
 ],
 "🏷 کد تخفیف دارم": [
 "service.py:pay_methods_kb",
 "btn",
-962
+963
 ],
 "💳 پرداخت": [
 "service.py:pay_methods_kb",
 "btn",
-963
+964
 ],
 "👛 کیف پول (موجودی {b} ت)": [
 "service.py:pay_methods_kb",
 "btn",
-969
+970
 ],
 "💳 کارت به کارت": [
 "service.py:pay_methods_kb",
 "btn",
-971
+972
 ],
 "🏦 درگاه بانکی": [
 "service.py:pay_methods_kb",
 "btn",
-973
+974
 ],
 "💎 تون (TON)": [
 "service.py:pay_methods_kb",
 "btn",
-975
+976
 ],
 "💵 تتر (USDT TRC20)": [
 "service.py:pay_methods_kb",
 "btn",
-977
+978
 ],
 "⭐ استارز تلگرام": [
 "service.py:pay_methods_kb",
 "btn",
-979
+980
 ],
 "🔙 بازگشت به سفارش": [
 "service.py:pay_methods_kb",
 "btn",
-984
+985
 ],
 "اگر کیف‌پولتان فیلد Comment/Memo دارد، می‌توانید این متن را هم بنویسید (اختیاری):": [
 "service.py:create_payment",
 "msg",
-1121
+1122
 ],
 "✅ سفارش #{oid} ({title}) با موفقیت تحویل داده شد.": [
 "service.py:finish_order",
 "msg",
-1544
+1549
 ],
 "➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.\n📝 دلیل: {r}": [
 "service.py:admin_adjust_balance",
 "msg",
-1682
+1692
 ],
 "➖ مبلغ <b>{amount}</b> تومان توسط مدیریت از کیف پول شما کسر شد.": [
 "service.py:admin_adjust_balance",
 "msg",
-1684
+1694
 ],
 "سپس <b>عکس رسید</b> را همین‌جا ارسال کنید.": [
 "service.py:create_payment",
 "msg",
-1077
+1078
 ],
 "مبلغ را <b>دقیقاً</b> همین عدد واریز کنید؛ پرداخت چند لحظه بعد خودکار تأیید می‌شود. اگر تأیید نشد، <b>عکس رسید</b> را همین‌جا ارسال کنید.": [
 "service.py:create_payment",
 "msg",
-1078
+1079
 ],
 "پرداخت {n} ستاره تلگرام": [
 "service.py:create_payment",
 "msg",
-1100
+1101
 ],
 "🔄 بررسی پرداخت": [
 "service.py:_copy_kb",
 "btn",
-1154
+1155
 ],
 "به نام: {owner}": [
 "service.py:create_payment",
 "msg",
-1076
+1077
 ],
 "پرداخت آنلاین": [
 "service.py:create_payment",
 "btn",
-1091
+1092
 ],
 "پرداخت سفارش #{oid}": [
 "service.py:create_payment",
 "msg",
-1099
+1100
 ],
 "شارژ کیف پول": [
 "service.py:create_payment",
 "msg",
-1099
+1100
 ],
 "⚠️ مقدار باید با همین اعشار ارسال شود تا پرداخت شما خودکار شناسایی شود (تغییر ندهید).": [
 "service.py:create_payment",
 "msg",
-1120
+1121
 ],
 "📋 کپی آدرس کیف پول": [
 "service.py:_copy_kb",
 "btn",
-1152
+1153
 ],
 "📋 کپی مبلغ یکتا": [
 "service.py:_copy_kb",
 "btn",
-1153
+1154
 ],
 "👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.\n📝 دلیل: {r}": [
 "service.py:admin_adjust_balance",
 "msg",
-1689
+1699
 ],
 "👛 موجودی کیف پول شما توسط مدیریت به <b>{amount}</b> تومان تغییر کرد.": [
 "service.py:admin_adjust_balance",
 "msg",
-1691
+1701
 ],
 "💎 دقیقاً مقدار <b>{ton}</b> TON را به آدرس زیر ارسال کنید:": [
 "service.py:create_payment",
 "msg",
-1119
+1120
 ],
 "📋 کپی مبلغ": [
 "service.py:create_payment",
 "btn",
-1071
+1072
 ],
 "📋 کپی شماره کارت": [
 "service.py:create_payment",
 "btn",
-1072
+1073
 ],
 "🔴 منقضی": [
 "vpn_agent.py:<module>",
@@ -3475,32 +3511,32 @@ SECTIONS = {
 "🎁 دلتنگتان شدیم! برای تمدید سرویس <code>{name}</code> یک کد تخفیف <b>{p}٪</b> مخصوص شما ساخته شد:\n<code>{code}</code>\n(یک‌بار مصرف، تا {d} روز معتبر؛ هنگام پرداخت وارد کنید)": [
 "vpn_service.py:_winback",
 "msg",
-1331
+1326
 ],
 "در ربات ثبت شد؛ در پنل واقعی هم اعمال کنید.": [
 "vpn_service.py:_manual_action",
 "msg",
-1475
+1470
 ],
 "برای کاربر ارسال شد.": [
 "vpn_service.py:deliver_manual",
 "msg",
-1569
+1564
 ],
 "سرویس ساخته و برای کاربر ارسال شد.": [
 "vpn_service.py:admin_create",
 "msg",
-1599
+1594
 ],
 "نام کاربری: {n}": [
 "vpn_service.py:service_text",
 "msg",
-1614
+1609
 ],
 "وضعیت: {s}": [
 "vpn_service.py:service_text",
 "msg",
-1615
+1610
 ],
 "{n} دقیقه": [
 "vpn_service.py:left_text",
@@ -3590,62 +3626,62 @@ SECTIONS = {
 "اکانت تست فعال نیست.": [
 "vpn_service.py:create_test",
 "msg",
-1052
+1047
 ],
 "این سرویس هنوز تحویل داده نشده است.": [
 "vpn_service.py:admin_action",
 "msg",
-1400
+1395
 ],
 "سرویس منتظر تحویل نیست.": [
 "vpn_service.py:deliver_manual",
 "msg",
-1555
+1550
 ],
 "لینک اشتراک یا کانفیگ را وارد کنید.": [
 "vpn_service.py:deliver_manual",
 "msg",
-1558
+1553
 ],
 "سرویس ساخته شد؛ کانفیگ را ثبت کنید.": [
 "vpn_service.py:admin_create",
 "msg",
-1587
+1582
 ],
 "سرویس شما پس از آماده‌سازی توسط پشتیبانی ارسال می‌شود.": [
 "vpn_service.py:service_text",
 "msg",
-1627
+1622
 ],
 "📝 یادداشت: {n}": [
 "vpn_service.py:service_text",
 "msg",
-1630
+1625
 ],
 "🟢 آخرین اتصال: {t}": [
 "vpn_service.py:service_text",
 "msg",
-1632
+1627
 ],
 "🔗 لینک اشتراک (انگشتتان را روی آن نگه دارید تا کپی شود):": [
 "vpn_service.py:service_text",
 "msg",
-1640
+1635
 ],
 "🔗 کانفیگ‌ها (روی هر کدام بزنید تا کپی شود):": [
 "vpn_service.py:service_text",
 "msg",
-1644
+1639
 ],
 "🔗 کانفیگ‌ها (انگشتتان را روی هر کدام نگه دارید تا کپی شود):": [
 "vpn_service.py:service_text",
 "msg",
-1644
+1639
 ],
 "✅ سرویس شما آماده است!": [
 "vpn_service.py:send_service",
 "msg",
-1770
+1765
 ],
 "{n} روز": [
 "vpn_service.py:left_text",
@@ -3675,77 +3711,77 @@ SECTIONS = {
 "⚠️ تمدید خودکار سرویس <code>{name}</code> انجام نشد: پلن قبلی دیگر موجود نیست. لطفاً دستی تمدید کنید.": [
 "vpn_service.py:_auto_renew",
 "msg",
-1296
+1291
 ],
 "⚠️ تمدید خودکار سرویس <code>{name}</code> انجام نشد: موجودی کیف پول کافی نیست (نیاز: {p} تومان). کیف پول را شارژ کنید تا خودکار تمدید شود.": [
 "vpn_service.py:_auto_renew",
 "msg",
-1304
+1299
 ],
 "⏰ سرویس <code>{name}</code> منقضی شد. برای ادامه تمدید کنید.": [
 "vpn_service.py:_remind",
 "msg",
-1357
+1352
 ],
 "⏳ فقط <b>{d}</b> روز تا پایان سرویس <code>{name}</code> مانده است.": [
 "vpn_service.py:_remind",
 "msg",
-1361
+1356
 ],
 "📉 حجم سرویس <code>{name}</code> تمام شد. می‌توانید تمدید کنید یا حجم اضافه بخرید.": [
 "vpn_service.py:_remind",
 "msg",
-1366
+1361
 ],
 "📊 بیش از <b>{p}٪</b> حجم سرویس <code>{name}</code> مصرف شده است.": [
 "vpn_service.py:_remind",
 "msg",
-1370
+1365
 ],
 "حجم: {u}": [
 "vpn_service.py:info_line",
 "msg",
-1607
+1602
 ],
 "مصرف: {u}": [
 "vpn_service.py:service_text",
 "msg",
-1617
+1612
 ],
 "حجم باقی‌مانده: {r}": [
 "vpn_service.py:service_text",
 "msg",
-1620
+1615
 ],
 "📅 تاریخ پایان: {d} ({t})": [
 "vpn_service.py:service_text",
 "msg",
-1623
+1618
 ],
 "🌍 موقعیت: {p}": [
 "vpn_service.py:service_text",
 "msg",
-1625
+1620
 ],
 "🔄 آخرین آپدیت لینک اشتراک: {t}": [
 "vpn_service.py:service_text",
 "msg",
-1634
+1629
 ],
 "📱 کلاینت: {c}": [
 "vpn_service.py:service_text",
 "msg",
-1636
+1631
 ],
 "تعداد کانفیگ مستقیم: {n}": [
 "vpn_service.py:service_text",
 "msg",
-1648
+1643
 ],
 "🔙 سرویس‌های من": [
 "vpn_service.py:service_kb",
 "btn",
-1702
+1697
 ],
 "و": [
 "vpn_service.py:left_text",
@@ -3765,117 +3801,117 @@ SECTIONS = {
 "شما قبلاً از اکانت تست این پنل استفاده کرده‌اید.": [
 "vpn_service.py:create_test",
 "msg",
-1064
+1059
 ],
 "شما قبلاً از اکانت تست استفاده کرده‌اید.": [
 "vpn_service.py:create_test",
 "msg",
-1068
+1063
 ],
 "🔗 لینک اشتراک": [
 "vpn_service.py:service_kb",
 "btn",
-1670
+1665
 ],
 "📥 دریافت کانفیگ": [
 "vpn_service.py:service_kb",
 "btn",
-1672
+1667
 ],
 "📲 QR کد": [
 "vpn_service.py:service_kb",
 "btn",
-1675
+1670
 ],
 "📝 تغییر یادداشت": [
 "vpn_service.py:service_kb",
 "btn",
-1683
+1678
 ],
 "💸 بازگشت وجه": [
 "vpn_service.py:service_kb",
 "btn",
-1690
+1685
 ],
 "⚠️ گزارش اختلال": [
 "vpn_service.py:service_kb",
 "btn",
-1695
+1690
 ],
 "🗑 حذف سرویس منقضی": [
 "vpn_service.py:service_kb",
 "btn",
-1699
+1694
 ],
 "📄 فایل {wg} سرویس {n}": [
 "vpn_service.py:send_wireguard",
 "msg",
-1839
+1834
 ],
 "ساخت اکانت تست با خطا روبه‌رو شد؛ بعداً دوباره تلاش کنید.": [
 "vpn_service.py:create_test",
 "msg",
-1092
+1087
 ],
 "این سرویس تاریخ انقضا ندارد": [
 "vpn_service.py:_manual_action",
 "msg",
-1460
+1455
 ],
 "سرویس VPN": [
 "vpn_service.py:service_text",
 "msg",
-1613
+1608
 ],
 "🛒 خرید سرویس": [
 "vpn_service.py:service_kb",
 "btn",
-1656
+1651
 ],
 "♻️ بروزرسانی سرویس": [
 "vpn_service.py:service_kb",
 "btn",
-1676
+1671
 ],
 "🔑 لینک جدید": [
 "vpn_service.py:service_kb",
 "btn",
-1678
+1673
 ],
 "⏻ روشن کردن اکانت": [
 "vpn_service.py:service_kb",
 "btn",
-1681
+1676
 ],
 "⏻ خاموش کردن اکانت": [
 "vpn_service.py:service_kb",
 "btn",
-1681
+1676
 ],
 "QR کد برای اسکن داخل برنامه‌ی {wg}": [
 "vpn_service.py:send_wireguard",
 "msg",
-1843
+1838
 ],
 "حجم این سرویس نامحدود است": [
 "vpn_service.py:_manual_action",
 "msg",
-1464
+1459
 ],
 "⏳ خرید زمان اضافه": [
 "vpn_service.py:service_kb",
 "btn",
-1664
+1659
 ],
 "پنل دستی همگام نمی‌شود.": [
 "vpn_service.py:_manual_action",
 "msg",
-1471
+1466
 ],
 "این عملیات برای پنل دستی ممکن نیست.": [
 "vpn_service.py:_manual_action",
 "msg",
-1473
+1468
 ],
 "نمایندگی": [
 "web_reports.py:<module>",

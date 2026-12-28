@@ -22,8 +22,8 @@ class GateMiddleware(BaseMiddleware):
                 await shop.set_user_lang(user.id, guess)
             if isinstance(event, Message) and (event.text or "").startswith("/start "):
                 await shop.register_referral(user.id, event.text.split(maxsplit=1)[1].strip(), True)
-            uname = f"@{esc(user.username)}" if user.username else "—"
-            await shop.group.post("users", f"👤 <b>کاربر جدید</b>\n{esc(user.first_name or '')} | {uname} | <code>{user.id}</code>")
+            import notify_cards
+            await shop.group.post("users", await notify_cards.new_user_card(shop, user.id, user.first_name, user.username, "ربات"))
         lang = await shop.user_lang(user.id)
         tr = shop.tr_lang(lang)
         data["lang"], data["tr"] = lang, tr

@@ -974,25 +974,20 @@ class VPN:
             ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
         await self.shop.finish_order(o["id"], f"addon #{sid}")
 
-    async def _card(self, title: str, uid, rows: list) -> str:
-        """اعلان مرتب برای ادمین: عنوان، چند سطر «برچسب: مقدار» و در انتها مشخصات کاربر (نام قابل‌کلیک، آیدی عددی قابل‌کپی، یوزرنیم).
-        یوزرنیم با علامت چپ‌به‌راست (LRM) می‌آید تا @ در متن راست‌به‌چپ جابه‌جا نشود."""
-        line = "┄┄┄┄┄┄┄┄┄┄┄┄┄┄"
-        out = [f"<b>{title}</b>", line] + [f"{e} {lab}: {val}" for e, lab, val in rows] + [line]
+    async def _card(self, title: str, uid, rows: list, kind: str = "vpn") -> str:
+        """اعلان مرتب برای ادمین و گروه (notify_cards.card): عنوان، سطرها، زمان، مشخصات کاربر و هشتگ‌های جستجو."""
+        import notify_cards as nc
         try:
             u = await self.db.get_user(uid)
         except Exception:  # noqa: BLE001
             u = None
-        name = " ".join(x for x in ((u or {}).get("first_name"), (u or {}).get("last_name")) if x) or "کاربر"
-        out.append(f'👤 کاربر: <a href="tg://user?id={uid}">{esc(name)}</a>')
-        out.append(f"🆔 آیدی عددی: <code>{uid}</code>")
-        if (u or {}).get("username"):
-            out.append(f"✈️ یوزرنیم: \u200e@{esc(u['username'])}\u200e")
-        return "\n".join(out)
+        oid = next((re.sub(r"\D", "", v) for _, lab, v in rows if lab == "سفارش"), "")
+        tags = nc.hashtags(nc.STYLE[kind][3], f"سفارش_{oid}" if oid else "", f"کاربر_{uid}")
+        return nc.card(title, list(rows) + [("🕒", "زمان", nc.when())], nc.who_lines(uid, u), tags)
 
-    async def _notify_admin(self, text):
+    async def _notify_admin(self, text, topic="sales_vpn"):
         if self._flag("vpn_notify_admin", "1"):
-            await self.shop.notify_admins(text, perm="vpn", topic="sales")
+            await self.shop.notify_admins(text, perm="vpn", topic=topic)
 
     # ------------------------------------------------------------------ اکانت تست
     def test_on(self, p) -> bool:

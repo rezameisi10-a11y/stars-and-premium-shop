@@ -375,9 +375,9 @@ class AgentSales:
         tr = await self.shop.tr_for(ag["user_id"])
         await self.shop.safe_send(ag["user_id"], tr("➕ بسته‌ی اضافه روی پنل نمایندگی <code>{n}</code> اعمال شد.", n=esc(ag["username"])) + "\n\n" + await self.agent_text(ag, tr),
                                   reply_markup=await self.agent_kb(ag, tr), disable_web_page_preview=True)
-        await self.vpn._notify_admin(await self.vpn._card("➕ افزودنیِ پنل نمایندگی", o["user_id"], [
+        await self.vpn._notify_admin(topic="sales_agent", text=await self.vpn._card("➕ افزودنیِ پنل نمایندگی", o["user_id"], [
             ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("🏷", "ادمین پنل", f"<code>{esc(ag['username'])}</code>"), ("📦", "بسته", esc(self.addon_title(ad))),
-            ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
+            ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")], kind="agent"))
         await self.shop.finish_order(o["id"], f"aaddon #{aid}")
 
     # ------------------------------------------------------------------ تحویل
@@ -439,9 +439,9 @@ class AgentSales:
             raise
         ag = await self.db.get_agent(aid)
         await self.send_agent(o["user_id"], ag, new=True)
-        await self.vpn._notify_admin(await self.vpn._card("🧑‍💼 فروش پنل نمایندگی", o["user_id"], [
+        await self.vpn._notify_admin(topic="sales_agent", text=await self.vpn._card("🧑‍💼 فروش پنل نمایندگی", o["user_id"], [
             ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("📦", "محصول", esc(plan["title"])), ("🌐", "پنل", esc(panel["name"])),
-            ("🏷", "ادمین پنل", f"<code>{esc(name)}</code>"), ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
+            ("🏷", "ادمین پنل", f"<code>{esc(name)}</code>"), ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")], kind="agent"))
         await self.shop.finish_order(o["id"], f"agent #{aid}")
 
     async def _fulfil_renew(self, o, aid, plan_id, cv=None):
@@ -477,9 +477,9 @@ class AgentSales:
         tr = await self.shop.tr_for(ag["user_id"])
         await self.shop.safe_send(ag["user_id"], tr("🔄 پنل نمایندگی <code>{n}</code> تمدید شد.", n=esc(ag["username"])) + "\n\n" + await self.agent_text(ag, tr),
                                   reply_markup=await self.agent_kb(ag, tr), disable_web_page_preview=True)
-        await self.vpn._notify_admin(await self.vpn._card("🔄 تمدید پنل نمایندگی", o["user_id"], [
+        await self.vpn._notify_admin(topic="sales_agent", text=await self.vpn._card("🔄 تمدید پنل نمایندگی", o["user_id"], [
             ("🧾", "سفارش", f"<b>#{o['id']}</b>"), ("🏷", "ادمین پنل", f"<code>{esc(ag['username'])}</code>"), ("📦", "محصول", esc(plan["title"])),
-            ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")]))
+            ("💰", "مبلغ", f"<b>{fmt(o['amount'])}</b> تومان")], kind="agent"))
         await self.shop.finish_order(o["id"], f"arenew #{aid}")
 
     async def _fetch_ustats(self, drv, ag):

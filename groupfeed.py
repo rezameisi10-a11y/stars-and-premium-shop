@@ -20,13 +20,21 @@ TEHRAN = timezone(timedelta(hours=3, minutes=30))
 # کلید تاپیک ← عنوان
 TOPICS = {
     "receipts": N_("🧾 رسیدها"),
-    "sales": N_("🛒 فروش"),
+    "sales_stars": N_("⭐ فروش استارز"),
+    "sales_premium": N_("👑 فروش پریمیوم"),
+    "sales_gift": N_("🎁 فروش گیفت"),
+    "sales_vpn": N_("🛡 فروش وی‌پی‌ان"),
+    "sales_agent": N_("🧑‍💼 فروش پنل نمایندگی"),
+    "topups": N_("👛 شارژ کیف پول"),
+    "sales": N_("🛒 سایر فروش‌ها"),
     "users": N_("👤 کاربران جدید"),
     "alerts": N_("⚠️ هشدارها و خطاها"),
     "reports": N_("📊 گزارش شبانه"),
     "backups": N_("💾 بکاپ"),
 }
-EVENT_SETTING = {"receipts": "grp_ev_receipts", "sales": "grp_ev_sales", "users": "grp_ev_users", "alerts": "grp_ev_alerts"}
+# همه‌ی تاپیک‌های فروش با همان گزینه‌ی «فروش» در تنظیمات گروه روشن/خاموش می‌شوند
+EVENT_SETTING = {"receipts": "grp_ev_receipts", "sales": "grp_ev_sales", "sales_stars": "grp_ev_sales", "sales_premium": "grp_ev_sales", "sales_gift": "grp_ev_sales",
+                 "sales_vpn": "grp_ev_sales", "sales_agent": "grp_ev_sales", "topups": "grp_ev_sales", "users": "grp_ev_users", "alerts": "grp_ev_alerts"}
 HHMM = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
 
 
@@ -39,6 +47,7 @@ class GroupFeed:
     def __init__(self, shop):
         self.shop = shop
         self._fail_ts = 0.0
+        self._topic_try = 0.0
 
     # ---------- وضعیت ----------
     @property
@@ -113,6 +122,13 @@ class GroupFeed:
     async def _send(self, topic, fn, *, retry=True):
         cid = self.chat_id()
         tid = self.topics().get(topic)
+        if tid is None and retry and time.time() - self._topic_try > 600:       # گروهی که قبل از اضافه‌شدن تاپیک جدید وصل شده: خودکار بساز
+            self._topic_try = time.time()
+            try:
+                await self.ensure_topics()
+            except Exception as e:  # noqa: BLE001
+                self._warn(f"ensure topics failed: {e}")
+            tid = self.topics().get(topic)
         try:
             return await fn(cid, tid)
         except TelegramMigrateToChat as e:
@@ -146,7 +162,7 @@ class GroupFeed:
         if not self.allowed(topic):
             return False
         return bool(await self._send(topic, lambda cid, tid: self.shop.bot.send_message(
-            cid, text, message_thread_id=tid, reply_markup=markup, disable_notification=topic in ("users", "reports", "backups"))))
+            cid, text, message_thread_id=tid, reply_markup=markup, disable_notification=topic in ("users", "reports", "backups", "topups"))))
 
     async def post_photo(self, topic, file_id, caption, markup=None) -> bool:
         if not self.allowed(topic):

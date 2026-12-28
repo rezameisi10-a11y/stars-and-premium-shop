@@ -107,9 +107,8 @@ async def _gate(shop: Shop, tg: dict, start_param: str) -> Ctx:
             await shop.set_user_lang(uid, guess)
         if start_param:
             await shop.register_referral(uid, start_param, True)
-        from ui import esc
-        uname = f"@{esc(tg['username'])}" if tg.get("username") else "—"
-        await shop.group.post("users", f"👤 <b>کاربر جدید</b>\n{esc(tg.get('first_name') or '')} | {uname} | <code>{uid}</code>")
+        import notify_cards
+        await shop.group.post("users", await notify_cards.new_user_card(shop, uid, tg.get("first_name"), tg.get("username"), "مینی‌اپ"))
     lang = await shop.user_lang(uid)
     ctx = Ctx(shop, tg, lang, start_param)
     if shop.is_admin(uid):

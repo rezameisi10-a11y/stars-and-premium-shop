@@ -974,8 +974,9 @@ async def test_v12_group_feed(tmp):
                 entities=[MessageEntity(type="bot_command", offset=0, length=8)])
     await feed(dp, bot, message=m)
     assert g.enabled() and g.chat_id() == -1001234567890
-    assert len(g.topics()) == 6, g.topics()
-    assert sum(1 for n, _m in sess.calls if n == "CreateForumTopic") == 6
+    import groupfeed as _gf
+    assert len(g.topics()) == len(_gf.TOPICS), g.topics()             # هر محصول تاپیک جدا دارد (استارز، پریمیوم، گیفت، وی‌پی‌ان، نمایندگی، شارژ، سایر، ...)
+    assert sum(1 for n, _m in sess.calls if n == "CreateForumTopic") == len(_gf.TOPICS)
     # غیرادمین نمی‌تواند متصل کند
     m2 = m.model_copy(update={"from_user": User(id=999, is_bot=False, first_name="X"), "chat": Chat(id=-100777777, type="supergroup")})
     await feed(dp, bot, message=m2)

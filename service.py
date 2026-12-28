@@ -6,6 +6,7 @@ import logging
 import re
 import secrets
 import time
+import notify_cards
 from decimal import Decimal
 
 from aiogram import Bot
@@ -1256,7 +1257,7 @@ class Shop:
         if p["order_id"] is None:
             await self.db.add_balance(p["user_id"], p["amount"], f"topup:P{pid}", ref_key=f"pay:{pid}")
             await self.say(p["user_id"], "✅ پرداخت تأیید شد و <b>{amount}</b> تومان به کیف پول شما اضافه شد.", amount=fmt(p["amount"]))
-            await self.group.post("sales", f"👛 <b>شارژ کیف پول</b>\nکاربر: <code>{p['user_id']}</code>\nمبلغ: {fmt(p['amount'])} تومان | روش: {METHOD_FA.get(p['method'], p['method'])}")
+            await self.group.post("topups", await notify_cards.topup_card(self, p))
             return True
         oid = p["order_id"]
         if await self.db.transition(oid, ["pending_payment"], "paid"):
@@ -1295,9 +1296,10 @@ class Shop:
             saved = max((o["orig_amount"] or o["amount"]) - o["amount"], 0)
             await self.db.use_discount(o["discount_code"], o["user_id"], oid, saved)
         s = await self.settings()
+        text, topic = await notify_cards.sale_card(self, o, "paid")           # هر محصول تاپیک جدا دارد (استارز، پریمیوم، گیفت، وی‌پی‌ان، نمایندگی)
         if s.get("admin_notify_orders") == "1":
-            await self.notify_admins("💰 سفارش پرداخت شد:\n\n" + describe_order(o), perm="orders")
-        await self.group.post("sales", "🛒 <b>خرید جدید</b>\n\n" + describe_order(o))
+            await self.notify_admins(text, perm="orders")
+        await self.group.post(topic, text)
 
     # ---------- تحویل ----------
     def order_admin_kb(self, o):
@@ -1322,7 +1324,7 @@ class Shop:
         await self.db.transition(oid, ["delivering"], "manual_pending", note)
         o = await self.db.get_order(oid)
         await self.say(o["user_id"], "🕓 سفارش #{oid} پرداخت شد و در صف تحویل است. به‌محض ارسال، خبر می‌دهیم.", oid=oid)
-        await self.notify_admins(admin_text + "\n\n" + describe_order(o), self.order_admin_kb(o), perm="orders", topic="alerts")
+        await self.notify_admins(await notify_cards.alert_card(self, "🕓 سفارش در صف تحویل دستی", o, hint=admin_text), self.order_admin_kb(o), perm="orders", topic="alerts")
 
     # ---------- امنیت تحویل استارز/پریمیوم/گیفت ----------
     # اصول: ۱) قبل از هر ارسال خارجی یک ردیف «sending» ثبت می‌شود (ایندکس یکتا: برای هر سفارش حداکثر یک ارسال فعال/موفق)
@@ -1408,7 +1410,8 @@ class Shop:
             await self.db.transition(oid, ["delivering"], "failed", f"{kind}: {info}"[:300])
             o2 = await self.db.get_order(oid)
             await self.say(o["user_id"], "⚠️ در تحویل سفارش #{oid} مشکلی پیش آمد. پشتیبانی بررسی می‌کند و نتیجه اعلام می‌شود.", oid=oid)
-            await self.notify_admins("❌ خطا در تحویل خودکار (ارسال انجام نشده):\n\n" + describe_order(o2),
+            await self.notify_admins(await notify_cards.alert_card(self, "❌ خطا در تحویل خودکار (ارسال انجام نشده)", o2, reason=str(o2.get("note") or ""),
+                                                                   hint="از صف سفارش‌ها دوباره تلاش کنید یا دستی تحویل دهید."),
                                      self.order_admin_kb(o2), perm="orders", topic="alerts")
         else:
             await self._hold(oid, str(info)[:200] or "unknown result", unknown=True)
@@ -1531,7 +1534,9 @@ class Shop:
             await self.db.transition(oid, ["delivering"], "failed", str(e)[:300])
             o = await self.db.get_order(oid)
             await self.say(uid, "⚠️ در تحویل سفارش #{oid} مشکلی پیش آمد. پشتیبانی بررسی می‌کند و نتیجه اعلام می‌شود.", oid=oid)
-            await self.notify_admins("❌ خطا در تحویل خودکار:\n\n" + describe_order(o), self.order_admin_kb(o), perm="orders", topic="alerts")
+            await self.notify_admins(await notify_cards.alert_card(self, "❌ خطا در تحویل خودکار", o, reason=str(o.get("note") or e)[:300],
+                                                                   hint="وضعیت سرویس‌دهنده/موجودی را بررسی و از صف سفارش‌ها دوباره تلاش کنید."),
+                                     self.order_admin_kb(o), perm="orders", topic="alerts")
 
     async def finish_order(self, oid, note=None) -> bool:
         if not await self.db.transition(oid, ["delivering", "manual_pending", "failed", "paid"], "done", note):
@@ -1544,7 +1549,8 @@ class Shop:
         await self.safe_send(o["user_id"], tr("✅ سفارش #{oid} ({title}) با موفقیت تحویل داده شد.", oid=oid, title=esc(title)) + " "
                              + esc(self.text("success_text", lang)))
         await self._referral_commission(o)
-        await self.group.post("sales", f"✅ سفارش #{oid} تحویل داده شد — {esc(o['title'])} ({fmt(o['amount'])} تومان)")
+        text, topic = await notify_cards.sale_card(self, await self.db.get_order(oid) or o, "done")
+        await self.group.post(topic, text)
         return True
 
     async def _star_alert(self):
@@ -1555,7 +1561,9 @@ class Shop:
         bal = await self.star_balance()
         if bal is not None and bal < th:
             self._star_alert_ts = time.time()
-            await self.notify_admins(f"⚠️ موجودی ستاره ربات کم است: <b>{bal}</b> (آستانه هشدار {th}).", perm="stars", topic="alerts")
+            await self.notify_admins(notify_cards.card("⚠️ موجودی ستاره‌ی ربات کم است", [("⭐", "موجودی فعلی", f"<b>{bal}</b>"), ("🚨", "آستانه‌ی هشدار", str(th)),
+                                                           ("🔧", "اقدام", "ستاره‌ی ربات را شارژ کنید تا تحویل خودکار متوقف نشود"), ("🕒", "زمان", notify_cards.when())],
+                                                          tags=notify_cards.hashtags("هشدار", "موجودی_ستاره")), perm="stars", topic="alerts")
 
     async def _check_provider_balance(self, force=False):
         s = await self.settings()
@@ -1567,7 +1575,9 @@ class Shop:
         self.provider_balance = await provider.get_balance(self)
         low = D(s.get("prov_balance_low"), 0)
         if self.provider_balance is not None and low > 0 and self.provider_balance < low and self.warn_once("prov_low", 3):
-            await self.notify_admins(f"⚠️ موجودی حساب سرویس‌دهنده‌ی تحویل کم است: {provider.fmt_balance(self.provider_balance)} (آستانه {low}).", perm="pricing", topic="alerts")
+            await self.notify_admins(notify_cards.card("⚠️ موجودی حساب سرویس‌دهنده‌ی تحویل کم است", [("💳", "موجودی فعلی", f"<b>{provider.fmt_balance(self.provider_balance)}</b>"),
+                                                           ("🚨", "آستانه‌ی هشدار", str(low)), ("🕒", "زمان", notify_cards.when())],
+                                                          tags=notify_cards.hashtags("هشدار", "موجودی_تأمین_کننده")), perm="pricing", topic="alerts")
 
     async def retry_queue(self, include_failed=False) -> int:
         """تلاش مجدد سفارش‌های صف. به‌صورت پیش‌فرض فقط سفارش‌های منتظر موجودی ستاره ربات؛
